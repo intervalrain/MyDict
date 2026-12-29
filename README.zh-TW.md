@@ -64,7 +64,7 @@ extension/library.html        字庫頁
 extension/review.js           複習卡片
 extension/daily.js            每日一句
 extension/practice.js         選擇要到網站練習的單字
-site/                         練習網站，共用 lib/、data/ 與簡單風格
+site/                         練習網站，共用 lib/、data/、styles/ 與 fonts/
 extension/offscreen.js        播放音檔（網頁可能會擋音檔）
 extension/lib/dictionary.js   內建字典與網路來源
 extension/lib/languages.js    支援的語言，以及各自的考試與程度
@@ -90,6 +90,7 @@ extension/styles/             每種風格一個資料夾：顏色、字型、�
 extension/fonts/              手寫等寬字型
 extension/data/               字典檔：a.json 到 z.json 是英文，ko/ 是韓文，ja/ 是日文
 scripts/build-site.sh         把練習網站產生到 dist/site
+scripts/build_sentences.py    從 Tatoeba 產生網站的例句
 scripts/build_data.py         用 ECDICT 與多益字表產生 extension/data
 scripts/build_fonts.py        把字型裁切成需要的字
 scripts/build_icons.py        把 design/*.svg 轉成 extension/icons

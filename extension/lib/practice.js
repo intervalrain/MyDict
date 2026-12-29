@@ -20,7 +20,7 @@ export function suggestWords(records, mode, now) {
 }
 
 /** Everything that the website gets. */
-export const makeSet = (lang, mode, words, now) => ({ id: now, lang, mode: mode ?? '', words: words.slice(0, SET.max) });
+export const makeSet = (lang, mode, look, words, now) => ({ id: now, lang, mode: mode ?? '', look, words: words.slice(0, SET.max) });
 
 /** The record after a mistake on the website: due tomorrow. A set counts a word once; `id` is the time it was made. */
 export function missed(record, id, now) {

@@ -6,11 +6,13 @@
 <meta name="description" content="在網頁上雙擊查單字、自己存、每天複習，再用自己的單字練習。支援英文、韓文與日文。">
 <link rel="icon" href="icons/32.png">
 <link rel="stylesheet" href="library.css">
-<link rel="stylesheet" href="styles/simple/style.css">
+<link rel="stylesheet" href="styles/simple/style.css" id="style">
 <link rel="stylesheet" href="site.css">
+<script src="look.js"></script>
 <header class="bar">
   <img src="icons/128.png" alt="" width="36" height="36">
-  <h1>VocabMon <span>單字盟</span></h1>
+  <h1><a href="./">VocabMon <span>單字盟</span></a></h1>
+  <label id="style-label"><span>風格</span> <select id="styles" aria-label="風格"></select></label>
 </header>
 <main id="app"></main>
 <footer>

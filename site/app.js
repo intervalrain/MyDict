@@ -3,6 +3,7 @@ import { button, el, inLang, speakButton, usageList } from './lib/dom.js';
 import { LANGUAGES, languageOf, soundOf } from './lib/languages.js';
 import { bundledOnline, lookup, marksOf, usageOf } from './lib/lookup.js';
 import { loadDaily, loadEnglish } from './lib/shards.js';
+import { STYLES, lookOf, wordsOf } from './lib/styles.js';
 import { pickVoice } from './lib/voice.js';
 import { choicesFor, clozeOf, shuffle } from './practice.js';
 
@@ -18,6 +19,19 @@ function ask(message) {
   });
 }
 
+let look = lookOf(JSON.parse(localStorage.getItem('look') ?? '{}'));
+function show(next) {
+  look = lookOf(next);
+  localStorage.setItem('look', JSON.stringify(look)); // look.js reads it before the page is drawn
+  document.documentElement.dataset.scheme = look.scheme;
+  document.documentElement.dataset.style = look.style;
+  const link = document.getElementById('style');
+  const href = `styles/${look.style}/style.css`;
+  if (link.getAttribute('href') !== href) link.href = href;
+  document.getElementById('styles').value = look.style;
+  for (const node of document.querySelectorAll('.gallery button')) node.setAttribute('aria-pressed', node.value === look.style);
+}
+
 function speak(word, lang) {
   const { locale } = languageOf(lang);
   const voices = speechSynthesis.getVoices();
@@ -27,9 +41,28 @@ function speak(word, lang) {
   speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(word), { lang: locale, voice, rate: 0.9 }));
 }
 
+function mascot(mood) {
+  const node = el('div', 'mascot');
+  node.dataset.mood = mood;
+  node.ariaHidden = 'true';
+  return node;
+}
+
+function icon(...paths) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.append(...paths.map((d) => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    return path;
+  }));
+  return svg;
+}
+
 const entriesOf = async (words) => (await Promise.all(words.map((w) => lookup(w, true)))).filter((e) => e?.zh);
 
-/** The words of the daily sentences fill up the choices of a small set. */
+/** Words of the daily sentences, for the samples and to fill up the choices of a small set. */
 async function someWords(lang, count) {
   const rows = shuffle((await loadDaily())[lang]).slice(0, count);
   // The sentences have forms such as "subscribing" and 취소되었다. The dictionary form is the one to learn.
@@ -37,21 +70,39 @@ async function someWords(lang, count) {
   return entriesOf([...new Set(found.filter(Boolean).map((e) => e.lemma || e.word))]);
 }
 
+const sentences = new Map();
+function loadSentences(letter) {
+  if (!sentences.has(letter)) sentences.set(letter, fetch(`sentences/${letter}.json`).then((r) => r.json()));
+  return sentences.get(letter);
+}
+
+/** Example sentences, those with a translation first. */
 async function examplesOf(entry) {
   const online = await bundledOnline(entry);
   if (online) return online.examples;
+  const translated = [];
+  for (const word of new Set([entry.word, entry.lemma].filter(Boolean).map((w) => w.toLowerCase()))) {
+    const file = await loadSentences(word[0]);
+    if (Object.hasOwn(file, word)) translated.push(...file[word].map(([en, zh, id]) => ({ en, zh, source: `https://tatoeba.org/sentences/show/${id}` })));
+  }
   const english = await bundledEnglish(entry, loadEnglish);
-  return (english?.meanings ?? []).flatMap((m) => m.definitions).filter((d) => d.example).map((d) => ({ en: d.example, zh: '' }));
+  return [...shuffle(translated), ...(english?.meanings ?? []).flatMap((m) => m.definitions).filter((d) => d.example).map((d) => ({ en: d.example, zh: '', source: '' }))];
+}
+
+function gap() {
+  const node = el('span', 'gap');
+  node.role = 'img';
+  node.ariaLabel = '空格';
+  return node;
 }
 
 async function practice({ id, lang, words }, isSample) {
   app.replaceChildren(el('p', 'empty', '準備題目…'));
-  const [entries, fillers] = await Promise.all([entriesOf(words), someWords(lang, 12)]);
+  const [entries, fillers] = await Promise.all([entriesOf(words), someWords(lang, 30)]);
   if (!entries.length) return home('這些字在內建字典裡沒有中文，沒辦法出題。請換幾個字再試。');
   const queue = shuffle(entries);
-  const total = entries.length;
-  const wrong = new Map();
-  let unsent = 0;
+  const wrong = new Set();
+  const sending = [];
   let done = 0;
   let pick = null; // answers the question that is shown
 
@@ -60,20 +111,19 @@ async function practice({ id, lang, words }, isSample) {
     if (/^[1-4]$/.test(event.key)) pick?.(Number(event.key) - 1);
   };
 
-  async function show() {
+  async function next() {
     if (!queue.length) return finish();
     const entry = queue[0];
     const [cloze, usage] = await Promise.all([examplesOf(entry).then((list) => clozeOf(list, (s) => marksOf(entry, s))), usageOf(entry)]);
     const choices = choicesFor(entry, entries.filter((e) => e !== entry), fillers);
-    const sentence = cloze && inLang(lang, el('p', 'cloze english', ...cloze.parts.map((p) => {
-      if (!p.hit) return p.text;
-      const gap = el('span', 'gap', ' ');
-      gap.ariaLabel = '空格';
-      gap.role = 'img';
-      return gap;
-    })));
-    const card = el('div', 'flashcard', sentence, el('p', cloze ? 'hint muted' : 'hint cloze', entry.zh));
-    const nodes = choices.map((word, i) => inLang(lang, button(word, () => pick?.(i))));
+    const sentence = cloze && inLang(lang, el('p', 'cloze english', ...cloze.parts.map((p) => (p.hit ? gap() : p.text))));
+    const translation = el('p', 'translation');
+    const says = el('p', 'bubble', wrong.has(entry.word) ? '再試一次這個字' : cloze ? '空格裡是哪個字？' : '哪個字是這個意思？');
+    says.setAttribute('role', 'status');
+    const companion = el('div', 'companion', mascot('ready'), says);
+    const nodes = choices.map((word, i) => button('', () => pick?.(i)));
+    nodes.forEach((node, i) => node.append(el('span', 'key', String(i + 1)), inLang(lang, el('span', '', choices[i]))));
+    const learned = el('div');
     const actions = el('div', 'review-actions');
     pick = async (i) => {
       if (!nodes[i]) return;
@@ -81,75 +131,106 @@ async function practice({ id, lang, words }, isSample) {
       const right = choices[i] === entry.word;
       nodes.forEach((node, n) => {
         node.disabled = true;
-        if (choices[n] === entry.word) node.classList.add('right');
-        else if (n === i) node.classList.add('wrong');
+        const mark = choices[n] === entry.word ? ['right', '✓'] : n === i ? ['wrong', '✕'] : null;
+        if (!mark) return;
+        node.classList.add(mark[0]);
+        node.firstChild.textContent = mark[1];
       });
       queue.shift();
       if (right) done += 1;
       else {
         queue.push(entry);
-        if (!wrong.has(entry.word)) {
-          wrong.set(entry.word, entry);
-          // At once, so that a mistake counts even if the page is closed before the end.
-          if (!isSample) ask({ type: 'missed', id, word: entry.word }).then((ok) => { if (!ok) unsent += 1; });
-        }
+        // At once, so that a mistake counts even if the page is closed before the end.
+        if (!wrong.has(entry.word) && !isSample) sending.push(ask({ type: 'missed', id, word: entry.word }));
+        wrong.add(entry.word);
       }
+      progress.value = done;
+      count.textContent = `${done} / ${entries.length}`;
+      companion.firstChild.dataset.mood = right ? 'remembered' : 'forgotten';
+      says.textContent = right ? '答對了！' : `答案是 ${entry.word}，等一下再考一次`;
       sentence?.replaceChildren(...cloze.parts.map((p) => (p.hit ? el('mark', '', p.text) : p.text)));
-      const verdict = el('p', 'verdict', right ? '答對了！' : `答案是 ${entry.word}`);
-      verdict.setAttribute('role', 'status');
-      card.append(el('div', 'review-back', verdict,
-        el('p', '', inLang(lang, el('strong', 'english', entry.word)), ' ', inLang(lang, el('span', 'muted phonetic', soundOf(entry))), ' ', speakButton(() => speak(entry.word, lang))),
-        cloze?.zh && el('p', 'muted', cloze.zh), usageList(usage, lang)));
-      const next = button(queue.length ? '下一題' : '看結果', show, 'primary');
-      actions.replaceChildren(next);
-      next.focus();
+      if (cloze?.zh) translation.textContent = cloze.zh;
+      learned.className = 'learned';
+      learned.append(inLang(lang, el('strong', 'english', entry.word)), inLang(lang, el('span', 'muted phonetic', soundOf(entry))), speakButton(() => speak(entry.word, lang)),
+        cloze?.source ? Object.assign(el('a', 'source', '例句來源'), { href: cloze.source, target: '_blank', rel: 'noreferrer' }) : '', usageList(usage, lang) || '');
+      const go = button(queue.length ? '下一題' : '看結果', next, 'primary');
+      actions.replaceChildren(go);
+      go.focus({ preventScroll: true });
+      actions.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
-    app.replaceChildren(
-      el('div', 'review-top', Object.assign(document.createElement('progress'), { max: total, value: done, ariaLabel: '進度' }),
-        el('span', 'muted', `${done} / ${total}`, wrong.has(entry.word) && '　再考一次')),
-      card, el('div', 'answers', ...nodes), actions, el('p', 'muted keys', cloze ? '選出空格裡的字（原形），也可以按 1–4' : '選出這個意思的字，也可以按 1–4'));
+    const progress = Object.assign(document.createElement('progress'), { max: entries.length, value: done, ariaLabel: '進度' });
+    const count = el('span', 'muted', `${done} / ${entries.length}`);
+    app.replaceChildren(el('div', 'quiz',
+      el('div', 'review-top', progress, count), companion,
+      el('div', 'flashcard', sentence, sentence && translation, el('p', sentence ? 'hint' : 'hint alone', entry.zh)),
+      el('div', 'answers', ...nodes), learned, actions, el('p', 'muted keys', sentence ? '選項是單字的原形。按 1–4 也可以作答' : '按 1–4 也可以作答')));
+    scrollTo(0, 0);
   }
 
-  function finish() {
+  async function finish() {
     document.onkeydown = null;
-    const result = wrong.size ? `答錯 ${wrong.size} 個字` : '全部一次答對！';
-    const after = !wrong.size ? '' : isSample ? '' : unsent ? '，但有些字沒有傳回外掛。請確認 VocabMon 已開啟，再從字庫重新開始。' : '，明天會再複習。';
-    const mascot = el('div', 'mascot');
-    mascot.dataset.mood = 'done';
-    mascot.ariaHidden = 'true';
+    const lost = (await Promise.all(sending)).some((ok) => !ok);
+    const right = entries.length - wrong.size;
+    const after = !wrong.size ? '全部一次答對，太厲害了！'
+      : isSample ? '答錯的字也都再練過一次了。'
+        : lost ? '有些答錯的字沒有傳回外掛。請確認 VocabMon 已開啟，再從字庫重新開始。' : `答錯的 ${wrong.size} 個字，明天會再複習。`;
     const again = button('再練習一次', () => practice({ id, lang, words }, isSample), 'primary');
-    app.replaceChildren(el('div', 'flashcard', mascot, el('h2', '', `練習了 ${total} 個字`), el('p', '', result + after),
-      wrong.size > 0 && el('ul', 'missed', ...[...wrong.values()].map((e) => el('li', '', inLang(lang, el('strong', '', e.word)), el('span', 'muted', e.zh.split('\n')[0]))))),
-    el('div', 'review-actions', again, isSample ? button('回首頁', () => home()) : ''));
-    again.focus();
+    const rows = [...entries].sort((a, b) => wrong.has(b.word) - wrong.has(a.word)).map((e) => {
+      const ok = !wrong.has(e.word);
+      const sign = Object.assign(el('span', 'key', ok ? '✓' : '✕'), { role: 'img', ariaLabel: ok ? '一次答對' : '答錯過' });
+      return el('li', ok ? 'ok' : 'no', sign, inLang(lang, el('strong', '', e.word)), el('span', 'gloss', e.zh.split('\n')[0]));
+    });
+    app.replaceChildren(el('div', 'quiz',
+      el('div', 'flashcard', mascot('done'), el('h2', 'score', String(right), el('span', '', ` / ${entries.length} 一次答對`)), el('p', '', after)),
+      el('ul', 'results', ...rows),
+      el('div', 'review-actions', again, isSample ? button('回首頁', () => home()) : '')));
+    again.focus({ preventScroll: true });
+    scrollTo(0, 0);
   }
-  await show();
+  await next();
 }
 
 function home(problem = '') {
   document.onkeydown = null;
-  const mascot = el('div', 'mascot');
-  mascot.dataset.mood = 'ready';
   const samples = LANGUAGES.map(({ code, label }) => button(`試試${label}`, async () => {
     const words = (await someWords(code, 8)).map((e) => e.word);
     await practice({ id: 0, lang: code, words: words.slice(0, 5) }, true);
   }, code === 'en' ? 'primary' : ''));
   const note = problem && el('p', '', problem);
   if (note) { note.id = 'problem'; note.setAttribute('role', 'alert'); }
-  const hero = el('section', '', el('div', '', el('h2', '', '用自己存的單字練習'),
-    el('p', '', '在網頁上遇到的英文、韓文、日文單字，用 VocabMon 存起來，再到這裡用例句練習。'),
-    el('div', 'actions', ...samples, Object.assign(el('a', '', '下載外掛'), { href: RELEASES }))), mascot);
-  hero.id = 'home';
-  app.replaceChildren(...[note, hero, el('ol', 'steps',
-    el('li', '', el('strong', '', '1. 查'), '在任何網頁雙擊單字，馬上看到中文與常用文法。'),
-    el('li', '', el('strong', '', '2. 存'), '想學的字按書籤圖示，連同當時的句子一起存。'),
-    el('li', '', el('strong', '', '3. 練'), '在字庫按「用這些字出題」，答錯的字明天再複習。'))].filter(Boolean));
+  // The same name as in the library, because the styles draw their scene there.
+  const hero = el('section', '', el('div', '', el('h2', '', '把遇到的單字，練成記得的單字'),
+    el('p', '', '在網頁上雙擊英文、韓文、日文單字，存進自己的字庫，再到這裡用真實的句子練習。'),
+    el('div', 'actions', ...samples)), mascot('ready'));
+  hero.id = 'today';
+  const step = (paths, title, text) => el('li', '', icon(...paths), el('strong', '', title), text);
+  const gallery = el('div', 'gallery', ...STYLES.map((s) => {
+    const node = button('', () => show({ ...look, style: s.id }));
+    node.value = s.id;
+    node.append(Object.assign(document.createElement('img'), { src: `styles/${s.id}/ready.svg`, alt: '' }), s.label);
+    return node;
+  }));
+  app.replaceChildren(...[note, hero,
+    el('ol', 'steps',
+      step(['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z', 'M16.5 16.5 21 21'], '雙擊就查', '馬上看到中文、發音與常用文法，不用離開網頁。'),
+      step(['M6 3h12v18l-6-4.5L6 21z'], '想學再存', '按下書籤才會記錄，並留下當時看到的句子。'),
+      step(['M20 11a8 8 0 1 0-2.3 6.3', 'M20 5v6h-6'], '練到記得', '用自己的字出題，答錯的字明天再複習。')),
+    el('h2', 'home-title', '選一個陪你練習的風格'), el('p', 'muted', '在外掛裡選哪一種，網站就跟著換。先在這裡試穿看看。'), gallery,
+    el('div', 'get', el('p', '', el('strong', '', '免費，不用註冊，沒有廣告'), el('br'), '支援 Chrome 與 Edge'),
+      Object.assign(el('a', '', '下載 VocabMon'), { href: RELEASES }))].filter(Boolean));
+  show(look);
 }
 
+document.getElementById('styles').append(...STYLES.map((s) => new Option(s.label, s.id)));
+document.getElementById('styles').onchange = ({ target }) => show({ ...look, style: target.value });
+
 async function start() {
+  show(look);
   if (!location.hash) return home();
   const set = await ask({ type: 'set' });
-  return set ? practice(set, false) : home('沒有收到單字。請回到 VocabMon 的字庫，再按一次「用這些字出題」。');
+  if (!set) return home('沒有收到單字。請回到 VocabMon 的字庫，再按一次「用這些字出題」。');
+  show(set.look);
+  return practice(set, false);
 }
 window.addEventListener('hashchange', start);
 await start();

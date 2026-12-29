@@ -25,8 +25,9 @@ test('at most 20 words are suggested, those of the exam first', () => {
   assert.equal(words[0], 'exam');
 });
 
-test('the website gets the words, the language and the exam, and nothing else', () => {
-  assert.deepEqual(makeSet('en', 'b', ['invoice'], now), { id: now, lang: 'en', mode: 'b', words: ['invoice'] });
+test('the website gets the words, the language, the exam and the style, and nothing else', () => {
+  const look = { style: 'animals', scheme: '' };
+  assert.deepEqual(makeSet('en', 'b', look, ['invoice'], now), { id: now, lang: 'en', mode: 'b', look, words: ['invoice'] });
 });
 
 test('a mistake makes a word due tomorrow, once for each set', () => {
@@ -53,6 +54,22 @@ test('the choices have the right word, and none that means the same', () => {
   const choices = choicesFor(entry, others, fillers);
   assert.equal(new Set(choices).size, 4);
   assert.ok(choices.includes('buy') && choices.includes('sell') && !choices.includes('purchase'));
+});
+
+test('wrong choices of the same part of speech come first', () => {
+  const entry = { word: 'buy', zh: 'vt. 購買' };
+  const nouns = ['桌子', '椅子', '窗戶'].map((zh, i) => ({ word: `n${i}`, zh: `n. ${zh}` }));
+  const verbs = ['奔跑', '跳躍', '唱歌'].map((zh, i) => ({ word: `v${i}`, zh: `vi. ${zh}` }));
+  assert.deepEqual(choicesFor(entry, nouns, verbs).sort(), ['buy', 'v0', 'v1', 'v2']);
+  const korean = [{ word: 'k1', zh: '動 奔跑' }, { word: 'k2', zh: '名 桌子' }, { word: 'k3', zh: '動 跳躍' }, { word: 'k4', zh: '動 唱歌' }];
+  assert.ok(!choicesFor({ word: '사다', zh: '動 購買' }, korean, []).includes('k2'));
+});
+
+test('the sentences of the website have a translation, and a page to name as the source', () => {
+  const files = [...'abcdefghijklmnopqrstuvwxyz'].map((l) => JSON.parse(readFileSync(new URL(`../site/sentences/${l}.json`, import.meta.url))));
+  const rows = files.flatMap((f) => Object.values(f)).flat();
+  assert.ok(files.flatMap((f) => Object.keys(f)).length > 5000);
+  for (const [en, zh, id] of rows) assert.ok(/^[A-Z].*[.?!]$/.test(en) && /\p{Script=Han}/u.test(zh) && Number.isInteger(id), en);
 });
 
 test('the gap needs an example that has the word, and more than the word', async () => {

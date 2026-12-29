@@ -1,6 +1,7 @@
 import { getSetting, putSetting } from './lib/db.js';
 import { button, el, inLang } from './lib/dom.js';
 import { keyOf } from './lib/languages.js';
+import { lookOf } from './lib/styles.js';
 import { SET, SITE, makeSet, suggestWords } from './lib/practice.js';
 
 /** Let the user choose words, and open the website with them. */
@@ -20,7 +21,7 @@ export async function choosePractice(dialog, lang, records) {
   count.setAttribute('role', 'status');
   const chosen = () => [...list.querySelectorAll('input:checked')].map((input) => input.value);
   const start = button('開始練習', async () => {
-    await putSetting('practice', makeSet(lang, mode, chosen(), Date.now()));
+    await putSetting('practice', makeSet(lang, mode, lookOf(await getSetting('look')), chosen(), Date.now()));
     dialog.close();
     // The page asks for the words itself, so that they are not in its address.
     await chrome.tabs.create({ url: `${SITE}/#${chrome.runtime.id}` });
@@ -42,7 +43,7 @@ export async function choosePractice(dialog, lang, records) {
   title.id = 'practice-title';
   dialog.replaceChildren(title,
     el('p', 'muted', '先列出最近忘記和今天要複習的字，你可以更換。'), search, list, count,
-    el('p', 'practice-note', '會打開 VocabMon 網站，並把選好的單字、語言和考試交給它。句子、看過的網址和其他單字不會給。網站在你的瀏覽器裡出題，不會上傳這些字，也沒有使用 AI。答錯的字會排到明天複習。'),
+    el('p', 'practice-note', '會打開 VocabMon 網站，並把選好的單字，以及語言、考試和風格的設定交給它。句子、看過的網址和其他單字不會給。網站在你的瀏覽器裡出題，不會上傳這些字，也沒有使用 AI。答錯的字會排到明天複習。'),
     el('div', 'actions', start, button('取消', () => dialog.close())));
   dialog.showModal();
   start.focus();

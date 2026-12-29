@@ -64,7 +64,7 @@ extension/library.html        the word library page
 extension/review.js           the flashcards
 extension/daily.js            the sentence of the day
 extension/practice.js         chooses words to practice on the website
-site/                         the practice website; shares lib/, data/ and the simple style
+site/                         the practice website; shares lib/, data/, styles/ and fonts/
 extension/offscreen.js        plays audio, because pages may block it
 extension/lib/dictionary.js   bundled dictionary and web sources
 extension/lib/languages.js    the languages, their exams and levels
@@ -90,6 +90,7 @@ extension/styles/             one folder per style: colors, fonts, pictures
 extension/fonts/              handwritten, monospaced fonts
 extension/data/               dictionary files: a.json to z.json English, ko/ Korean, ja/ Japanese
 scripts/build-site.sh         builds the practice website in dist/site
+scripts/build_sentences.py    builds the sentences of the website from Tatoeba
 scripts/build_data.py         builds extension/data from ECDICT and the TOEIC list
 scripts/build_fonts.py        cuts the fonts down to the characters needed
 scripts/build_icons.py        renders design/*.svg to extension/icons
