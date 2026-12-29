@@ -54,6 +54,18 @@ export const STYLES = [
     card: { bg: ['#fcf5e2', '#1d2b3e'], text: ['#33261a', '#f3e8cf'], muted: ['#65513b', '#bdb79f'], line: ['#a98450', '#6f6243'], accent: ['#7f3318', '#f0c465'], soft: ['#ecdcb4', '#2c3d54'] },
     shape: { width: '3px', radius: '6px' },
   },
+  {
+    id: 'cyber',
+    label: '賽博龐克',
+    card: { bg: ['#fbfaff', '#171230'], text: ['#1b1538', '#eae6ff'], muted: ['#5b5480', '#a99fd6'], line: ['#6a5cff', '#4a3fa8'], accent: ['#4a34d6', '#3fe9ff'], soft: ['#dfdaff', '#2a2152'] },
+    shape: { width: '1.5px', radius: '4px' },
+  },
+  {
+    id: 'kpop',
+    label: 'K-pop',
+    card: { bg: ['#ffffff', '#301e39'], text: ['#40204a', '#fbeaf6'], muted: ['#765680', '#d0b3d2'], line: ['#f0b3da', '#6d4579'], accent: ['#a3237f', '#ffa6dc'], soft: ['#fde4f3', '#4a2b55'] },
+    shape: { width: '2px', radius: '18px' },
+  },
 ];
 
 export const SCHEMES = [

@@ -1,0 +1,21 @@
+@import "/fonts/fonts.css";
+:root {
+  --page: light-dark(#eceafa, #0d0a1f); --card: light-dark(#fbfaff, #171230); --text: light-dark(#1b1538, #eae6ff);
+  --muted: light-dark(#5b5480, #a99fd6); --line: light-dark(#6a5cff, #4a3fa8); --soft: light-dark(#dfdaff, #2a2152);
+  --accent: light-dark(#4a34d6, #3fe9ff); --on-accent: light-dark(#ffffff, #0b1a2a);
+  --hero: light-dark(#1a1340, #1a1340); --on-hero: #f1edff; --action: #3fe9ff; --on-action: #0d0a1f;
+  --mark: light-dark(#ffc4e2, #7a1f55);
+  --font: "Comic Mono", "WenKai Mono", monospace; --font-word: var(--font); --font-phonetic: "WenKai Mono", monospace;
+  --radius: 4px; --radius-small: 3px; --border: 1.5px solid var(--line); --hero-border: 1.5px solid #ff3fa4; --turn: glitch .4s steps(4);
+  --review-mascot: flex;
+  --hero-art: repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 4px), linear-gradient(90deg, transparent 45%, #ff3fa455), linear-gradient(0deg, #27e6ff33, transparent 45%);
+  /* Full paths: a relative one would be looked up next to library.css, which uses it. */
+  --mascot-ready: url(/styles/cyber/ready.svg); --mascot-done: url(/styles/cyber/done.svg); --mascot-empty: url(/styles/cyber/empty.svg); --mascot-remembered: url(/styles/cyber/remembered.svg); --mascot-forgotten: url(/styles/cyber/forgotten.svg);
+}
+#today, .flashcard { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
+#today h2 { text-shadow: 0 0 14px #3fe9ff88; }
+.mascot { animation: levitate 3s ease-in-out infinite; }
+.mascot[data-mood=remembered] { animation: charge .5s ease-out; }
+@keyframes glitch { 0% { opacity: .4; transform: translateX(-8px) skewX(-4deg); } 50% { transform: translateX(5px) skewX(2deg); } }
+@keyframes levitate { 50% { transform: translateY(-6px); } }
+@keyframes charge { 50% { transform: scale(1.12); } }
