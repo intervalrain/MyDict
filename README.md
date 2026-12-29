@@ -18,6 +18,10 @@ Review them as flashcards, a few minutes a day:
 
 ![A flashcard](docs/review.png)
 
+With the Animals style, an otter keeps you company:
+
+![A flashcard in the Animals style](docs/animals.png)
+
 ## Features
 
 - **Card**: Traditional Chinese meaning, phonetics, pronunciation, English definitions and example sentences. For an inflected form such as `invoices`, one button opens the base form.
@@ -25,7 +29,7 @@ Review them as flashcards, a few minutes a day:
 - **Exam mode**: choose TOEIC, TOEFL or IELTS, and the tag of that exam comes first and stands out. Your other words always stay in the library, which can be filtered by exam.
 - **Flashcards**: a new word is asked on the next day. Each time you remember it, it returns later: after 1, 3, 7, 14 and 30 days. A forgotten word is asked again in the same review and on the next day. Everything works with the keyboard.
 - **Library**: click the extension's icon. It shows how many words to review today and when each word returns. Search, sort, mark as learned, and delete with undo.
-- **Settings**: change the exam, choose light or dark, and export to CSV, which Anki can import.
+- **Settings**: change the exam, choose a style (Simple, or Animals with an otter) and light or dark, and export to CSV, which Anki can import.
 
 The interface is in Traditional Chinese.
 
