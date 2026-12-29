@@ -1,10 +1,11 @@
 import { wordsOf } from './lib/styles.js';
 import { updateWord } from './lib/db.js';
 import { lookupLocal } from './lib/dictionary.js';
-import { button, el, speakButton } from './lib/dom.js';
+import { button, el, speakButton, usageList } from './lib/dom.js';
 import { highlight } from './lib/highlight.js';
 import { answer } from './lib/schedule.js';
-import { loadShard } from './lib/shards.js';
+import { loadShard, loadUsage } from './lib/shards.js';
+import { wordUsage } from './lib/usage.js';
 
 function mascot(mood) {
   const node = el('div', 'mascot');
@@ -19,6 +20,7 @@ export function review(box, records) {
   const forgotten = new Set();
   let done = 0;
   let mood = 'ready';
+  let usage = []; // of the word that is shown
   let turned = false;
   let busy = false;
   let left = false;
@@ -66,6 +68,7 @@ export function review(box, records) {
       const [record] = queue;
       const sentence = record.contexts[0]?.sentence ?? '';
       const parts = await highlight(sentence, record.word, (w) => lookupLocal(w, loadShard));
+      usage = await wordUsage(record, loadUsage);
       if (left) return;
       const turn = button('看答案', flip, 'primary');
       box.replaceChildren(
@@ -92,6 +95,7 @@ export function review(box, records) {
       const back = el('div', 'review-back',
         el('p', 'muted', el('span', 'phonetic', phonetic), ' ', speakButton(play)),
         el('p', 'zh', record.zh || english?.meanings[0]?.definitions[0]?.text || '內建字典沒有這個字的中文。'),
+        usageList(usage),
         example && el('p', '', el('span', 'english', example.en), example.zh && el('br'), example.zh && el('span', 'muted', example.zh)));
       back.tabIndex = -1;
       box.querySelector('.flashcard').append(back);

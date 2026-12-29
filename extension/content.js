@@ -31,6 +31,8 @@
     svg .solid { fill: currentColor; }
     .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .grammar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 8px 0; font-size: 13px; }
+    .usage { margin: 10px 0; padding: 8px 12px; border-radius: 8px; background: var(--soft); font-size: 14px; }
+    .usage p { margin: 2px 0; }
     .grammar .english { font-size: 14px; }
     .irregular { font-weight: 700; color: var(--accent); }
     .grammar button { padding: 2px 9px; }
@@ -154,6 +156,18 @@
     return nodes;
   }
 
+  /** The common patterns of the word, such as "tend to 原V". */
+  function renderUsage(usage) {
+    const box = el('div', 'usage');
+    box.append(el('span', 'muted', '常用文法'));
+    for (const { pattern, meaning } of usage) {
+      const line = el('p', '');
+      line.append(el('b', '', pattern), el('span', 'muted', `　${meaning}`));
+      box.append(line);
+    }
+    return box;
+  }
+
   async function show(text, rect, context) {
     close();
     const current = host = el('div');
@@ -230,7 +244,7 @@
 
       // The sentence on the page has another word of the family, so it is not kept.
       const grammar = entry.grammar ? renderGrammar(entry.grammar, (word) => show(word, rect, { ...context, sentence: '' })) : [];
-      card.replaceChildren(head, tools, status, zh, ...grammar, more, off);
+      card.replaceChildren(head, tools, status, zh, ...(entry.usage?.length ? [renderUsage(entry.usage)] : []), ...grammar, more, off);
       place(card, rect);
 
       const request = { word: entry.word, lemma: entry.lemma, zh: entry.zh };

@@ -40,6 +40,14 @@ export function loadGrammar(topic) {
   return grammar.get(topic);
 }
 
+let usage;
+
+/** The bundled patterns of words. */
+export function loadUsage() {
+  usage ??= fetch(chrome.runtime.getURL('data/usage.json')).then((r) => r.json());
+  return usage;
+}
+
 let hant;
 
 /** The function that turns Simplified into Traditional Chinese. Loaded only when it is needed. */

@@ -15,7 +15,7 @@ test('a word comes with its family and their parts of speech', async () => {
 });
 
 test('words that only look related are not in the family', async () => {
-  for (const [word, other] of [['container', 'continent'], ['tow', 'tower'], ['confident', 'confidential'], ['luggage', 'lug']]) {
+  for (const [word, other] of [['container', 'continent'], ['tow', 'tower'], ['confident', 'confidential'], ['luggage', 'lug'], ['tend', 'tender'], ['let', 'letter'], ['must', 'musty']]) {
     assert.ok(!(await look(word))?.family.some((w) => w.word === other), `${word}: ${other}`);
   }
 });

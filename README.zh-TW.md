@@ -25,6 +25,7 @@
 ## 功能
 
 - **小卡片**：繁體中文詞意、音標、發音、英文解釋與例句。遇到 `invoices` 這類變化形，可以一鍵切到原形。覺得干擾時，可以改成按住 Alt（Mac 為 Option）再雙擊才打開，或在個別網站停用。
+- **常用文法**：查 `tend` 就看到「tend to 原V」，查 `avoid` 就看到「avoid V-ing」。收錄900 多個常考單字的句型與中文意思，字庫與複習卡片背面也會顯示。
 - **詞形變化與詞性家族**：針對多益 Part 5，小卡片與字庫會列出單字的變化（例如 chose、chosen，不規則的以粗體標出）與詞性家族（comply、compliance、compliant），點一下就能查。
 - **文法練習**：多益 Part 5 題型，每回合 10 題，每題都有中文翻譯與解說。答錯的題目會依 flashcard 的間隔再出現，字庫頁會標出要加強的主題。目前有詞性、時態、主詞動詞一致、主動與被動四個主題。
 - **自己決定要存什麼**：按下書籤圖示才會記錄，並一起存下原句與網址。
@@ -73,6 +74,7 @@ extension/lib/migrate.js      把舊版存的字更新成新格式
 extension/lib/exams.js        支援的考試與標記
 extension/lib/hant.js         簡體轉繁體
 extension/lib/forms.js        詞形變化與詞性家族
+extension/lib/usage.js        單字的常用文法
 extension/lib/window.js       設定視窗的移動與分頁
 extension/lib/trigger.js      決定何時打開小卡片
 extension/lib/csv.js          匯出 CSV

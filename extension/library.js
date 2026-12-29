@@ -5,15 +5,16 @@ import { toCsv } from './lib/csv.js';
 import { lookupLocal } from './lib/dictionary.js';
 import { retag } from './lib/migrate.js';
 import { needsHant, withHant } from './lib/hant.js';
-import { loadForms, loadGrammar, loadHant, loadShard } from './lib/shards.js';
+import { loadForms, loadGrammar, loadHant, loadShard, loadUsage } from './lib/shards.js';
 import { EXAMS, examTags } from './lib/exams.js';
-import { button, el, speakButton } from './lib/dom.js';
+import { button, el, speakButton, usageList } from './lib/dom.js';
 import { applyLook, changeLook } from './lib/look.js';
 import { allowMore, daysUntil, limitOf, planToday, restart } from './lib/schedule.js';
 import { SCHEMES, STYLES } from './lib/styles.js';
 import { wordForms } from './lib/forms.js';
 import { makeMovable, makeTabs } from './lib/window.js';
 import { TRIGGERS, switchSite } from './lib/trigger.js';
+import { wordUsage } from './lib/usage.js';
 import { TOPICS, nextRound, topicState } from './lib/grammar.js';
 import { lesson, practice } from './practice.js';
 import { review } from './review.js';
@@ -46,8 +47,10 @@ function visible() {
     .sort(SORTS[$('sort').value]);
 }
 
-/** The forms and the family of a word. A word of the family can be read and saved here. */
+/** The patterns, the forms and the family of a word. A word of the family can be read and saved here. */
 async function renderGrammar(box, record) {
+  const usage = await wordUsage(record, loadUsage);
+  if (usage.length) box.append(el('h3', '', '常用文法'), usageList(usage));
   const grammar = await wordForms(record, loadForms);
   if (!grammar) return;
   const { forms, family } = grammar;

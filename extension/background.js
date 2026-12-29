@@ -3,11 +3,12 @@ import { backUp } from './lib/backup-file.js';
 import { allWords, getCache, getSetting, getWord, onChange, putCache, putSetting, updateWord } from './lib/db.js';
 import { needsHant, withHant } from './lib/hant.js';
 import { wordForms } from './lib/forms.js';
-import { loadEnglish, loadForms, loadHant, loadShard } from './lib/shards.js';
+import { loadEnglish, loadForms, loadHant, loadShard, loadUsage } from './lib/shards.js';
 import { examTags } from './lib/exams.js';
 import { dayOf, planToday, saveWord } from './lib/schedule.js';
 import { cardVariables, lookOf } from './lib/styles.js';
 import { mayOpen, switchSite } from './lib/trigger.js';
+import { wordUsage } from './lib/usage.js';
 import { pickVoice } from './lib/voice.js';
 
 // Changes often come together, such as saving a word and its web answer a moment later.
@@ -105,10 +106,10 @@ const handlers = {
   async lookup({ text }) {
     const entry = await lookupLocal(text, loadShard);
     if (!entry) return null;
-    const [saved, mode, stored, grammar] = await Promise.all([
-      getWord(entry.word), getSetting('exam'), getSetting('look'), wordForms(entry, loadForms)]);
+    const [saved, mode, stored, grammar, usage] = await Promise.all([
+      getWord(entry.word), getSetting('exam'), getSetting('look'), wordForms(entry, loadForms), wordUsage(entry, loadUsage)]);
     const look = lookOf(stored);
-    return { ...entry, grammar, saved: Boolean(saved), tags: examTags(entry.exams, mode), look: { scheme: look.scheme, variables: cardVariables(look) } };
+    return { ...entry, grammar, usage, saved: Boolean(saved), tags: examTags(entry.exams, mode), look: { scheme: look.scheme, variables: cardVariables(look) } };
   },
   async mayOpen({ alt, site }) {
     const [trigger, offSites] = await Promise.all([getSetting('trigger'), getSetting('offSites')]);
