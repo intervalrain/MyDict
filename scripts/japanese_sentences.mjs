@@ -53,6 +53,8 @@ for (const [word, { count, particles }] of verbs) {
   const row = rowOf(word);
   const name = row[6].includes('v') && !/る$|う$/.test(word) ? `${word}する` : word;
   row[4] = Object.entries(particles).filter(([, p]) => p.count >= 5 && p.count / count >= 0.12)
+    // が before a verb with を comes from its passive or potential form: 試合が行われる.
+    .filter(([particle], _, all) => particle !== 'が' || !all.some(([other]) => other === 'を'))
     .sort((a, b) => b[1].count - a[1].count).slice(0, 2)
     .map(([particle, { nouns }]) => {
       const common = [...nouns].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([noun]) => noun);

@@ -1,7 +1,7 @@
-import { dailySentence, wordsIn } from './lib/daily.js';
-import { button, el, speakButton, usageList } from './lib/dom.js';
+import { dailySentence } from './lib/daily.js';
+import { button, el, inLang, speakButton, usageList } from './lib/dom.js';
 import { soundOf } from './lib/languages.js';
-import { lookup, usageOf } from './lib/lookup.js';
+import { lookup, partsOf, usageOf } from './lib/lookup.js';
 import { dayOf } from './lib/schedule.js';
 import { loadDaily } from './lib/shards.js';
 
@@ -23,7 +23,8 @@ export async function renderDaily(box, lang, { isSaved, saved }) {
   detail.setAttribute('role', 'status');
 
   async function open(token, node) {
-    let entry = await lookup(token);
+    // The words of a Japanese sentence are found in the sentence as a whole, so they are dictionary forms already.
+    let entry = await lookup(token, lang === 'ja');
     // The base form is the one to learn: subscribe rather than subscribing.
     if (entry?.lemma) entry = (await lookup(entry.lemma, true)) ?? entry;
     const usage = await usageOf(entry);
@@ -37,18 +38,21 @@ export async function renderDaily(box, lang, { isSaved, saved }) {
     }));
     mark();
     const sound = soundOf(entry);
-    detail.replaceChildren(el('p', '', el('strong', 'english', entry.word), sound && el('span', 'muted', ` ${sound}`)),
+    detail.replaceChildren(el('p', '', inLang(lang, el('strong', 'english', entry.word)), sound && inLang(lang, el('span', 'muted', ` ${sound}`))),
       el('p', 'zh', entry.zh || '內建字典沒有這個字的中文。'), usageList(usage.slice(0, 3), lang) || '', state);
   }
 
-  const parts = wordsIn(text).map((part) => {
+  const words = await partsOf(lang, text);
+  if (now !== shown) return;
+  const parts = words.map((part) => {
     if (!part.word) return part.text;
-    const node = button(part.text, () => open(part.text, node));
+    const node = button(part.text, () => open(part.word, node));
     return node;
   });
   box.replaceChildren(
     el('div', 'daily-head', el('h2', '', '每日一句'), speakButton(() => chrome.runtime.sendMessage({ type: 'play', url: '', word: text }))),
-    el('p', 'daily-text english', ...parts), el('p', 'daily-zh', zh), detail,
+    inLang(lang, el('p', 'daily-text english', ...parts)), el('p', 'daily-zh', zh), detail,
     el('p', 'muted', '點句子裡的字，就能查詢並存進字庫。例句來自 ', Object.assign(el('a', '', 'Tatoeba'), { href: source, target: '_blank', rel: 'noreferrer' }), '。'));
-  await open(word, parts.find((p) => p.textContent?.toLowerCase() === word.toLowerCase()));
+  const marked = words.findIndex((p) => p.text.toLowerCase() === word.toLowerCase());
+  await open(words[marked].word, parts[marked]);
 }
