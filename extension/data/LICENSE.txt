@@ -1,0 +1,10 @@
+The files a.json to z.json combine two sources. As an adaptation of the TOEIC
+Service List they are licensed under CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+- Meanings, phonetics, base forms and TOEFL tags: ECDICT,
+  https://github.com/skywind3000/ECDICT, MIT License (see ECDICT-LICENSE.txt).
+  Changes: a subset of the words, converted to Traditional Chinese.
+- TOEIC tags: TOEIC Service List 1.2 by Browne, C. and Culligan, B.,
+  https://www.newgeneralservicelist.com/toeic-service-list, CC BY-SA 4.0.
+  Changes: only the headwords are used, as tags.
