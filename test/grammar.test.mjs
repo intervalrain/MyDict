@@ -49,7 +49,7 @@ for (const { id } of TOPICS) {
       assert.equal(q.text.split('___').length, 2, q.id);
       assert.equal(q.others.length, 3, q.id);
       assert.equal(new Set([q.answer, ...q.others]).size, 4, q.id);
-      for (const text of [q.zh, q.why]) assert.match(text, /[\u4e00-\u9fff].*。$/, q.id);
+      for (const text of [q.zh, q.why]) assert.match(text, /[\u4e00-\u9fff].*[。？]$/, q.id);
       // The choices are shuffled, so an explanation must not name them by letter or number.
       assert.doesNotMatch(q.why, /[（(][A-D][）)]|選項/, q.id);
     }
