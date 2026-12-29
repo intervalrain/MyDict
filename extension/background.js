@@ -148,7 +148,7 @@ chrome.runtime.onMessage.addListener((message, _sender, respond) => {
   return true;
 });
 
-// What the website may ask for: the words that the user chose for it, and to note a mistake with one of them.
+// What the website may ask for: the words that the user chose for it with their sentences, and to note a mistake with one of them.
 const external = {
   set: () => getSetting('practice'),
   async missed({ id, word }) {

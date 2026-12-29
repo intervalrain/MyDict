@@ -29,7 +29,7 @@ Choose a style that you like: plain icons for the office, or a character that ke
 - **Forms and families**: for Part 5 of TOEIC, the card and the library show the forms of a word, such as chose and chosen, with irregular ones in bold, and its family: comply, compliance, compliant. Choose one to look it up.
 - **Korean**: double-click a word on a Korean page, also with its particles and endings: 도와요 opens 돕다. The card shows the meaning, the pronunciation, the Chinese characters behind the word, the level, sentence patterns and examples. Each language has its own library and reviews.
 - **Japanese**: double-click any part of a word on a Japanese page: 食べました opens 食べる. The card shows the reading, the meaning, the JLPT level, common patterns such as ～に慣れる, and examples with a translation. Furigana is left out.
-- **Practice with your own words**: choose up to 20 words and practice them in example sentences on the website. The questions are made in your browser, and the words you get wrong are due again tomorrow.
+- **Practice with your own words**: choose up to 20 words and practice them on the website, in the sentences you saved them with where there are any. The questions are made in your browser, and the words you get wrong are due again tomorrow.
 - **Sentence of the day**: the library opens with one sentence a day and its translation. Choose any word in it to see its meaning and to save it.
 - **You choose what to save**: nothing is recorded until you press the bookmark icon. The sentence and the page address are saved with the word.
 - **Exam mode**: choose TOEIC, TOEFL or IELTS, and the tag of that exam comes first and stands out. Your other words always stay in the library, which can be filtered by exam.

@@ -21,7 +21,7 @@ export async function choosePractice(dialog, lang, records) {
   count.setAttribute('role', 'status');
   const chosen = () => [...list.querySelectorAll('input:checked')].map((input) => input.value);
   const start = button('開始練習', async () => {
-    await putSetting('practice', makeSet(lang, mode, lookOf(await getSetting('look')), chosen(), Date.now()));
+    await putSetting('practice', makeSet(lang, mode, lookOf(await getSetting('look')), chosen().map((word) => byWord.get(word)), Date.now()));
     dialog.close();
     // The page asks for the words itself, so that they are not in its address.
     await chrome.tabs.create({ url: `${SITE}/#${chrome.runtime.id}` });
@@ -43,7 +43,7 @@ export async function choosePractice(dialog, lang, records) {
   title.id = 'practice-title';
   dialog.replaceChildren(title,
     el('p', 'muted', '先列出最近忘記和今天要複習的字，你可以更換。'), search, list, count,
-    el('p', 'practice-note', '會打開 VocabMon 網站，並把選好的單字，以及語言、考試和風格的設定交給它。句子、看過的網址和其他單字不會給。網站在你的瀏覽器裡出題，不會上傳這些字，也沒有使用 AI。答錯的字會排到明天複習。'),
+    el('p', 'practice-note', '會打開 VocabMon 網站，並把選好的單字、這些字存下的句子，以及語言、考試和風格的設定交給它。看過的網址和其他單字不會給。網站在你的瀏覽器裡出題，不會上傳單字和句子，也沒有使用 AI。答錯的字會排到明天複習。'),
     el('div', 'actions', start, button('取消', () => dialog.close())));
   dialog.showModal();
   start.focus();

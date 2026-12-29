@@ -20,7 +20,12 @@ export function suggestWords(records, mode, now) {
 }
 
 /** Everything that the website gets. */
-export const makeSet = (lang, mode, look, words, now) => ({ id: now, lang, mode: mode ?? '', look, words: words.slice(0, SET.max) });
+export function makeSet(lang, mode, look, records, now) {
+  const chosen = records.slice(0, SET.max);
+  // The latest sentences that a word was saved with, without the pages they are from.
+  const sentencesOf = (r) => r.contexts.map((c) => c.sentence).filter(Boolean).slice(0, 3);
+  return { id: now, lang, mode: mode ?? '', look, words: chosen.map((r) => r.word), sentences: Object.fromEntries(chosen.map((r) => [r.word, sentencesOf(r)])) };
+}
 
 /** The record after a mistake on the website: due tomorrow. A set counts a word once; `id` is the time it was made. */
 export function missed(record, id, now) {

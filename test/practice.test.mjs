@@ -8,7 +8,7 @@ import { choicesFor, clozeOf } from '../site/practice.js';
 const DAY = 864e5;
 const now = new Date(2026, 11, 30, 12).getTime();
 const record = (word, { due = 5, exams = '', status = 'learning', savedAt = 0, answers = [] } = {}) =>
-  ({ lang: 'en', word, zh: word, exams, status, savedAt, contexts: [{ sentence: 'secret', url: 'https://a.example' }], review: { step: 2, due: dayOf(now, due), answers } });
+  ({ lang: 'en', word, zh: word, exams, status, savedAt, contexts: [{ sentence: 'a sentence', url: 'https://a.example', title: 'secret' }], review: { step: 2, due: dayOf(now, due), answers } });
 const forgot = (days) => [{ at: now - days * DAY, remembered: false }];
 
 test('the words forgotten lately come first, then those due, then new ones up to 10', () => {
@@ -25,9 +25,9 @@ test('at most 20 words are suggested, those of the exam first', () => {
   assert.equal(words[0], 'exam');
 });
 
-test('the website gets the words, the language, the exam and the style, and nothing else', () => {
+test('the website gets the words, their sentences, the language, the exam and the style, and nothing else', () => {
   const look = { style: 'animals', scheme: '' };
-  assert.deepEqual(makeSet('en', 'b', look, ['invoice'], now), { id: now, lang: 'en', mode: 'b', look, words: ['invoice'] });
+  assert.deepEqual(makeSet('en', 'b', look, [record('invoice')], now), { id: now, lang: 'en', mode: 'b', look, words: ['invoice'], sentences: { invoice: ['a sentence'] } });
 });
 
 test('a mistake makes a word due tomorrow, once for each set', () => {

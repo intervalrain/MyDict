@@ -96,10 +96,23 @@ function gap() {
   return node;
 }
 
-async function practice({ id, lang, words }, isSample) {
+async function practice(set, isSample) {
+  const { id, lang, words, sentences = {} } = set;
   app.replaceChildren(el('p', 'empty', '準備題目…'));
-  const [entries, fillers] = await Promise.all([entriesOf(words), someWords(lang, 30)]);
-  if (!entries.length) return home('這些字在內建字典裡沒有中文，沒辦法出題。請換幾個字再試。');
+
+  /** A word with the gap in the user's own sentence, or null when there is nothing to ask with. */
+  async function prepare(word) {
+    const found = await lookup(word, true);
+    if (!found) return null;
+    const entry = { ...found, word };
+    const own = await clozeOf((sentences[word] ?? []).map((en) => ({ en, zh: '', source: '' })), (s) => marksOf(entry, s));
+    return entry.zh || own ? { ...entry, own } : null;
+  }
+
+  const [entries, fillers] = await Promise.all([Promise.all(words.map(prepare)).then((list) => list.filter(Boolean)), someWords(lang, 30)]);
+  if (!entries.length) return home('這些字在內建字典裡沒有中文，也沒有可用的句子，沒辦法出題。請換幾個字再試。');
+  const skipped = words.filter((w) => !entries.some((e) => e.word === w));
+  const skippedNote = () => skipped.length > 0 && el('p', 'skipped', `這次沒有考：${skipped.join('、')}。字典裡沒有中文，也沒有可用的句子。`);
   const queue = shuffle(entries);
   const wrong = new Set();
   const sending = [];
@@ -114,7 +127,7 @@ async function practice({ id, lang, words }, isSample) {
   async function next() {
     if (!queue.length) return finish();
     const entry = queue[0];
-    const [cloze, usage] = await Promise.all([examplesOf(entry).then((list) => clozeOf(list, (s) => marksOf(entry, s))), usageOf(entry)]);
+    const [cloze, usage] = await Promise.all([entry.own ?? examplesOf(entry).then((list) => clozeOf(list, (s) => marksOf(entry, s))), usageOf(entry)]);
     const choices = choicesFor(entry, entries.filter((e) => e !== entry), fillers);
     const sentence = cloze && inLang(lang, el('p', 'cloze english', ...cloze.parts.map((p) => (p.hit ? gap() : p.text))));
     const translation = el('p', 'translation');
@@ -162,8 +175,9 @@ async function practice({ id, lang, words }, isSample) {
     const count = el('span', 'muted', `${done} / ${entries.length}`);
     app.replaceChildren(el('div', 'quiz',
       el('div', 'review-top', progress, count), companion,
-      el('div', 'flashcard', sentence, sentence && translation, el('p', sentence ? 'hint' : 'hint alone', entry.zh)),
-      el('div', 'answers', ...nodes), learned, actions, el('p', 'muted keys', sentence ? '選項是單字的原形。按 1–4 也可以作答' : '按 1–4 也可以作答')));
+      el('div', cloze?.parts.reduce((n, p) => n + p.text.length, 0) > 160 ? 'flashcard long' : 'flashcard',
+        entry.own && el('p', 'own', '你存下的句子'), sentence, sentence && translation, el('p', sentence ? 'hint' : 'hint alone', entry.zh || '字典裡沒有這個字的中文')),
+      el('div', 'answers', ...nodes), learned, actions, el('p', 'muted keys', sentence ? '選項是單字的原形。按 1–4 也可以作答' : '按 1–4 也可以作答'), skippedNote()));
     scrollTo(0, 0);
   }
 
@@ -174,7 +188,7 @@ async function practice({ id, lang, words }, isSample) {
     const after = !wrong.size ? '全部一次答對，太厲害了！'
       : isSample ? '答錯的字也都再練過一次了。'
         : lost ? '有些答錯的字沒有傳回外掛。請確認 VocabMon 已開啟，再從字庫重新開始。' : `答錯的 ${wrong.size} 個字，明天會再複習。`;
-    const again = button('再練習一次', () => practice({ id, lang, words }, isSample), 'primary');
+    const again = button('再練習一次', () => practice(set, isSample), 'primary');
     const rows = [...entries].sort((a, b) => wrong.has(b.word) - wrong.has(a.word)).map((e) => {
       const ok = !wrong.has(e.word);
       const sign = Object.assign(el('span', 'key', ok ? '✓' : '✕'), { role: 'img', ariaLabel: ok ? '一次答對' : '答錯過' });
@@ -182,7 +196,7 @@ async function practice({ id, lang, words }, isSample) {
     });
     app.replaceChildren(el('div', 'quiz',
       el('div', 'flashcard', mascot('done'), el('h2', 'score', String(right), el('span', '', ` / ${entries.length} 一次答對`)), el('p', '', after)),
-      el('ul', 'results', ...rows),
+      el('ul', 'results', ...rows), skippedNote(),
       el('div', 'review-actions', again, isSample ? button('回首頁', () => home()) : '')));
     again.focus({ preventScroll: true });
     scrollTo(0, 0);
@@ -200,7 +214,7 @@ function home(problem = '') {
   if (note) { note.id = 'problem'; note.setAttribute('role', 'alert'); }
   // The same name as in the library, because the styles draw their scene there.
   const hero = el('section', '', el('div', '', el('h2', '', '把遇到的單字，練成記得的單字'),
-    el('p', '', '在網頁上雙擊英文、韓文、日文單字，存進自己的字庫，再到這裡用真實的句子練習。'),
+    el('p', '', '在網頁上雙擊英文、韓文、日文單字，存進自己的字庫，再到這裡用讀過的句子練習。'),
     el('div', 'actions', ...samples)), mascot('ready'));
   hero.id = 'today';
   const step = (paths, title, text) => el('li', '', icon(...paths), el('strong', '', title), text);
