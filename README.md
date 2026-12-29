@@ -113,6 +113,7 @@ The code is under the [MIT License](LICENSE). The dictionary files in `extension
 | Example sentences | [Tatoeba](https://tatoeba.org), converted to Traditional Chinese | CC BY 2.0 FR |
 | Conversion to Traditional Chinese | [OpenCC](https://github.com/BYVoid/OpenCC) | Apache 2.0 |
 | Fonts | [LXGW WenKai Mono TC](https://github.com/lxgw/LxgwWenkaiTC), shortened | OFL 1.1 |
+| Korean lettering in pictures | [Black Han Sans](https://github.com/zesstype/Black-Han-Sans), as outlines | OFL 1.1 |
 | Fonts | [Comic Mono](https://github.com/dtinth/comic-mono-font), shortened | MIT |
 
 The TOEIC list holds about 1,250 words beyond the 2,800 most basic ones, so very common words are not tagged. None of the lists is official. TOEIC and TOEFL are registered trademarks of ETS, and IELTS is a trademark of its owners. This project is not endorsed or approved by any of them.

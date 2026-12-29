@@ -1,19 +1,23 @@
 @import "/fonts/fonts.css";
 :root {
-  --page: light-dark(#f1e3c3, #131d2b); --card: light-dark(#fcf5e2, #1d2b3e); --text: light-dark(#33261a, #f3e8cf);
-  --muted: light-dark(#65513b, #bdb79f); --line: light-dark(#a98450, #6f6243); --soft: light-dark(#ecdcb4, #2c3d54);
-  --accent: light-dark(#7f3318, #f0c465); --on-accent: light-dark(#ffffff, #2b1f08);
-  --hero: light-dark(#1f3a5f, #1a3352); --on-hero: #fff8ea; --action: #f2c14e; --on-action: #33261a;
-  --mark: light-dark(#f7d27a, #6a4f16);
+  --page: light-dark(#f0e4ca, #17100b); --card: light-dark(#fbf3df, #2a1d13); --text: light-dark(#2b1a0f, #f0dfbd);
+  --muted: light-dark(#5c4126, #c4a87c); --line: light-dark(#8a6236, #6e4e2c); --soft: light-dark(#e6cf9f, #3d2a1a);
+  --accent: light-dark(#8a1c14, #f0b94a); --on-accent: light-dark(#fff6e0, #24160b);
+  --hero: #dcbc84; --on-hero: #2b1a0f; --action: #8a1c14; --on-action: #fff3d6;
+  --mark: light-dark(#eebd5a, #7a4a12);
   --font: "Comic Mono", "WenKai Mono", monospace; --font-word: var(--font); --font-phonetic: "WenKai Mono", monospace;
-  --radius: 6px; --radius-small: 5px; --border: 3px double var(--line); --turn: unroll .5s ease-out;
+  --radius: 3px; --radius-small: 3px; --border: 2px solid var(--line); --turn: unroll .6s ease-out;
   --review-mascot: flex;
-  --hero-art: linear-gradient(90deg, var(--hero) 40%, transparent 70%), url(/styles/voyage/chart.svg) right bottom / cover no-repeat;
+  --hero-art: linear-gradient(90deg, #dcbc8400, #dcbc84cc 6%, #dcbc84cc 36%, transparent 52%), url(/styles/voyage/scene.svg) right center / cover no-repeat;
   /* Full paths: a relative one would be looked up next to library.css, which uses it. */
   --mascot-ready: url(/styles/voyage/ready.svg); --mascot-done: url(/styles/voyage/done.svg); --mascot-empty: url(/styles/voyage/empty.svg); --mascot-remembered: url(/styles/voyage/remembered.svg); --mascot-forgotten: url(/styles/voyage/forgotten.svg);
 }
-.mascot { animation: sail 4s ease-in-out infinite; }
-.mascot[data-mood=remembered] { animation: flap .4s ease-out 2; }
+/* The torn edges of an old map. */
+#today { clip-path: polygon(0 3%, 5% 0, 13% 2%, 21% 0, 34% 3%, 46% 0, 58% 2%, 71% 0, 83% 3%, 94% 0, 100% 4%, 99.3% 22%, 100% 41%, 99% 63%, 100% 82%, 99% 98%, 88% 100%, 76% 97%, 63% 100%, 49% 98%, 37% 100%, 24% 97%, 12% 100%, 1% 98%, 0.6% 78%, 0 57%, 0.8% 35%, 0 18%); border-radius: 0; }
+.flashcard { box-shadow: inset 0 0 60px #6b3f1c40; }
+.review-word, #today h2 { letter-spacing: .02em; }
+.mascot { animation: sail 5s ease-in-out infinite; }
+.mascot[data-mood=remembered] { animation: flip .7s ease-in-out; }
 @keyframes unroll { from { clip-path: inset(0 48%); } to { clip-path: inset(0); } }
-@keyframes sail { 25% { transform: rotate(-3deg) translateY(2px); } 75% { transform: rotate(3deg) translateY(-3px); } }
-@keyframes flap { 50% { transform: translateY(-12px); } }
+@keyframes sail { 25% { transform: rotate(-2.5deg) translateY(2px); } 75% { transform: rotate(2.5deg) translateY(-3px); } }
+@keyframes flip { 50% { transform: scaleX(.05); } }

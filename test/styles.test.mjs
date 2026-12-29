@@ -74,8 +74,8 @@ test('every style folder can be chosen in the settings', () => {
   assert.equal(new Set(STYLES.map((s) => s.label)).size, STYLES.length, 'labels differ');
 });
 
-test('the hand-drawn, Taiwanese, Age of Sail, Cyberpunk and K-pop styles use the handwritten, monospaced fonts', () => {
-  for (const id of ['cat', 'cloud', 'bear', 'boba', 'voyage', 'cyber', 'kpop']) {
+test('the hand-drawn, Taiwanese and Age of Sail styles use the handwritten, monospaced fonts', () => {
+  for (const id of ['cat', 'cloud', 'bear', 'boba', 'voyage']) {
     assert.match(css(id), /^@import "\/fonts\/fonts\.css";/, id);
     assert.match(css(id), /--font: "Comic Mono", "WenKai Mono", monospace;/, id);
   }
@@ -87,4 +87,18 @@ test('the office style has no movement and neutral words, and every style has wo
   assert.equal(wordsOf('office').forgotten, '忘了，稍後再考一次');
   assert.notDeepEqual(wordsOf('office'), wordsOf('animals'));
   for (const { id } of STYLES) for (const mood of ['ready', 'remembered', 'forgotten']) assert.ok(wordsOf(id)[mood], `${id} ${mood}`);
+});
+
+test('Cyberpunk is dark in every setting, on the card too', () => {
+  assert.doesNotMatch(css('cyber'), /light-dark/);
+  assert.match(css('cyber'), /:root:root:root \{ color-scheme: dark; \}/);
+  for (const [name, [light, dark]] of Object.entries(STYLES.find((s) => s.id === 'cyber').card)) assert.equal(light, dark, name);
+});
+
+test('Cyberpunk and K-pop use a clear monospaced font of the system', () => {
+  for (const id of ['cyber', 'kpop']) assert.match(css(id), /--font: ui-monospace, .*monospace;/, id);
+});
+
+test('Age of Sail, Cyberpunk and K-pop have a scene behind the words of the day', () => {
+  for (const id of ['voyage', 'cyber', 'kpop']) assert.ok(css(id).includes(`url(/styles/${id}/scene.svg)`), id);
 });
