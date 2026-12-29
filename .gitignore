@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+__pycache__/
+# Raw sources for scripts/build_data.py
+/ecdict.csv
+/tsl.csv
