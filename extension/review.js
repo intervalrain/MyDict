@@ -5,6 +5,9 @@ import { highlight } from './lib/highlight.js';
 import { answer } from './lib/schedule.js';
 import { loadShard } from './lib/shards.js';
 
+// Shown by styles with a mascot next to the flashcard. Never blame anyone for forgetting.
+const CHEERS = { ready: '一起複習吧', remembered: '記住了，真棒！', forgotten: '沒關係，等一下再看一次' };
+
 function mascot(mood) {
   const node = el('div', 'mascot');
   node.dataset.mood = mood;
@@ -72,7 +75,7 @@ export function review(box, records) {
           Object.assign(document.createElement('progress'), { max: records.length, value: done, ariaLabel: '進度' }),
           el('span', 'muted', `${done} / ${records.length}`, forgotten.has(record.word) && '　再考一次'),
           button('結束', leave)),
-        el('div', 'review-mascot', mascot(mood)),
+        el('div', 'review-mascot', mascot(mood), el('p', 'muted', CHEERS[mood])),
         el('div', 'flashcard',
           el('h2', 'review-word', record.word),
           sentence && el('p', 'review-sentence english', ...parts.map((p) => (p.hit ? el('mark', '', p.text) : p.text)))),

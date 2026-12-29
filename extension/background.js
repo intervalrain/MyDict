@@ -3,7 +3,7 @@ import { getCache, getSetting, getWord, putCache, updateWord } from './lib/db.js
 import { loadShard } from './lib/shards.js';
 import { examTags } from './lib/exams.js';
 import { saveWord } from './lib/schedule.js';
-import { cardColors, lookOf } from './lib/styles.js';
+import { cardVariables, lookOf } from './lib/styles.js';
 import { pickVoice } from './lib/voice.js';
 
 // One request per word at a time, shared by the card, saving and the library.
@@ -70,7 +70,7 @@ const handlers = {
     if (!entry) return null;
     const [saved, mode, stored] = await Promise.all([getWord(entry.word), getSetting('exam'), getSetting('look')]);
     const look = lookOf(stored);
-    return { ...entry, saved: Boolean(saved), tags: examTags(entry.exams, mode), look: { scheme: look.scheme, colors: cardColors(look) } };
+    return { ...entry, saved: Boolean(saved), tags: examTags(entry.exams, mode), look: { scheme: look.scheme, variables: cardVariables(look) } };
   },
   english: ({ entry }) => english(entry),
   online: ({ entry }) => online(entry),

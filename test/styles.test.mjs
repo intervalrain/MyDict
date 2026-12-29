@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { STYLES, cardColors, lookOf } from '../extension/lib/styles.js';
+import { STYLES, cardVariables, lookOf } from '../extension/lib/styles.js';
 
 const file = (path) => new URL(`../extension/${path}`, import.meta.url);
 const css = (id) => readFileSync(file(`styles/${id}/style.css`), 'utf8');
@@ -53,5 +53,10 @@ test('an unknown or missing look falls back to the simple style', () => {
   assert.deepEqual(lookOf(undefined), { style: 'simple', scheme: '' });
   assert.deepEqual(lookOf({ style: 'gone', scheme: 'pink' }), { style: 'simple', scheme: '' });
   assert.deepEqual(lookOf({ scheme: 'dark' }), { style: 'simple', scheme: 'dark' });
-  assert.match(cardColors(lookOf()), /--bg: light-dark\(#ffffff, #20253a\);/);
+  assert.match(cardVariables(lookOf()), /--bg: light-dark\(#ffffff, #20253a\);.*--radius: 14px;/);
+});
+
+test('the animals style can be chosen, and moves only in ways that "reduce motion" stops', () => {
+  assert.equal(lookOf({ style: 'animals' }).style, 'animals');
+  assert.match(readFileSync(file('library.css'), 'utf8'), /prefers-reduced-motion: reduce\) \{\s*\*, ::before, ::after \{ animation: none !important; transition: none !important; \}/);
 });
