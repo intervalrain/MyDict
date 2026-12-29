@@ -7,7 +7,7 @@ import { retag } from './lib/migrate.js';
 import { needsHant, withHant } from './lib/hant.js';
 import { loadHant, loadShard } from './lib/shards.js';
 import { EXAMS, examTags } from './lib/exams.js';
-import { button, el } from './lib/dom.js';
+import { button, el, speakButton } from './lib/dom.js';
 import { applyLook, changeLook } from './lib/look.js';
 import { allowMore, daysUntil, limitOf, planToday, restart } from './lib/schedule.js';
 import { SCHEMES, STYLES } from './lib/styles.js';
@@ -70,7 +70,7 @@ function renderBody(body, record) {
   if (!record.online?.complete) body.append(el('p', 'muted', '網路資料尚未抓齊，下次展開會再試。'));
 
   body.append(el('div', 'actions',
-    button('🔊 發音', () => chrome.runtime.sendMessage({ type: 'play', url: english?.audio ?? '', word: record.word })),
+    speakButton(() => chrome.runtime.sendMessage({ type: 'play', url: english?.audio ?? '', word: record.word })),
     button(record.status === 'known' ? '改回學習中' : '標為已學會', async () => {
       await updateWord(record.word, (r) => r && (r.status === 'known' ? restart(r, Date.now()) : { ...r, status: 'known' }));
       refresh();
