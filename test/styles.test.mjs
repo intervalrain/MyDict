@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { STYLES, cardVariables, lookOf } from '../extension/lib/styles.js';
 
 const file = (path) => new URL(`../extension/${path}`, import.meta.url);
@@ -67,4 +67,16 @@ test('the handwritten fonts are bundled, small, and come with their licenses', (
   for (const [, name] of rules.matchAll(/url\((.+?)\)/g)) assert.ok(statSync(file(`fonts/${name}`)).size < 2.5e6, name);
   assert.match(readFileSync(file('fonts/WENKAI-LICENSE.txt'), 'utf8'), /SIL Open Font License/i);
   assert.match(readFileSync(file('fonts/COMIC-MONO-LICENSE.txt'), 'utf8'), /MIT License/);
+});
+
+test('every style folder can be chosen in the settings', () => {
+  assert.deepEqual(STYLES.map((s) => s.id).sort(), readdirSync(file('styles')).filter((name) => !name.startsWith('.')).sort());
+  assert.equal(new Set(STYLES.map((s) => s.label)).size, STYLES.length, 'labels differ');
+});
+
+test('the hand-drawn, Taiwanese and Age of Sail styles use the handwritten, monospaced fonts', () => {
+  for (const id of ['cat', 'cloud', 'bear', 'boba', 'voyage']) {
+    assert.match(css(id), /^@import "\/fonts\/fonts\.css";/, id);
+    assert.match(css(id), /--font: "Comic Mono", "WenKai Mono", monospace;/, id);
+  }
 });
