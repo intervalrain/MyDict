@@ -5,7 +5,7 @@ import { toCsv } from './lib/csv.js';
 import { lookupLocal } from './lib/dictionary.js';
 import { retag } from './lib/migrate.js';
 import { needsHant, withHant } from './lib/hant.js';
-import { loadForms, loadGrammar, loadHant, loadShard, loadUsage } from './lib/shards.js';
+import { loadForms, loadHant, loadShard, loadUsage } from './lib/shards.js';
 import { EXAMS, examTags } from './lib/exams.js';
 import { button, el, speakButton, usageList } from './lib/dom.js';
 import { applyLook, changeLook } from './lib/look.js';
@@ -15,8 +15,6 @@ import { wordForms } from './lib/forms.js';
 import { makeMovable, makeTabs } from './lib/window.js';
 import { TRIGGERS, switchSite } from './lib/trigger.js';
 import { wordUsage } from './lib/usage.js';
-import { TOPICS, nextRound, topicState } from './lib/grammar.js';
-import { lesson, practice } from './practice.js';
 import { review } from './review.js';
 
 const $ = (id) => document.getElementById(id);
@@ -205,7 +203,6 @@ async function refresh() {
   [words, mode, limit, extra] = await Promise.all([allWords(), ...['exam', 'limit', 'extra'].map((key) => getSetting(key))]);
   $('welcome').hidden = mode !== undefined;
   render();
-  await renderGrammarTopics();
 }
 
 async function startReview() {
@@ -225,31 +222,6 @@ async function startReview() {
   $('start').focus();
 }
 $('start').onclick = startReview;
-
-/** Show a topic in place of the library: its lesson, or questions at once. */
-async function openTopic({ id, label }, withLesson) {
-  const { lesson: sections, questions } = await loadGrammar(id);
-  $('library').hidden = true;
-  if (!withLesson || await lesson($('review'), label, sections)) {
-    await practice($('review'), nextRound(questions, (await getSetting('grammar')) ?? {}, Date.now()));
-  }
-  await renderGrammarTopics();
-  $('library').hidden = false;
-  $('topics').querySelector(`[data-topic=${id}] .primary`).focus();
-}
-
-async function renderGrammarTopics() {
-  const progress = (await getSetting('grammar')) ?? {};
-  $('topics').replaceChildren(...await Promise.all(TOPICS.map(async (topic) => {
-    const { total, seen, due, score, weak } = topicState((await loadGrammar(topic.id)).questions, progress, Date.now());
-    const facts = seen ? [`做過 ${seen} / ${total} 題`, `最近答對 ${score}%`, due > 0 && `${due} 題要再練`] : [`${total} 題，還沒開始`];
-    const node = el('div', 'topic',
-      el('div', '', el('strong', '', topic.label), weak && el('span', 'badge current', '要加強'), el('p', 'muted', facts.filter(Boolean).join('　'))),
-      el('div', 'actions', button('講解', () => openTopic(topic, true)), button('練習', () => openTopic(topic, false), 'primary')));
-    node.dataset.topic = topic.id;
-    return node;
-  })));
-}
 
 async function chooseMode(code) {
   await putSetting('exam', code);

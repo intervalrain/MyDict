@@ -26,7 +26,6 @@ VocabMon 單字怪陪你把網頁上遇到的單字，變成真正記得的單�
 
 【記】
 • Flashcard 複習：記得的字隔 1、3、7、14、30 天再考，忘了的字當次再考一次
-• 文法練習：多益 Part 5 題型的原創題目，每題都有解說，答錯的隔天再出現
 • 每天張數可以自己調整，圖示會顯示今天還剩幾張
 
 【選一個喜歡的風格】
@@ -50,7 +49,7 @@ VocabMon 單字怪陪你把網頁上遇到的單字，變成真正記得的單�
 **Single purpose**:
 
 ```
-Learn English for exams: look up words on web pages, save the ones the user chooses, and practice them and their grammar with flashcards and short questions.
+Look up English words on web pages, save the ones the user chooses, and review them as flashcards.
 ```
 
 **Why each permission is needed**:
