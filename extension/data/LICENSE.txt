@@ -12,3 +12,8 @@ https://creativecommons.org/licenses/by-sa/4.0/
 hant.json, which turns Simplified into Traditional Chinese, comes from OpenCC,
 https://github.com/BYVoid/OpenCC, Apache License 2.0 (see OPENCC-LICENSE.txt).
 Changes: several of its dictionaries combined into one file.
+
+english/a.json to english/z.json, the English definitions of exam words, come
+from WordNet 3.0, Copyright 2006 by Princeton University (see
+WORDNET-LICENSE.txt). Changes: only the exam words, with up to three meanings
+for each part of speech.

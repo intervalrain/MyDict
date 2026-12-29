@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { lookupLocal, lookupOnline, normalize, parseEnglish, parseExamples } from '../extension/lib/dictionary.js';
+import { bundledEnglish, lookupLocal, lookupOnline, normalize, parseEnglish, parseExamples } from '../extension/lib/dictionary.js';
 import { EXAMS, examTags } from '../extension/lib/exams.js';
 import { retag, toEntry } from '../extension/lib/migrate.js';
 import { toCsv } from '../extension/lib/csv.js';
@@ -76,4 +76,39 @@ test('words from v0.1.0 get the exam tags added since', async () => {
   const changed = await retag(records, (w) => lookupLocal(w, shard));
   assert.deepEqual(changed.map((c) => c.word), ['mitigate']);
   assert.match(changed[0].exams, /i/);
+});
+
+test('exam words have bundled English definitions, so the web dictionary is not asked', async () => {
+  const load = async (letter) => JSON.parse(await readFile(new URL(`../extension/data/english/${letter}.json`, import.meta.url), 'utf8'));
+  const shard = async (letter) => JSON.parse(await readFile(new URL(`../extension/data/${letter}.json`, import.meta.url), 'utf8'));
+  const bundled = (entry) => bundledEnglish(entry, load);
+  // One word each of TOEIC, TOEFL and IELTS, without a network.
+  const offline = async () => { throw new Error('offline'); };
+  for (const [word, code] of [['invoice', 'b'], ['negotiate', 't'], ['accommodate', 'i']]) {
+    const entry = await lookupLocal(word, shard);
+    assert.ok(entry.exams.includes(code) && entry.zh, word);
+    const { english, all } = lookupOnline(entry, offline, bundled);
+    assert.ok((await english).meanings[0].definitions[0].text, word);
+    const result = await all;
+    assert.ok(result.english.meanings.length && !result.complete, 'examples are tried again later');
+  }
+  const asked = [];
+  const fetcher = async (url) => { asked.push(new URL(url).host); return Response.json({ data: [] }); };
+  await lookupOnline({ word: 'invoices', lemma: 'invoice', zh: '' }, fetcher, bundled).all;
+  assert.ok(!asked.includes('api.dictionaryapi.dev'));
+  await lookupOnline({ word: 'whereas', lemma: '', zh: '' }, async (url) => { asked.push(new URL(url).host); return Response.json([]); }, bundled).all;
+  assert.ok(asked.includes('api.dictionaryapi.dev'), 'other words still use it');
+});
+
+test('at least 98% of the exam words have an English definition', async () => {
+  let words = 0;
+  let defined = 0;
+  for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
+    const read = async (path) => JSON.parse(await readFile(new URL(`../extension/data/${path}.json`, import.meta.url), 'utf8'));
+    const [shard, english] = await Promise.all([read(letter), read(`english/${letter}`)]);
+    const exam = Object.keys(shard).filter((word) => shard[word][4]);
+    words += exam.length;
+    defined += exam.filter((word) => Object.hasOwn(english, word)).length;
+  }
+  assert.ok(defined / words >= 0.98, `${defined} of ${words}`);
 });

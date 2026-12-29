@@ -1,8 +1,8 @@
-import { lookupLocal, lookupOnline } from './lib/dictionary.js';
+import { bundledEnglish, lookupLocal, lookupOnline } from './lib/dictionary.js';
 import { backUp } from './lib/backup-file.js';
 import { allWords, getCache, getSetting, getWord, onChange, putCache, putSetting, updateWord } from './lib/db.js';
 import { needsHant, withHant } from './lib/hant.js';
-import { loadHant, loadShard } from './lib/shards.js';
+import { loadEnglish, loadHant, loadShard } from './lib/shards.js';
 import { examTags } from './lib/exams.js';
 import { dayOf, planToday, saveWord } from './lib/schedule.js';
 import { cardVariables, lookOf } from './lib/styles.js';
@@ -46,7 +46,7 @@ const inFlight = new Map();
 function start(entry) {
   let lookup = inFlight.get(entry.word);
   if (!lookup) {
-    lookup = lookupOnline(entry);
+    lookup = lookupOnline(entry, fetch, (e) => bundledEnglish(e, loadEnglish));
     inFlight.set(entry.word, lookup);
     lookup.all.finally(() => inFlight.delete(entry.word));
   }
