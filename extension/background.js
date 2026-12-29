@@ -1,11 +1,12 @@
 import { lookupLocal, lookupOnline } from './lib/dictionary.js';
 import { backUp } from './lib/backup-file.js';
-import { allWords, getCache, getSetting, getWord, onChange, putCache, updateWord } from './lib/db.js';
+import { allWords, getCache, getSetting, getWord, onChange, putCache, putSetting, updateWord } from './lib/db.js';
 import { needsHant, withHant } from './lib/hant.js';
 import { loadHant, loadShard } from './lib/shards.js';
 import { examTags } from './lib/exams.js';
 import { dayOf, planToday, saveWord } from './lib/schedule.js';
 import { cardVariables, lookOf } from './lib/styles.js';
+import { mayOpen, switchSite } from './lib/trigger.js';
 import { pickVoice } from './lib/voice.js';
 
 // Changes often come together, such as saving a word and its web answer a moment later.
@@ -107,6 +108,11 @@ const handlers = {
     const look = lookOf(stored);
     return { ...entry, saved: Boolean(saved), tags: examTags(entry.exams, mode), look: { scheme: look.scheme, variables: cardVariables(look) } };
   },
+  async mayOpen({ alt, site }) {
+    const [trigger, offSites] = await Promise.all([getSetting('trigger'), getSetting('offSites')]);
+    return mayOpen({ trigger, offSites }, { alt, site });
+  },
+  switchSite: async ({ site, off }) => putSetting('offSites', switchSite(await getSetting('offSites'), site, off)),
   english: ({ entry }) => english(entry),
   online: ({ entry }) => online(entry),
   enrich: ({ entry }) => enrich(entry),

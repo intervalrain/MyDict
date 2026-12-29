@@ -11,6 +11,7 @@ import { button, el } from './lib/dom.js';
 import { applyLook, changeLook } from './lib/look.js';
 import { allowMore, daysUntil, limitOf, planToday, restart } from './lib/schedule.js';
 import { SCHEMES, STYLES } from './lib/styles.js';
+import { TRIGGERS, switchSite } from './lib/trigger.js';
 import { review } from './review.js';
 
 const $ = (id) => document.getElementById(id);
@@ -209,6 +210,20 @@ function choices(id, options, current, choose) {
   $(id).append(group);
 }
 
+async function renderOffSites() {
+  const sites = (await getSetting('offSites')) ?? [];
+  $('off-sites').hidden = !sites.length;
+  $('off-list').replaceChildren(...sites.map((site) => {
+    const node = button('恢復', async () => {
+      await putSetting('offSites', switchSite(await getSetting('offSites'), site, false));
+      await renderOffSites();
+    });
+    node.type = 'button';
+    node.ariaLabel = `在 ${site} 恢復`;
+    return el('p', 'setting', el('span', '', site), node);
+  }));
+}
+
 async function openSettings() {
   const look = await applyLook();
   await renderBackup();
@@ -216,6 +231,8 @@ async function openSettings() {
   choices('set-style', STYLES.map((s) => ({ value: s.id, label: s.label })), look.style, (style) => changeLook({ style }));
   choices('set-scheme', SCHEMES.map((s) => ({ value: s.id, label: s.label })), look.scheme, (scheme) => changeLook({ scheme }));
   $('set-limit').value = limitOf(limit);
+  choices('set-trigger', TRIGGERS.map((t) => ({ value: t.id, label: t.label })), (await getSetting('trigger')) ?? '', (id) => putSetting('trigger', id));
+  await renderOffSites();
   $('set-style').hidden = STYLES.length < 2;
   $('settings').showModal();
 }

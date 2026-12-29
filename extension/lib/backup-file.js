@@ -8,8 +8,9 @@ import { FILE_NAME, makeBackup, mergeEntry, readBackup } from './backup.js';
 const state = (change) => getSetting('backupState').then((old) => putSetting('backupState', { ...old, ...change }));
 
 export async function backupText() {
-  const [entries, exam, look, limit] = await Promise.all([allWords(), ...['exam', 'look', 'limit'].map((key) => getSetting(key))]);
-  return makeBackup(entries, { exam, look, limit }, Date.now());
+  const keys = ['exam', 'look', 'limit', 'trigger', 'offSites'];
+  const [entries, ...values] = await Promise.all([allWords(), ...keys.map((key) => getSetting(key))]);
+  return makeBackup(entries, Object.fromEntries(keys.map((key, i) => [key, values[i]])), Date.now());
 }
 
 /** Write the file now. Never throws: saving and reviewing go on without a backup. */
