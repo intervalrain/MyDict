@@ -1,29 +1,29 @@
 (() => {
+  // The colors come from the background as variables, with those of the simple style until then.
   const CSS = `
     :host { all: initial; }
     .card { position: fixed; z-index: 2147483647; box-sizing: border-box; width: 340px; max-width: calc(100vw - 16px);
-      max-height: 400px; overflow: auto; padding: 14px 16px; border-radius: 12px; border: 1px solid #d9dde3;
-      background: #fff; color: #1d2430; box-shadow: 0 8px 28px #0003;
-      font: 14px/1.55 system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+      max-height: 400px; overflow: auto; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line, #8888);
+      color-scheme: light dark; background: var(--bg, light-dark(#fff, #20253a)); color: var(--text, light-dark(#1b2540, #eceefa));
+      box-shadow: 0 10px 32px #0000003d; font: 14px/1.55 system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .card[data-scheme=light] { color-scheme: light; }
+    .card[data-scheme=dark] { color-scheme: dark; }
     .head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .word { font-size: 20px; font-weight: 700; }
-    .muted { color: #5d6878; font-size: 13px; }
-    .badge { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 9px; background: #e3edff; color: #1c4fa8; }
-    .badge.current { background: #1c4fa8; color: #fff; }
+    .word, .english { font-family: Charter, "Iowan Old Style", Georgia, serif; }
+    .word { font-size: 23px; line-height: 1.3; font-weight: 700; }
+    .english { font-size: 15px; }
+    .muted { color: var(--muted, inherit); font-size: 13px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 9px; background: var(--soft); color: var(--accent); }
+    .badge.current { background: var(--accent); color: var(--bg); }
     .zh { white-space: pre-line; margin: 8px 0; }
-    .section { border-top: 1px solid #e6e9ee; padding-top: 8px; margin-top: 8px; }
+    .section { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; }
     .section p { margin: 0 0 6px; }
-    button { font: inherit; cursor: pointer; border: 1px solid #c9d0da; border-radius: 8px; background: transparent; color: inherit; padding: 3px 10px; }
-    button:focus-visible { outline: 2px solid #2f6fde; outline-offset: 1px; }
-    .save { background: #2459b8; border-color: #2459b8; color: #fff; }
-    .save:disabled { background: transparent; color: #23744a; border-color: #23744a; cursor: default; }
-    .actions { display: flex; gap: 8px; margin-top: 10px; }
-    @media (prefers-color-scheme: dark) {
-      .card { background: #1e232b; color: #e8ebf0; border-color: #3a424e; }
-      .muted { color: #a4afbd; } .badge { background: #26406e; color: #cfe0ff; } .badge.current { background: #cfe0ff; color: #14284d; }
-      .section { border-color: #3a424e; } button { border-color: #4a5462; }
-      .save:disabled { color: #7fd0a3; border-color: #7fd0a3; }
-    }`;
+    button { font: inherit; cursor: pointer; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: inherit; padding: 4px 12px; }
+    button:hover { border-color: var(--accent); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .save { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
+    .save:disabled { background: transparent; color: var(--accent); cursor: default; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }`;
 
   let host = null;
 
@@ -80,7 +80,8 @@
     const examples = [...data.examples, ...(own ? [{ en: own.example, zh: '' }] : [])].slice(0, 2);
     if (examples.length) box.append(el('p', 'muted', '例句'));
     for (const example of examples) {
-      const p = el('p', '', example.en);
+      const p = el('p');
+      p.append(el('span', 'english', example.en));
       if (example.zh) p.append(el('br'), el('span', 'muted', example.zh));
       box.append(p);
     }
@@ -106,6 +107,8 @@
       if (host !== current) return;
       if (!entry) return close();
 
+      card.dataset.scheme = entry.look.scheme;
+      card.style.cssText += entry.look.colors;
       const head = el('div', 'head');
       const phonetic = el('span', 'muted', entry.phonetic && `/${entry.phonetic}/`);
       const speak = el('button', '', '🔊');

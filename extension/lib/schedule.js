@@ -14,6 +14,14 @@ const reviewOf = (record) => record.review ?? { step: 0, due: '', answers: [] };
 
 export const isDue = (record, now) => record.status === 'learning' && reviewOf(record).due <= dayOf(now);
 
+/** Days until the word is reviewed: 0 when it is due, Infinity when it is learned. */
+export function daysUntil(record, now) {
+  if (record.status !== 'learning') return Infinity;
+  if (isDue(record, now)) return 0;
+  // Rounding evens out the hour that daylight saving time adds or removes.
+  return Math.round((new Date(`${reviewOf(record).due}T00:00`) - new Date(`${dayOf(now)}T00:00`)) / 864e5);
+}
+
 /** Learn a word from the start: first asked tomorrow. */
 export const restart = (record, now) =>
   ({ ...record, status: 'learning', review: { ...reviewOf(record), step: 0, due: dayOf(now, 1) } });
