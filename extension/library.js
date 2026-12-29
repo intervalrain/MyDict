@@ -1,5 +1,9 @@
-import { allWords, deleteWord, updateWord } from './lib/db.js';
+import { allWords, deleteWord, getSetting, putSetting, updateWord } from './lib/db.js';
 import { toCsv } from './lib/csv.js';
+import { lookupLocal } from './lib/dictionary.js';
+import { retag } from './lib/migrate.js';
+import { loadShard } from './lib/shards.js';
+import { EXAMS, examTags } from './lib/exams.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, className, ...children) => {
@@ -15,6 +19,7 @@ const link = (href, label) => /^https?:/.test(href)
 
 let words = [];
 let deleted = null;
+let mode; // an exam code, '' for none, undefined until the user has answered
 
 function visible() {
   const query = $('search').value.trim().toLowerCase();
@@ -70,8 +75,7 @@ function row(record, open) {
   const body = el('div', 'body');
   const node = el('details', '',
     el('summary', '', el('strong', '', record.word), el('span', 'gloss', record.zh.split('\n')[0]),
-      record.exams.includes('b') && el('span', 'badge', '多益'),
-      record.exams.includes('t') && el('span', 'badge', '托福'),
+      ...examTags(record.exams, mode).map((tag) => el('span', tag.current ? 'badge current' : 'badge', tag.label)),
       record.status === 'known' && el('span', 'muted', '已學會')),
     body);
   node.dataset.word = record.word;
@@ -89,7 +93,8 @@ function row(record, open) {
 function render() {
   const open = new Set([...document.querySelectorAll('details[open]')].map((d) => d.dataset.word));
   const count = (test) => words.filter(test).length;
-  $('summary').textContent = `共 ${words.length} 字，多益 ${count((r) => r.exams.includes('b'))}，托福 ${count((r) => r.exams.includes('t'))}，已學會 ${count((r) => r.status === 'known')}`;
+  $('summary').textContent = [`共 ${words.length} 字`, ...EXAMS.map((e) => `${e.label} ${count((r) => r.exams.includes(e.code))}`),
+    `已學會 ${count((r) => r.status === 'known')}`].join('，');
   const rows = visible().map((r) => row(r, open.has(r.word)));
   const undo = deleted && el('p', '', `已刪除 ${deleted.word} `, button('復原', async () => {
     const record = deleted;
@@ -102,9 +107,25 @@ function render() {
 }
 
 async function refresh() {
-  words = await allWords();
+  [words, mode] = await Promise.all([allWords(), getSetting('exam')]);
+  $('welcome').hidden = mode !== undefined;
+  $('mode-label').hidden = mode === undefined;
+  $('mode').value = mode ?? '';
   render();
 }
+
+async function chooseMode(code) {
+  await putSetting('exam', code);
+  await refresh();
+}
+
+for (const { code, name, label } of EXAMS) {
+  $('exam').append(new Option(`${label} ${name}`, code));
+  $('mode').append(new Option(`${label} ${name}`, code));
+  $('choices').append(button(`${label} ${name}`, () => chooseMode(code)));
+}
+$('choices').append(button('先跳過', () => chooseMode('')));
+$('mode').addEventListener('change', () => chooseMode($('mode').value));
 
 for (const id of ['search', 'exam', 'status', 'sort']) $(id).addEventListener('input', render);
 $('export').onclick = () => {
@@ -113,4 +134,15 @@ $('export').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-refresh();
+// Words saved by an older version lack the exam tags added since.
+async function retagOnce() {
+  if (!(await getSetting('retag'))) return;
+  for (const { word, exams } of await retag(words, (w) => lookupLocal(w, loadShard))) {
+    await updateWord(word, (record) => record && { ...record, exams });
+  }
+  await putSetting('retag', false);
+  await refresh();
+}
+
+await refresh();
+await retagOnce();
