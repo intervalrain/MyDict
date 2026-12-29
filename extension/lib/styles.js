@@ -41,6 +41,12 @@ export const STYLES = [
     card: { bg: ['#fffdf7', '#212e27'], text: ['#2b211b', '#f3efe3'], muted: ['#62574c', '#b7c2b6'], line: ['#14684a', '#4f7a66'], accent: ['#14684a', '#8fd9b4'], soft: ['#e3f0e4', '#2d463a'] },
     shape: { width: '2px', radius: '14px' },
   },
+  {
+    id: 'voyage',
+    label: '大航海',
+    card: { bg: ['#fcf5e2', '#1d2b3e'], text: ['#33261a', '#f3e8cf'], muted: ['#65513b', '#bdb79f'], line: ['#a98450', '#6f6243'], accent: ['#7f3318', '#f0c465'], soft: ['#ecdcb4', '#2c3d54'] },
+    shape: { width: '3px', radius: '6px' },
+  },
 ];
 
 export const SCHEMES = [
