@@ -1,0 +1,19 @@
+@import "/fonts/fonts.css";
+:root {
+  --page: light-dark(#fff3fa, #221428); --card: light-dark(#ffffff, #301e39); --text: light-dark(#40204a, #fbeaf6);
+  --muted: light-dark(#765680, #d0b3d2); --line: light-dark(#f0b3da, #6d4579); --soft: light-dark(#fde4f3, #4a2b55);
+  --accent: light-dark(#a3237f, #ffa6dc); --on-accent: light-dark(#ffffff, #3a1030);
+  --hero: light-dark(#7a2f9e, #642683); --on-hero: #ffffff; --action: #ffe25e; --on-action: #40204a;
+  --mark: light-dark(#ffe98a, #6b4f16);
+  --font: "Comic Mono", "WenKai Mono", monospace; --font-word: var(--font); --font-phonetic: "WenKai Mono", monospace;
+  --radius: 22px; --radius-small: 18px; --border: 2px solid var(--line); --turn: photocard .5s ease-out;
+  --review-mascot: flex;
+  --hero-art: radial-gradient(circle at 82% 45%, #ffffff40, transparent 32%), radial-gradient(circle, #ffffff2e 1.5px, transparent 2px) 0 0 / 22px 22px, linear-gradient(120deg, transparent 50%, #ff6fb566);
+  /* Full paths: a relative one would be looked up next to library.css, which uses it. */
+  --mascot-ready: url(/styles/kpop/ready.svg); --mascot-done: url(/styles/kpop/done.svg); --mascot-empty: url(/styles/kpop/empty.svg); --mascot-remembered: url(/styles/kpop/remembered.svg); --mascot-forgotten: url(/styles/kpop/forgotten.svg);
+}
+.flashcard { box-shadow: inset 0 0 0 7px var(--card), inset 0 0 0 9px var(--soft); }
+.mascot { animation: wave 1.8s ease-in-out infinite; }
+.mascot[data-mood=remembered] { animation: wave .6s ease-in-out 2; }
+@keyframes photocard { from { opacity: .3; transform: perspective(900px) rotateY(70deg) rotate(3deg); } }
+@keyframes wave { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }

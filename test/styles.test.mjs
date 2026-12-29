@@ -74,8 +74,8 @@ test('every style folder can be chosen in the settings', () => {
   assert.equal(new Set(STYLES.map((s) => s.label)).size, STYLES.length, 'labels differ');
 });
 
-test('the hand-drawn, Taiwanese and Age of Sail styles use the handwritten, monospaced fonts', () => {
-  for (const id of ['cat', 'cloud', 'bear', 'boba', 'voyage']) {
+test('the hand-drawn, Taiwanese, Age of Sail, Cyberpunk and K-pop styles use the handwritten, monospaced fonts', () => {
+  for (const id of ['cat', 'cloud', 'bear', 'boba', 'voyage', 'cyber', 'kpop']) {
     assert.match(css(id), /^@import "\/fonts\/fonts\.css";/, id);
     assert.match(css(id), /--font: "Comic Mono", "WenKai Mono", monospace;/, id);
   }
