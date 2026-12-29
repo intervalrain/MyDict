@@ -2,7 +2,8 @@ import { allWords, deleteWord, getSetting, putSetting, updateWord } from './lib/
 import { toCsv } from './lib/csv.js';
 import { lookupLocal } from './lib/dictionary.js';
 import { retag } from './lib/migrate.js';
-import { loadShard } from './lib/shards.js';
+import { needsHant, withHant } from './lib/hant.js';
+import { loadHant, loadShard } from './lib/shards.js';
 import { EXAMS, examTags } from './lib/exams.js';
 import { button, el } from './lib/dom.js';
 import { applyLook, changeLook } from './lib/look.js';
@@ -220,6 +221,17 @@ async function retagOnce() {
   await refresh();
 }
 
+/** Words saved before 0.8.0 may have example translations in Simplified Chinese. */
+async function convertExamples() {
+  const old = words.filter((r) => needsHant(r.online));
+  for (const { word, online } of old) {
+    const converted = await withHant(online, loadHant);
+    await updateWord(word, (record) => record && { ...record, online: converted });
+  }
+  if (old.length) await refresh();
+}
+
 await applyLook();
 await refresh();
 await retagOnce();
+await convertExamples();

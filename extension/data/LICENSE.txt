@@ -8,3 +8,7 @@ https://creativecommons.org/licenses/by-sa/4.0/
 - TOEIC tags: TOEIC Service List 1.2 by Browne, C. and Culligan, B.,
   https://www.newgeneralservicelist.com/toeic-service-list, CC BY-SA 4.0.
   Changes: only the headwords are used, as tags.
+
+hant.json, which turns Simplified into Traditional Chinese, comes from OpenCC,
+https://github.com/BYVoid/OpenCC, Apache License 2.0 (see OPENCC-LICENSE.txt).
+Changes: several of its dictionaries combined into one file.

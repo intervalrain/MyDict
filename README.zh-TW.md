@@ -64,6 +64,7 @@ extension/lib/highlight.js    在原句裡找出單字
 extension/lib/db.js           IndexedDB：每種語言一個字庫、查過的結果、設定
 extension/lib/migrate.js      把舊版存的字更新成新格式
 extension/lib/exams.js        支援的考試與標記
+extension/lib/hant.js         簡體轉繁體
 extension/lib/csv.js          匯出 CSV
 extension/styles/             每種風格一個資料夾：顏色、字型、圖片
 extension/fonts/              手寫等寬字型
@@ -87,6 +88,8 @@ npm test
 python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 ```
 
+簡轉繁的對照表用 `scripts/build_hant.py` 從 OpenCC 的原始檔產生。
+
 ## 參與開發
 
 功能需求與進度都在 [issues](https://github.com/intervalrain/VocabMon/issues) 與 [milestones](https://github.com/intervalrain/VocabMon/milestones) 上追蹤。從挑選 issue 到合併的完整步驟：[CONTRIBUTING.md](CONTRIBUTING.md)
@@ -100,7 +103,8 @@ python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 | 中文詞意、音標、托福與雅思標記 | [ECDICT](https://github.com/skywind3000/ECDICT)，轉為繁體 | MIT |
 | 多益標記 | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list)，Browne, C. & Culligan, B. | CC BY-SA 4.0 |
 | 英文解釋、發音 | [Free Dictionary API](https://dictionaryapi.dev)，來自 Wiktionary | CC BY-SA |
-| 例句 | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
+| 例句 | [Tatoeba](https://tatoeba.org)，轉為繁體 | CC BY 2.0 FR |
+| 簡轉繁對照表 | [OpenCC](https://github.com/BYVoid/OpenCC) | Apache 2.0 |
 | 字型 | [霞鶩文楷 Mono TC](https://github.com/lxgw/LxgwWenkaiTC)（裁切版） | OFL 1.1 |
 | 字型 | [Comic Mono](https://github.com/dtinth/comic-mono-font)（裁切版） | MIT |
 

@@ -1,6 +1,7 @@
 import { lookupLocal, lookupOnline } from './lib/dictionary.js';
 import { getCache, getSetting, getWord, putCache, updateWord } from './lib/db.js';
-import { loadShard } from './lib/shards.js';
+import { needsHant, withHant } from './lib/hant.js';
+import { loadHant, loadShard } from './lib/shards.js';
 import { examTags } from './lib/exams.js';
 import { saveWord } from './lib/schedule.js';
 import { cardVariables, lookOf } from './lib/styles.js';
@@ -24,8 +25,9 @@ async function english(entry) {
 
 async function online(entry) {
   const cached = await getCache(entry.word);
-  if (cached) return cached;
-  const result = await start(entry).all;
+  // Answers cached by versions before 0.8.0 may still be in Simplified Chinese.
+  if (cached && !needsHant(cached)) return cached;
+  const result = await withHant(cached ?? await start(entry).all, loadHant);
   if (result.complete) await putCache(entry.word, result);
   return result;
 }
