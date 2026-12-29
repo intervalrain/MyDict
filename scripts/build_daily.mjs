@@ -24,12 +24,15 @@ async function hardest(text) {
 }
 
 const daily = {};
+const missing = [];
 for (const lang of ['en', 'ko']) {
   const lines = readFileSync(url(`scripts/data/daily-${lang}.txt`), 'utf8').split('\n').filter((l) => l && !l.startsWith('#'));
   daily[lang] = await Promise.all(lines.map(async (line) => {
     const [id, text, zh, word] = line.split(' | ');
+    if (lang === 'ko' && word && !(await koreanEntries(word, load)).length) missing.push(`${word}: ${text}`);
     return [Number(id), text, zh, word ?? await hardest(text)];
   }));
 }
+if (missing.length) throw new Error(`Not in the dictionary:\n${missing.join('\n')}`);
 writeFileSync(url('extension/data/daily.json'), `${JSON.stringify(daily)}\n`);
 console.log(Object.entries(daily).map(([lang, list]) => `${lang} ${list.length}`).join(', '));
