@@ -25,6 +25,7 @@ Choose a style that you like: plain icons for the office, or a character that ke
 ## Features
 
 - **Card**: Traditional Chinese meaning, phonetics, pronunciation, English definitions and example sentences. For an inflected form such as `invoices`, one button opens the base form. If it gets in your way, let it open only with Alt (Option on a Mac), or turn it off for a site.
+- **Grammar patterns**: `tend` shows "tend to" with the base verb, and `avoid` shows "avoid" with the -ing form. There are patterns with their meaning in Chinese for more than 900 words that exams like to ask, also in the library and on the back of the flashcards.
 - **Forms and families**: for Part 5 of TOEIC, the card and the library show the forms of a word, such as chose and chosen, with irregular ones in bold, and its family: comply, compliance, compliant. Choose one to look it up.
 - **Grammar practice**: questions like those of TOEIC Part 5, ten in a round, each with a translation and an explanation in Chinese. The ones you get wrong return like the flashcards, and the library marks the topics you are weak in. The topics so far are parts of speech, tenses, subject-verb agreement, and active and passive.
 - **You choose what to save**: nothing is recorded until you press the bookmark icon. The sentence and the page address are saved with the word.
@@ -73,6 +74,7 @@ extension/lib/migrate.js      brings words of older versions up to date
 extension/lib/exams.js        the exams and their tags
 extension/lib/hant.js         turns Simplified into Traditional Chinese
 extension/lib/forms.js        forms and families of words
+extension/lib/usage.js        common grammar patterns of words
 extension/lib/window.js       the settings window: moving and tabs
 extension/lib/trigger.js      when the card may open
 extension/lib/csv.js          CSV export

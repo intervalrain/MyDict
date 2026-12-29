@@ -136,6 +136,12 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: 5px
 .explanation:not(:empty) { margin-top: 20px; padding-top: 16px; border-top: var(--border); }
 .explanation p + p { margin-top: 8px; }
 
+/* Patterns of words, such as "tend to 原V". */
+.usage { margin: 0; padding: 0; list-style: none; }
+.usage li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding: 2px 0; }
+.usage strong { font-family: var(--font-word); }
+.review-back .usage { width: fit-content; max-width: 100%; margin: 14px auto 0; padding: 10px 18px; text-align: left; background: var(--soft); border-radius: var(--radius-small); }
+
 /* Forms and families of words. */
 .forms { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
 .irregular { font-weight: 700; color: var(--accent); }
@@ -144,7 +150,7 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: 5px
 mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 3px; }
 .review-back { border-top: var(--border); margin-top: 26px; padding-top: 18px; }
 .review-back:focus { outline: none; }
-.review-back p + p { margin-top: 14px; }
+.review-back p + p, .review-back .usage + p { margin-top: 14px; }
 .review-back .zh { font-size: 20px; }
 /* Stays in view when the answer is long. */
 .review-actions { position: sticky; bottom: 0; display: flex; justify-content: center; gap: 12px; margin-top: 8px; padding: 12px 0; background: var(--page); }

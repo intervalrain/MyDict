@@ -22,3 +22,7 @@ export function speakButton(onclick) {
   node.prepend(svg);
   return node;
 }
+
+/** The common patterns of a word with their meanings, or false when it has none. */
+export const usageList = (usage) => usage.length > 0 && el('ul', 'usage', ...usage.map(({ pattern, meaning }) =>
+  el('li', '', el('strong', '', pattern), el('span', 'muted', meaning))));

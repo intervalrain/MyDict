@@ -38,7 +38,8 @@ present:presently|reception:receptor|recipient:receptor receptive|receive:recept
 revolutionize:revolt revolve|revolution:revolt revolve|sew:sewer|sewer:sew sewing|signature:signify|sleeve:sleeveless|spite:spiteful|submission:submissive|submit:submissive|
 substantially:substance|substantial:substance|sweater:sweat sweating|teller:telling|terminal:term|toner:tone tonic tonal|tow:tower|tower:tow|tropical:trope|
 urgent:urge urging|urgency:urge urging|vacant:vacation|vacancy:vacation|vacate:vacation vacationer|vacation:vacant vacancy vacate|voucher:vouch|willingness:will|willing:will|
-promptly:prompting|conductor:conducting|wellness:well|disable:disablement|deliver:deliverance|delivery:deliverance|depart:department|departure:department"""
+promptly:prompting|conductor:conducting|wellness:well|disable:disablement|deliver:deliverance|delivery:deliverance|depart:department|departure:department|
+tend:tender tenderness tenderly|tendency:tender|tender:tend tendency|tenderness:tend|let:letter|letter:let|must:musty|musty:must"""
 WRONG_FORMS = {"arc", "bound", "stadium"}  # as given by ECDICT
 
 more = collections.defaultdict(set)
