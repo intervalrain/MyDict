@@ -11,9 +11,9 @@ const online = { english: null, examples: [{ en: 'An invoice.', zh: '發票。',
 
 test('a backup holds words, sentences, schedule, answers and settings', () => {
   const mine = { ...answer(word('One.', day(1)), true, day(2)), online };
-  const { entries, settings, savedAt } = readBackup(makeBackup([mine], { exam: 'b', look: { style: 'animals' }, limit: 50 }, day(3)));
+  const { entries, settings, savedAt } = readBackup(makeBackup([mine], { exam: 'b', look: { style: 'animals' }, limit: 50, trigger: 'alt', offSites: ['example.com'] }, day(3)));
   assert.deepEqual(entries, [mine]);
-  assert.deepEqual(settings, { exam: 'b', look: { style: 'animals' }, limit: 50 });
+  assert.deepEqual(settings, { exam: 'b', look: { style: 'animals' }, limit: 50, trigger: 'alt', offSites: ['example.com'] });
   assert.equal(savedAt, day(3));
 });
 

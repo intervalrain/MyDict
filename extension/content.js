@@ -23,6 +23,7 @@
     button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .save { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
     .save:disabled { background: transparent; color: var(--accent); cursor: default; }
+    .quiet { border: 0; padding: 0; margin-top: 12px; font-size: 12px; color: var(--muted); text-decoration: underline; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }`;
 
   let host = null;
@@ -144,7 +145,20 @@
         actions.append(base);
       }
 
-      card.replaceChildren(head, zh, actions, more);
+      const off = el('button', 'quiet', '在這個網站停用');
+      off.onclick = async (event) => {
+        if (!event.isTrusted) return;
+        await send({ type: 'switchSite', site: site(), off: true });
+        const undo = el('button', '', '復原');
+        undo.onclick = async () => {
+          await send({ type: 'switchSite', site: site(), off: false });
+          close();
+        };
+        card.replaceChildren(el('p', '', `已在 ${site()} 停用。之後可以在字庫的「設定」恢復。`), undo);
+        place(card, rect);
+      };
+
+      card.replaceChildren(head, zh, actions, more, off);
       place(card, rect);
 
       const request = { word: entry.word, lemma: entry.lemma, zh: entry.zh };
@@ -167,16 +181,23 @@
     }
   }
 
-  document.addEventListener('dblclick', (event) => {
+  // The site of the tab, also inside a frame of another site.
+  const site = () => {
+    const top = [...location.ancestorOrigins].at(-1);
+    return top?.startsWith('http') ? new URL(top).hostname : location.hostname;
+  };
+
+  document.addEventListener('dblclick', async (event) => {
     if (!event.isTrusted || event.composedPath().includes(host)) return;
     if (event.target.closest?.('input, textarea, select') || event.target.isContentEditable) return;
     const selection = getSelection();
     const text = selection.toString().trim();
     if (!selection.rangeCount || !/^[A-Za-z][A-Za-z'’-]*$/.test(text)) return;
     const range = selection.getRangeAt(0);
-    show(text, range.getBoundingClientRect(), {
-      sentence: sentenceAround(range), url: location.href, title: document.title,
-    });
+    const rect = range.getBoundingClientRect();
+    const context = { sentence: sentenceAround(range), url: location.href, title: document.title };
+    // Asked each time, so that a change of the settings applies to open tabs. When there is no answer, the card says why.
+    if (await send({ type: 'mayOpen', alt: event.altKey, site: site() }).catch(() => true)) show(text, rect, context);
   });
   document.addEventListener('mousedown', (event) => {
     if (host && !event.composedPath().includes(host)) close();

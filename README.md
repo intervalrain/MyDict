@@ -24,7 +24,7 @@ Choose a style that you like: plain icons for the office, or a character that ke
 
 ## Features
 
-- **Card**: Traditional Chinese meaning, phonetics, pronunciation, English definitions and example sentences. For an inflected form such as `invoices`, one button opens the base form.
+- **Card**: Traditional Chinese meaning, phonetics, pronunciation, English definitions and example sentences. For an inflected form such as `invoices`, one button opens the base form. If it gets in your way, let it open only with Alt (Option on a Mac), or turn it off for a site.
 - **You choose what to save**: nothing is recorded until you press Save (儲存). The sentence and the page address are saved with the word.
 - **Exam mode**: choose TOEIC, TOEFL or IELTS, and the tag of that exam comes first and stands out. Your other words always stay in the library, which can be filtered by exam.
 - **Flashcards**: a new word is asked on the next day. Each time you remember it, it returns later: after 1, 3, 7, 14 and 30 days. A forgotten word is asked again in the same review and on the next day. At most 30 words a day, or as many as you set, and the extension's icon shows how many are left. Everything works with the keyboard.
@@ -68,6 +68,7 @@ extension/lib/backup-file.js  writes it to the chosen folder, and restores
 extension/lib/migrate.js      brings words of older versions up to date
 extension/lib/exams.js        the exams and their tags
 extension/lib/hant.js         turns Simplified into Traditional Chinese
+extension/lib/trigger.js      when the card may open
 extension/lib/csv.js          CSV export
 extension/styles/             one folder per style: colors, fonts, pictures
 extension/fonts/              handwritten, monospaced fonts
