@@ -5,7 +5,9 @@ import { retag } from './lib/migrate.js';
 import { loadShard } from './lib/shards.js';
 import { EXAMS, examTags } from './lib/exams.js';
 import { button, el } from './lib/dom.js';
-import { dueWords, restart } from './lib/schedule.js';
+import { applyLook, changeLook } from './lib/look.js';
+import { daysUntil, dueWords, restart } from './lib/schedule.js';
+import { SCHEMES, STYLES } from './lib/styles.js';
 import { review } from './review.js';
 
 const $ = (id) => document.getElementById(id);
@@ -15,15 +17,23 @@ const link = (href, label) => /^https?:/.test(href)
 
 let words = [];
 let deleted = null;
+let filter = ''; // the exam code whose words are listed, '' for all
 let mode; // an exam code, '' for none, undefined until the user has answered
+
+const byWord = (a, b) => a.word.localeCompare(b.word);
+const SORTS = {
+  new: (a, b) => b.savedAt - a.savedAt,
+  az: byWord,
+  due: (a, b) => daysUntil(a, Date.now()) - daysUntil(b, Date.now()) || byWord(a, b),
+};
 
 function visible() {
   const query = $('search').value.trim().toLowerCase();
   return words
     .filter((r) => (!query || r.word.toLowerCase().includes(query) || r.zh.includes(query))
-      && r.exams.includes($('exam').value)
+      && r.exams.includes(filter)
       && (!$('status').value || r.status === $('status').value))
-    .sort($('sort').value === 'az' ? (a, b) => a.word.localeCompare(b.word) : (a, b) => b.savedAt - a.savedAt);
+    .sort(SORTS[$('sort').value]);
 }
 
 function renderBody(body, record) {
@@ -31,12 +41,12 @@ function renderBody(body, record) {
   const phonetic = english?.phonetic || (record.phonetic && `/${record.phonetic}/`);
   body.replaceChildren(el('p', 'muted', phonetic), el('p', 'zh', record.zh || '內建字典沒有這個字的中文。'));
 
-  body.append(el('h2', '', '我在哪裡看到'));
+  body.append(el('h3', '', '我在哪裡看到'));
   for (const c of record.contexts) {
-    body.append(el('p', '', c.sentence, el('br'), link(c.url, c.title || c.url)));
+    body.append(el('p', '', el('span', 'english', c.sentence), el('br'), link(c.url, c.title || c.url)));
   }
   if (english) {
-    body.append(el('h2', '', '英文解釋'));
+    body.append(el('h3', '', '英文解釋'));
     for (const m of english.meanings) {
       for (const d of m.definitions) {
         body.append(el('p', '', el('span', 'muted', `${m.pos} `), d.text, d.example && el('br'), d.example && el('span', 'muted', `“${d.example}”`)));
@@ -46,9 +56,9 @@ function renderBody(body, record) {
     if (english.source) body.append(el('p', '', link(english.source, 'Wiktionary')));
   }
   if (examples.length) {
-    body.append(el('h2', '', '例句'));
+    body.append(el('h3', '', '例句'));
     for (const x of examples) {
-      body.append(el('p', '', x.en, ' ', link(x.source, 'Tatoeba'), x.zh && el('br'), x.zh && el('span', 'muted', x.zh)));
+      body.append(el('p', '', el('span', 'english', x.en), ' ', link(x.source, 'Tatoeba'), x.zh && el('br'), x.zh && el('span', 'muted', x.zh)));
     }
   }
   if (!record.online?.complete) body.append(el('p', 'muted', '網路資料尚未抓齊，下次展開會再試。'));
@@ -67,12 +77,18 @@ function renderBody(body, record) {
   ));
 }
 
+function nextLabel(record) {
+  const days = daysUntil(record, Date.now());
+  if (days === Infinity) return '已學會';
+  return days === 0 ? '今天複習' : `${days === 1 ? '明天' : `${days} 天後`}複習`;
+}
+
 function row(record, open) {
   const body = el('div', 'body');
   const node = el('details', '',
-    el('summary', '', el('strong', '', record.word), el('span', 'gloss', record.zh.split('\n')[0]),
-      ...examTags(record.exams, mode).map((tag) => el('span', tag.current ? 'badge current' : 'badge', tag.label)),
-      record.status === 'known' && el('span', 'muted', '已學會')),
+    el('summary', '', el('strong', '', record.word),
+      el('span', 'tags', ...examTags(record.exams, mode).map((tag) => el('span', tag.current ? 'badge current' : 'badge', tag.label))),
+      el('span', 'gloss', record.zh.split('\n')[0]), el('span', 'next', nextLabel(record))),
     body);
   node.dataset.word = record.word;
   node.addEventListener('toggle', async () => {
@@ -86,31 +102,61 @@ function row(record, open) {
   return node;
 }
 
+function renderToday() {
+  const now = Date.now();
+  const due = dueWords(words, mode, now).length;
+  const known = words.filter((r) => r.status === 'known').length;
+  const next = Math.min(...words.map((r) => daysUntil(r, now)));
+  let mood = 'done';
+  let title = '今天沒有要複習的字';
+  let text = '字庫裡的字都學會了。';
+  if (!words.length) {
+    [mood, title] = ['empty', '還沒有單字'];
+    text = '到任何英文網頁雙擊一個字，再按「儲存」。安裝前就開著的網頁要先重新整理。';
+  } else if (due) {
+    [mood, title] = ['ready', `今天有 ${due} 個字要複習`];
+    text = `學習中 ${words.length - known} 個，已學會 ${known} 個。`;
+  } else if (next < Infinity) {
+    const count = words.filter((r) => daysUntil(r, now) === next).length;
+    text = `下次複習是${next === 1 ? '明天' : ` ${next} 天後`}，有 ${count} 個字。`;
+  }
+  $('today-title').textContent = title;
+  $('today-text').textContent = text;
+  $('today-mascot').dataset.mood = mood;
+  $('start').hidden = !due;
+}
+
+function renderFilters() {
+  const options = [{ code: '', label: '全部' }, ...EXAMS].map(({ code, label }) => {
+    const node = button(`${label} ${words.filter((r) => r.exams.includes(code)).length}`, () => {
+      filter = code;
+      render();
+      $('filters').querySelector('[aria-pressed=true]').focus();
+    });
+    node.setAttribute('aria-pressed', code === filter);
+    return node;
+  });
+  $('filters').replaceChildren(...options);
+}
+
 function render() {
   const open = new Set([...document.querySelectorAll('details[open]')].map((d) => d.dataset.word));
-  const count = (test) => words.filter(test).length;
-  $('summary').textContent = [`共 ${words.length} 字`, ...EXAMS.map((e) => `${e.label} ${count((r) => r.exams.includes(e.code))}`),
-    `已學會 ${count((r) => r.status === 'known')}`].join('，');
-  const due = dueWords(words, mode, Date.now()).length;
-  $('start').hidden = !words.length;
-  $('start').disabled = !due;
-  $('start').textContent = due ? `開始複習（${due}）` : '今天沒有要複習的字';
-  const rows = visible().map((r) => row(r, open.has(r.word)));
-  const undo = deleted && el('p', '', `已刪除 ${deleted.word} `, button('復原', async () => {
+  renderToday();
+  renderFilters();
+  for (const node of document.querySelectorAll('.tools, #filters, #list')) node.hidden = !words.length;
+  $('notice').replaceChildren(...(deleted ? [`已刪除 ${deleted.word} `, button('復原', async () => {
     const record = deleted;
     deleted = null;
     await updateWord(record.word, (r) => r ?? record);
     refresh();
-  }));
-  const empty = !rows.length && el('p', 'empty', words.length ? '沒有符合的單字。' : '還沒有單字。到任何英文網頁雙擊一個字，再按「儲存」。');
-  $('list').replaceChildren(...[undo, empty, ...rows].filter(Boolean));
+  })] : []));
+  const rows = visible().map((r) => row(r, open.has(r.word)));
+  $('list').replaceChildren(...(rows.length ? rows : [el('p', 'empty', '沒有符合的單字。')]));
 }
 
 async function refresh() {
   [words, mode] = await Promise.all([allWords(), getSetting('exam')]);
   $('welcome').hidden = mode !== undefined;
-  $('mode-label').hidden = mode === undefined;
-  $('mode').value = mode ?? '';
   render();
 }
 
@@ -131,21 +177,39 @@ async function chooseMode(code) {
   await refresh();
 }
 
-for (const { code, name, label } of EXAMS) {
-  $('exam').append(new Option(`${label} ${name}`, code));
-  $('mode').append(new Option(`${label} ${name}`, code));
-  $('choices').append(button(`${label} ${name}`, () => chooseMode(code)));
-}
+for (const { code, name, label } of EXAMS) $('choices').append(button(`${label} ${name}`, () => chooseMode(code)));
 $('choices').append(button('先跳過', () => chooseMode('')));
-$('mode').addEventListener('change', () => chooseMode($('mode').value));
 
-for (const id of ['search', 'exam', 'status', 'sort']) $(id).addEventListener('input', render);
+/** Fill a fieldset of the settings with one choice per option. */
+function choices(id, options, current, choose) {
+  const group = el('div', 'options', ...options.map(({ value, label }) => {
+    const input = Object.assign(document.createElement('input'), { type: 'radio', name: id, value, checked: value === current });
+    input.addEventListener('change', () => choose(value));
+    return el('label', '', input, el('span', '', label));
+  }));
+  $(id).querySelector('.options')?.remove();
+  $(id).append(group);
+}
+
+$('open-settings').onclick = async () => {
+  const look = await applyLook();
+  choices('set-exam', [...EXAMS.map((e) => ({ value: e.code, label: `${e.label} ${e.name}` })), { value: '', label: '不指定' }], mode ?? '', chooseMode);
+  choices('set-style', STYLES.map((s) => ({ value: s.id, label: s.label })), look.style, (style) => changeLook({ style }));
+  choices('set-scheme', SCHEMES.map((s) => ({ value: s.id, label: s.label })), look.scheme, (scheme) => changeLook({ scheme }));
+  $('set-style').hidden = STYLES.length < 2;
+  $('settings').showModal();
+};
+// A click outside the window lands on the dialog itself.
+$('settings').addEventListener('click', (event) => { if (event.target === $('settings')) $('settings').close(); });
+
+for (const id of ['search', 'status', 'sort']) $(id).addEventListener('input', render);
 $('export').onclick = () => {
-  const url = URL.createObjectURL(new Blob([toCsv(visible())], { type: 'text/csv' }));
+  const url = URL.createObjectURL(new Blob([toCsv(words)], { type: 'text/csv' }));
   Object.assign(document.createElement('a'), { href: url, download: 'vocabmon.csv' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { applyLook(); refresh(); } });
+
 // Words saved by an older version lack the exam tags added since.
 async function retagOnce() {
   if (!(await getSetting('retag'))) return;
@@ -156,5 +220,6 @@ async function retagOnce() {
   await refresh();
 }
 
+await applyLook();
 await refresh();
 await retagOnce();

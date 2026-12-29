@@ -24,7 +24,8 @@ Review them as flashcards, a few minutes a day:
 - **You choose what to save**: nothing is recorded until you press Save (儲存). The sentence and the page address are saved with the word.
 - **Exam mode**: choose TOEIC, TOEFL or IELTS, and the tag of that exam comes first and stands out. Your other words always stay in the library, which can be filtered by exam.
 - **Flashcards**: a new word is asked on the next day. Each time you remember it, it returns later: after 1, 3, 7, 14 and 30 days. A forgotten word is asked again in the same review and on the next day. Everything works with the keyboard.
-- **Library**: click the extension's icon. Search, sort, mark as learned, delete with undo, and export to CSV, which Anki can import.
+- **Library**: click the extension's icon. It shows how many words to review today and when each word returns. Search, sort, mark as learned, and delete with undo.
+- **Settings**: change the exam, choose light or dark, and export to CSV, which Anki can import.
 
 The interface is in Traditional Chinese.
 
@@ -52,12 +53,15 @@ extension/library.html        the word library page
 extension/review.js           the flashcards
 extension/offscreen.js        plays audio, because pages may block it
 extension/lib/dictionary.js   bundled dictionary and web sources
+extension/lib/styles.js       the styles, and the colors of the card
+extension/lib/look.js         applies the chosen style, light or dark
 extension/lib/schedule.js     when each word is reviewed
 extension/lib/highlight.js    finds a word in its sentence
 extension/lib/db.js           IndexedDB: one library per language, cached answers, settings
 extension/lib/migrate.js      brings words of older versions up to date
 extension/lib/exams.js        the exams and their tags
 extension/lib/csv.js          CSV export
+extension/styles/             one folder per style: colors, fonts, pictures
 extension/data/               dictionary files a.json to z.json
 scripts/build_data.py         builds extension/data from ECDICT and the TOEIC list
 scripts/build_icons.py        renders design/*.svg to extension/icons
