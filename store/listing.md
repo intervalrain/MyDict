@@ -1,0 +1,69 @@
+# Chrome Web Store listing
+
+Copy these answers into the [developer dashboard](https://chrome.google.com/webstore/devconsole). Upload `vocabmon-<version>.zip` from the latest release. Choose the visibility **Unlisted** first (#9).
+
+## Store listing
+
+**Language**: Chinese (Traditional) · **Category**: Education
+
+**Description**:
+
+```
+看到不懂的英文單字，雙擊就查；想學的字自己存，每天複習幾分鐘。
+
+VocabMon 單字怪陪你把網頁上遇到的單字，變成真正記得的單字。適合準備多益、托福、雅思的學生與上班族。
+
+【查】
+• 在任何網頁雙擊英文單字，立刻看到繁體中文詞意、音標、發音、英文解釋與例句
+• 多益、托福、雅思單字會有標記，可以選擇自己要準備的考試
+• 考試單字的中英文解釋都內建，網路不穩也查得到
+
+【存】
+• 按下「儲存」才會記錄，不會偷偷記下你看過的字
+• 連同當時看到的句子一起保存，記得是在哪裡遇到的
+
+【記】
+• Flashcard 複習：記得的字隔 1、3、7、14、30 天再考，忘了的字當次再考一次
+• 每天張數可以自己調整，圖示會顯示今天還剩幾張
+
+【選一個喜歡的風格】
+• 八種風格：上班用的簡潔圖示，或讓水獺、貓咪、台灣黑熊、鸚鵡船長陪你複習
+• 支援淺色與深色
+
+【你的資料在你手上】
+• 不需要帳號，沒有廣告，沒有追蹤
+• 字庫存在你的瀏覽器裡，可以自動備份到自己選的資料夾，也能匯出 CSV 給 Anki
+• 原始碼公開：https://github.com/intervalrain/VocabMon
+
+單字標記來自公開的字表，並非官方字表。TOEIC 與 TOEFL 是 ETS 的註冊商標，IELTS 是其所有者的商標。本擴充功能與上述單位無關，也未經其認可。
+```
+
+**Pictures**: `screenshot-1.png` to `screenshot-5.png`, small promo tile `tile.png`, store icon `extension/icons/128.png`
+
+**Homepage**: https://github.com/intervalrain/VocabMon · **Support**: https://github.com/intervalrain/VocabMon/issues
+
+## Privacy
+
+**Single purpose**:
+
+```
+Look up English words on web pages, save the ones the user chooses, and review them as flashcards.
+```
+
+**Why each permission is needed**:
+
+| Permission | Reason |
+| --- | --- |
+| `alarms` | Updates the number of cards left today on the icon when a new day starts. |
+| `offscreen` | Plays the recorded pronunciation of a word, because pages can block audio from other addresses. |
+| `tts` | Speaks a word that has no recording. |
+| `unlimitedStorage` | Keeps the user's word library, which grows over the years, from being removed when the disk is nearly full. |
+| `https://api.dictionaryapi.dev/*` | Gets the English definition of a looked-up word that is not bundled. |
+| `https://api.tatoeba.org/*` | Gets example sentences for a looked-up word. |
+| Content script on `http://*/*` and `https://*/*` | The user can double-click an English word on any page to look it up. The script waits for a double-click and reads only the selected word and its sentence. The sentence is stored only when the user presses Save, and never leaves the computer. It can be turned off for each site. |
+
+**Remote code**: No. All code is in the package.
+
+**Data usage**: tick **Website content**, because the looked-up word is sent to the dictionary services. Tick nothing else: the library, page addresses and review history stay in the browser. Then confirm all three statements: data is not sold, not used for anything but the single purpose, and not used for credit decisions.
+
+**Privacy policy**: https://github.com/intervalrain/VocabMon/blob/main/PRIVACY.md
