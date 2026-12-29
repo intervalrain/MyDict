@@ -142,7 +142,7 @@ $('mode').addEventListener('change', () => chooseMode($('mode').value));
 for (const id of ['search', 'exam', 'status', 'sort']) $(id).addEventListener('input', render);
 $('export').onclick = () => {
   const url = URL.createObjectURL(new Blob([toCsv(visible())], { type: 'text/csv' }));
-  Object.assign(document.createElement('a'), { href: url, download: 'mydict.csv' }).click();
+  Object.assign(document.createElement('a'), { href: url, download: 'vocabmon.csv' }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });

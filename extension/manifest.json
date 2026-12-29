@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "MyDict 我的英文字典",
+  "name": "VocabMon 單字怪",
   "version": "0.2.0",
   "description": "雙擊網頁上的英文單字，看中文詞意、發音與例句，並存進自己的字庫。標示多益、托福與雅思單字。",
   "minimum_chrome_version": "116",
@@ -8,7 +8,7 @@
   "host_permissions": ["https://api.dictionaryapi.dev/*", "https://api.tatoeba.org/*"],
   "background": { "service_worker": "background.js", "type": "module" },
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
-  "action": { "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }, "default_title": "打開 MyDict 字庫" },
+  "action": { "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }, "default_title": "打開 VocabMon 字庫" },
   "content_scripts": [
     { "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "all_frames": true }
   ]

@@ -36,7 +36,7 @@
 
   async function send(message) {
     // After the extension is reloaded, old tabs lose their connection to it.
-    if (!chrome.runtime?.id) throw new Error('MyDict 已更新，請重新整理這個頁面。');
+    if (!chrome.runtime?.id) throw new Error('VocabMon 已更新，請重新整理這個頁面。');
     const reply = await chrome.runtime.sendMessage(message);
     if (reply?.error) throw new Error('查詢失敗，請再試一次。');
     return reply?.value;
@@ -95,7 +95,7 @@
     const root = current.attachShadow({ mode: 'open' });
     const card = el('div', 'card');
     card.setAttribute('role', 'dialog');
-    card.setAttribute('aria-label', `MyDict: ${text}`);
+    card.setAttribute('aria-label', `VocabMon: ${text}`);
     root.append(el('style', '', CSS), card);
     document.documentElement.append(current);
     card.append(el('span', 'muted', '查詢中…'));
