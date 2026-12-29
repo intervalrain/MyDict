@@ -5,12 +5,15 @@
 <title>MyDict 字庫</title>
 <link rel="icon" href="icons/32.png">
 <link rel="stylesheet" href="library.css">
+<section id="review" aria-label="複習"></section>
+<div id="library">
 <header>
   <h1>我的字庫</h1>
   <p id="summary"></p>
   <label id="mode-label" hidden>準備考試
     <select id="mode"><option value="">不指定</option></select>
   </label>
+  <button id="start" class="primary" hidden></button>
 </header>
 <section id="welcome" aria-labelledby="welcome-title" hidden>
   <h2 id="welcome-title">你在準備什麼考試？</h2>
@@ -36,5 +39,6 @@
   中文詞意：ECDICT（MIT）。英文解釋與發音：Free Dictionary API／Wiktionary（CC BY-SA）。例句：Tatoeba（CC BY）。<br>
   多益字表：TOEIC Service List, Browne, C. &amp; Culligan, B.（CC BY-SA 4.0）。托福與雅思標記來自 ECDICT。皆非官方字表。
 </footer>
+</div>
 <script type="module" src="library.js"></script>
 </html>

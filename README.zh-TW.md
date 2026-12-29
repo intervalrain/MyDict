@@ -14,11 +14,16 @@
 
 ![字庫](docs/library.png)
 
+用 flashcard 複習，每天花幾分鐘：
+
+![複習卡片](docs/review.png)
+
 ## 功能
 
 - **小卡片**：繁體中文詞意、音標、發音、英文解釋與例句。遇到 `invoices` 這類變化形，可以一鍵切到原形。
 - **自己決定要存什麼**：按下「儲存」才會記錄，並一起存下原句與網址。
 - **考試模式**：選擇多益、托福或雅思，該考試的標記會優先並突顯。其他單字都會留在字庫，也可以依考試篩選。
+- **Flashcard 複習**：新的字隔天開始考。每次答「記得」，就隔更久再考：1、3、7、14、30 天。忘了的字當次會再考一次，隔天也會再考。全部都能用鍵盤操作。
 - **字庫**：點擴充功能圖示打開。可搜尋、排序、標為已學會、刪除（可復原），以及匯出 CSV（可匯入 Anki）。
 
 介面為繁體中文。
@@ -44,8 +49,11 @@ Manifest V3，不需要 build，也沒有相依套件。
 extension/content.js          雙擊、找出原句、顯示卡片
 extension/background.js       查詢、快取、儲存、發音
 extension/library.html        字庫頁
+extension/review.js           複習卡片
 extension/offscreen.js        播放音檔（網頁可能會擋音檔）
 extension/lib/dictionary.js   內建字典與網路來源
+extension/lib/schedule.js     決定每個字何時複習
+extension/lib/highlight.js    在原句裡找出單字
 extension/lib/db.js           IndexedDB：每種語言一個字庫、查過的結果、設定
 extension/lib/migrate.js      把舊版存的字更新成新格式
 extension/lib/exams.js        支援的考試與標記
