@@ -29,7 +29,8 @@ VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單�
 【記】
 • Flashcard 複習：記得的字隔 1、3、7、14、30 天再考，忘了的字當次再考一次
 • 每日一句：點句子裡的字，就能查詢並存進字庫
-• 用自己的單字出題：到 VocabMon 網站練習，優先用你存下的句子，答錯的字明天再複習
+• 選擇題練習：優先用你存下的句子出題，答錯的字明天再複習
+• 總覽與統計：連續天數、記得率、最常忘記的字，以及各考試的進度
 • 每天張數可以自己調整，圖示會顯示今天還剩幾張
 
 【選一個喜歡的風格】
@@ -52,7 +53,7 @@ VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單�
 4. `screenshot-4.png`: the styles
 5. `screenshot-5.png`: Korean and Japanese
 
-**Homepage**: https://github.com/intervalrain/VocabMon · **Support**: https://github.com/intervalrain/VocabMon/issues
+**Homepage**: https://vocabmon-tw.vercel.app · **Support**: https://github.com/intervalrain/VocabMon/issues
 
 ## Privacy
 

@@ -1,4 +1,0 @@
-The sentences and translations come from Tatoeba, https://tatoeba.org, licensed under CC BY 2.0 FR:
-https://creativecommons.org/licenses/by/2.0/fr/. The number of each one is that of its page,
-https://tatoeba.org/sentences/show/<number>, which names the authors. Changes: a selection, with the translations
-converted to Traditional Chinese.

@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SITE, makeSet, missed, suggestWords } from '../extension/lib/practice.js';
-import { dayOf } from '../extension/lib/schedule.js';
-import { choicesFor, clozeOf } from '../site/practice.js';
+import { mergeEntry } from '../extension/lib/backup.js';
+import { practiced, suggestWords } from '../extension/lib/practice.js';
+import { choicesFor, clozeOf } from '../extension/lib/quiz.js';
+import { dayOf, planToday } from '../extension/lib/schedule.js';
 
 const DAY = 864e5;
 const now = new Date(2026, 11, 30, 12).getTime();
@@ -25,26 +26,30 @@ test('at most 20 words are suggested, those of the exam first', () => {
   assert.equal(words[0], 'exam');
 });
 
-test('the website gets the words, their sentences, the language, the exam and the style, and nothing else', () => {
-  const look = { style: 'animals', scheme: '' };
-  assert.deepEqual(makeSet('en', 'b', look, [record('invoice')], now), { id: now, lang: 'en', mode: 'b', look, words: ['invoice'], sentences: { invoice: ['a sentence'] } });
-});
-
-test('a mistake makes a word due tomorrow, once for each set', () => {
-  const next = missed(record('a', { due: 9 }), now, now + 5);
-  assert.deepEqual(next.review, { step: 1, due: dayOf(now, 1), answers: [{ at: now + 5, remembered: false }] });
-  assert.equal(missed(next, now, now + 9), undefined);
-  const learned = missed(record('a', { status: 'known' }), now, now + 5);
-  assert.equal(learned.status, 'learning');
-  assert.equal(learned.review.due, dayOf(now, 1));
+test('a mistake makes a word due tomorrow, and a right answer changes only the history', () => {
+  const wrong = practiced(record('a', { due: 9 }), false, now);
+  assert.deepEqual(wrong.review, { step: 1, due: dayOf(now, 1), answers: [{ at: now, remembered: false, quiz: true }] });
+  const right = practiced(record('a', { due: 0 }), true, now);
+  assert.deepEqual(right.review, { step: 2, due: dayOf(now), answers: [{ at: now, remembered: true, quiz: true }] });
+  const known = record('a', { status: 'known' });
+  assert.equal(practiced(known, true, now).status, 'known');
+  assert.equal(practiced(known, false, now).status, 'learning');
   const { review, ...old } = record('a');
-  assert.equal(missed(old, now, now + 5).review.due, dayOf(now, 1));
+  assert.equal(practiced(old, false, now).review.due, dayOf(now, 1));
+  assert.equal(practiced(old, true, now).review.answers.length, 1);
 });
 
-test('only the website may talk to the extension', () => {
-  const manifest = JSON.parse(readFileSync(new URL('../extension/manifest.json', import.meta.url)));
-  assert.deepEqual(manifest.externally_connectable, { matches: [`${SITE}/*`] });
-  assert.match(SITE, /^https:/);
+test('questions take nothing from the cards of the day', () => {
+  const words = [practiced(record('a', { due: 0 }), true, now), record('b', { due: 0 })];
+  const plan = planToday(words, { limit: 5 }, now);
+  assert.equal(plan.done, 0);
+  assert.equal(plan.queue.length, 2);
+});
+
+test('a right answer to a question does not win over a later flashcard when a backup is restored', () => {
+  const card = record('a', { due: 7, answers: [{ at: now - 10, remembered: true }] });
+  const asked = practiced(record('a', { due: 0 }), true, now);
+  assert.equal(mergeEntry(asked, card).review.due, dayOf(now, 7));
 });
 
 test('the choices have the right word, and none that means the same', () => {
@@ -65,8 +70,8 @@ test('wrong choices of the same part of speech come first', () => {
   assert.ok(!choicesFor({ word: '사다', zh: '動 購買' }, korean, []).includes('k2'));
 });
 
-test('the sentences of the website have a translation, and a page to name as the source', () => {
-  const files = [...'abcdefghijklmnopqrstuvwxyz'].map((l) => JSON.parse(readFileSync(new URL(`../site/sentences/${l}.json`, import.meta.url))));
+test('the sentences of the practice have a translation, and a page to name as the source', () => {
+  const files = [...'abcdefghijklmnopqrstuvwxyz'].map((l) => JSON.parse(readFileSync(new URL(`../extension/data/sentences/${l}.json`, import.meta.url))));
   const rows = files.flatMap((f) => Object.values(f)).flat();
   assert.ok(files.flatMap((f) => Object.keys(f)).length > 5000);
   for (const [en, zh, id] of rows) assert.ok(/^[A-Z].*[.?!]$/.test(en) && /\p{Script=Han}/u.test(zh) && Number.isInteger(id), en);

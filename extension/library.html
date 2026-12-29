@@ -25,18 +25,28 @@
 
   <div id="paused" class="setting" role="status" hidden><span id="paused-text"></span><button id="resume-backup"></button></div>
 
+  <div role="tablist" id="views" aria-label="字庫">
+    <button type="button" role="tab" id="view-home" aria-controls="home">總覽</button>
+    <button type="button" role="tab" id="view-words" aria-controls="words">字庫</button>
+    <button type="button" role="tab" id="view-stats" aria-controls="stats">統計</button>
+  </div>
+  <main>
+  <div role="tabpanel" id="home" aria-labelledby="view-home">
   <section id="today" aria-labelledby="today-title">
     <div>
       <h2 id="today-title"></h2>
       <p id="today-text"></p>
       <button id="start" class="primary">開始複習</button>
-      <button id="open-practice">用這些字出題</button>
+      <button id="open-practice">選擇題練習</button>
     </div>
     <div class="mascot" id="today-mascot" aria-hidden="true"></div>
   </section>
 
   <section id="daily" aria-label="每日一句" hidden></section>
+  <div id="overview"></div>
+  </div>
 
+  <div role="tabpanel" id="words" class="off" aria-labelledby="view-words">
   <div class="tools">
     <input id="search" type="search" placeholder="搜尋單字或中文" aria-label="搜尋單字或中文">
     <select id="status" aria-label="學習狀態">
@@ -48,7 +58,12 @@
   </div>
   <div id="filters" role="group" aria-label="考試"></div>
   <div id="notice" role="status"></div>
-  <main id="list"></main>
+  <div id="list"></div>
+  <p id="no-words" class="empty" hidden>還沒有單字。到任何網頁雙擊一個字，再按書籤圖示。</p>
+  </div>
+
+  <div role="tabpanel" id="stats" class="off" aria-labelledby="view-stats"></div>
+  </main>
 
   <footer>
     中文詞意：ECDICT（MIT）。英文解釋：WordNet 3.0（Princeton University）、Free Dictionary API／Wiktionary（CC BY-SA）。例句：Tatoeba（CC BY）。<br>

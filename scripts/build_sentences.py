@@ -1,6 +1,6 @@
-"""Build site/sentences/*.json, the English sentences with a Chinese translation that the practice website asks with.
+"""Build extension/data/sentences/*.json, the English sentences with a Chinese translation that the practice asks with.
 
-Usage: python3 -I scripts/build_sentences.py <folder> site/sentences
+Usage: python3 -I scripts/build_sentences.py <folder> extension/data/sentences
 The folder holds eng_sentences_detailed.tsv.bz2, cmn_sentences_detailed.tsv.bz2 and eng-cmn_links.tsv.bz2
 of https://downloads.tatoeba.org. Needs the `opencc` command (brew install opencc).
 
