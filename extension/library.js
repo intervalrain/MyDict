@@ -39,7 +39,7 @@ function visible() {
 function renderBody(body, record) {
   const { english, examples = [] } = record.online ?? {};
   const phonetic = english?.phonetic || (record.phonetic && `/${record.phonetic}/`);
-  body.replaceChildren(el('p', 'muted', phonetic), el('p', 'zh', record.zh || '內建字典沒有這個字的中文。'));
+  body.replaceChildren(el('p', 'muted phonetic', phonetic), el('p', 'zh', record.zh || '內建字典沒有這個字的中文。'));
 
   body.append(el('h3', '', '我在哪裡看到'));
   for (const c of record.contexts) {

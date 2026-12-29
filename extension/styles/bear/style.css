@@ -1,0 +1,20 @@
+@import "/fonts/fonts.css";
+:root {
+  --page: light-dark(#fbf6ea, #1f1a18); --card: light-dark(#fffdf7, #2c2523); --text: light-dark(#26221f, #f7efe2);
+  --muted: light-dark(#655a50, #c4b7a8); --line: light-dark(#26221f, #7d6d62); --soft: light-dark(#fbe6d8, #4b2e2a);
+  --accent: light-dark(#b3221f, #ffa596); --on-accent: light-dark(#ffffff, #3d0d0b);
+  --hero: light-dark(#b3221f, #8f1b19); --on-hero: #ffffff; --action: #ffd23f; --on-action: #26221f;
+  --mark: light-dark(#ffe08a, #6b5212);
+  --font: "Comic Mono", "WenKai Mono", monospace; --font-word: var(--font); --font-phonetic: "WenKai Mono", monospace;
+  --radius: 8px; --radius-small: 6px; --border: 2px solid var(--line); --turn: stamp .3s ease-in;
+  --review-mascot: flex;
+  --hero-art: linear-gradient(90deg, #1f5fae 0 33%, #ea4a40 33% 66%, #1d8a52 66%) bottom / 36px 12px repeat-x;
+  /* Full paths: a relative one would be looked up next to library.css, which uses it. */
+  --mascot-ready: url(/styles/bear/ready.svg); --mascot-done: url(/styles/bear/done.svg); --mascot-empty: url(/styles/bear/empty.svg); --mascot-remembered: url(/styles/bear/remembered.svg); --mascot-forgotten: url(/styles/bear/forgotten.svg);
+}
+.mascot[data-mood=ready] { animation: sway 3s ease-in-out infinite; }
+.mascot:is([data-mood=done], [data-mood=remembered]) { animation: cheer .4s ease-out 2; }
+.mascot[data-mood=forgotten] { animation: sway 1s ease-in-out; }
+@keyframes stamp { from { opacity: 0; transform: scale(1.12); } }
+@keyframes sway { 50% { transform: rotate(3deg); } }
+@keyframes cheer { 50% { transform: translateY(-9px); } }

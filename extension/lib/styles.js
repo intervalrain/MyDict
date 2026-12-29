@@ -17,6 +17,30 @@ export const STYLES = [
     card: { bg: ['#fffdf8', '#1d313b'], text: ['#3a261a', '#f4ecdf'], muted: ['#6e5a4b', '#b9c6c8'], line: ['#e6d5ba', '#3a5460'], accent: ['#17607a', '#8fd8e4'], soft: ['#dff1f1', '#274552'] },
     shape: { width: '2px', radius: '24px' },
   },
+  {
+    id: 'cat',
+    label: '手繪貓咪',
+    card: { bg: ['#ffffff', '#302c27'], text: ['#3b3230', '#f5eee2'], muted: ['#6d605b', '#c5b9aa'], line: ['#3b3230', '#8d8072'], accent: ['#a8431f', '#ffb58f'], soft: ['#fff1c9', '#4b4130'] },
+    shape: { width: '2px', radius: '22px 12px 24px 10px' },
+  },
+  {
+    id: 'cloud',
+    label: '手繪雲朵',
+    card: { bg: ['#ffffff', '#263241'], text: ['#2f3b52', '#ecf2f8'], muted: ['#5a6880', '#b0bed0'], line: ['#8bb3cf', '#58728c'], accent: ['#1f668f', '#9dd2f2'], soft: ['#e2f1fa', '#33475c'] },
+    shape: { width: '2px', radius: '22px' },
+  },
+  {
+    id: 'bear',
+    label: '台灣黑熊',
+    card: { bg: ['#fffdf7', '#2c2523'], text: ['#26221f', '#f7efe2'], muted: ['#655a50', '#c4b7a8'], line: ['#26221f', '#7d6d62'], accent: ['#b3221f', '#ffa596'], soft: ['#fbe6d8', '#4b2e2a'] },
+    shape: { width: '2px', radius: '8px' },
+  },
+  {
+    id: 'boba',
+    label: '珍奶鐵窗',
+    card: { bg: ['#fffdf7', '#212e27'], text: ['#2b211b', '#f3efe3'], muted: ['#62574c', '#b7c2b6'], line: ['#14684a', '#4f7a66'], accent: ['#14684a', '#8fd9b4'], soft: ['#e3f0e4', '#2d463a'] },
+    shape: { width: '2px', radius: '14px' },
+  },
 ];
 
 export const SCHEMES = [

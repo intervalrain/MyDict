@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { STYLES, cardVariables, lookOf } from '../extension/lib/styles.js';
 
 const file = (path) => new URL(`../extension/${path}`, import.meta.url);
@@ -45,7 +45,8 @@ for (const { id, card } of STYLES) {
       const url = text.match(new RegExp(`--mascot-${mood}: url\\(/(styles/${id}/[\\w-]+\\.svg)\\)`))?.[1];
       assert.ok(url && existsSync(file(url)), mood);
     }
-    assert.doesNotMatch(text, /https?:|@import/);
+    assert.doesNotMatch(text, /https?:|url\(['"]?\/\//);
+    for (const [, path] of text.matchAll(/(?:url\(|@import ")\/([^)"]+)/g)) assert.ok(existsSync(file(path)), path);
   });
 }
 
@@ -59,4 +60,11 @@ test('an unknown or missing look falls back to the simple style', () => {
 test('the animals style can be chosen, and moves only in ways that "reduce motion" stops', () => {
   assert.equal(lookOf({ style: 'animals' }).style, 'animals');
   assert.match(readFileSync(file('library.css'), 'utf8'), /prefers-reduced-motion: reduce\) \{\s*\*, ::before, ::after \{ animation: none !important; transition: none !important; \}/);
+});
+
+test('the handwritten fonts are bundled, small, and come with their licenses', () => {
+  const rules = readFileSync(file('fonts/fonts.css'), 'utf8');
+  for (const [, name] of rules.matchAll(/url\((.+?)\)/g)) assert.ok(statSync(file(`fonts/${name}`)).size < 2.5e6, name);
+  assert.match(readFileSync(file('fonts/WENKAI-LICENSE.txt'), 'utf8'), /SIL Open Font License/i);
+  assert.match(readFileSync(file('fonts/COMIC-MONO-LICENSE.txt'), 'utf8'), /MIT License/);
 });

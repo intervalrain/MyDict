@@ -92,7 +92,7 @@ export function review(box, records) {
       const phonetic = english?.phonetic || (record.phonetic && `/${record.phonetic}/`);
       const example = examples[0];
       const back = el('div', 'review-back',
-        el('p', 'muted', phonetic, ' ', button('🔊 發音', play)),
+        el('p', 'muted', el('span', 'phonetic', phonetic), ' ', button('🔊 發音', play)),
         el('p', 'zh', record.zh || english?.meanings[0]?.definitions[0]?.text || '內建字典沒有這個字的中文。'),
         example && el('p', '', el('span', 'english', example.en), example.zh && el('br'), example.zh && el('span', 'muted', example.zh)));
       back.tabIndex = -1;
