@@ -8,6 +8,9 @@ only converted character by character has an empty one, but still marks where a 
 """
 import json, pathlib, sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))  # python3 -I does not add it
+from chinese import everyday
+
 source, out = map(pathlib.Path, sys.argv[1:3])
 
 
@@ -22,13 +25,8 @@ def pack(characters, phrases):
     return {**single, **{k: "" if v == each(k) else v for k, v in phrases.items() if len(k) > 1}}
 
 
-taiwan = read("TWPhrases.txt")
-# Computer terms that are wrong or odd in everyday sentences, where the word is also used in Taiwan:
-# a menu in a restaurant (菜單), good news (好消息), a registration form (註冊表格).
-EVERYDAY = """打開 添加 優化 進制 註冊表 窗口 消息 文件 項目 類型 對象 菜單 設備 運行 連接 保存 查看 搜索 發送 代碼 函數
-循環 創建 參數 性能 掛斷 聲明 觸摸 高端"""
-for word in EVERYDAY.split():
-    taiwan.pop(word, None)
+# Without the computer terms that are wrong or odd in everyday sentences: a menu in a restaurant (菜單), good news (好消息).
+taiwan = everyday
 
 # As in OpenCC, the words that Taiwan replaces are also words when splitting Simplified text.
 simplified = read("TSCharacters.txt")

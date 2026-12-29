@@ -16,19 +16,8 @@ other spellings: spelling or reading -> [[word, class, level], ...].
 """
 import bz2, collections, csv, json, pathlib, re, subprocess, sys
 
-# The phrases of OpenCC for Taiwan are made for software: 擴大 became 擴充套件. So only everyday words are replaced.
-TAIWAN = {"自行車": "腳踏車", "打印": "列印", "軟件": "軟體", "硬件": "硬體", "網絡": "網路", "互聯網": "網際網路", "屏幕": "螢幕", "信息": "資訊",
-          "意大利": "義大利", "塑料": "塑膠", "概率": "機率", "出租車": "計程車", "公交車": "公車", "短信": "簡訊", "錄像": "錄影", "視頻": "影片", "激光": "雷射",
-          "鼠標": "滑鼠", "智能": "智慧", "肯尼亞": "肯亞", "沙特阿拉伯": "沙烏地阿拉伯", "數據庫": "資料庫"}
-
-
-def traditional(lines):
-    """Lines of Chinese in the characters and words of Taiwan."""
-    text = subprocess.run(["opencc", "-c", "s2tw.json"], input="\n".join(lines), text=True, capture_output=True, check=True).stdout
-    for a, b in TAIWAN.items(): text = text.replace(a, b)
-    text = re.sub("(?<=[發說證表聲])明瞭", "明了", text)
-    return text.removesuffix("\n").split("\n")
-
+sys.path.insert(0, str(pathlib.Path(__file__).parent))  # python3 -I does not add it
+from chinese import traditional
 
 src, out = map(pathlib.Path, sys.argv[1:3])
 here = pathlib.Path(__file__).parent
