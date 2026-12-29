@@ -6,7 +6,7 @@ const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
 test('users see one name everywhere', () => {
-  assert.equal(JSON.parse(read('extension/manifest.json')).name, 'VocabMon 單字怪');
+  assert.equal(JSON.parse(read('extension/manifest.json')).name, 'VocabMon 單字盟');
   const files = readdirSync(new URL('extension/', root)).filter((f) => /\.(js|html|json)$/.test(f));
   for (const file of files) assert.doesNotMatch(read(`extension/${file}`), /MyDict/i, file);
 });

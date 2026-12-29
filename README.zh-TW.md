@@ -1,4 +1,4 @@
-# VocabMon 單字怪
+# VocabMon 單字盟
 
 [English](README.md) | 繁體中文
 
