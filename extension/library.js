@@ -2,19 +2,18 @@ import { FILE_NAME, readBackup } from './lib/backup.js';
 import { backUp, backupText, existingBackup, restore, useFolder } from './lib/backup-file.js';
 import { allWords, deleteWord, getSetting, onChange, putSetting, updateWord } from './lib/db.js';
 import { toCsv } from './lib/csv.js';
-import { lookupLocal } from './lib/dictionary.js';
 import { retag } from './lib/migrate.js';
 import { needsHant, withHant } from './lib/hant.js';
-import { loadForms, loadHant, loadShard, loadUsage } from './lib/shards.js';
-import { EXAMS, examTags } from './lib/exams.js';
+import { loadHant } from './lib/shards.js';
+import { examTags, examsOf } from './lib/exams.js';
+import { LANGUAGES, keyOf, languageOf, soundOf } from './lib/languages.js';
+import { formsOf, lookup, usageOf } from './lib/lookup.js';
 import { button, el, speakButton, usageList } from './lib/dom.js';
 import { applyLook, changeLook } from './lib/look.js';
 import { allowMore, daysUntil, limitOf, planToday, restart } from './lib/schedule.js';
 import { SCHEMES, STYLES } from './lib/styles.js';
-import { wordForms } from './lib/forms.js';
 import { makeMovable, makeTabs } from './lib/window.js';
 import { TRIGGERS, switchSite } from './lib/trigger.js';
-import { wordUsage } from './lib/usage.js';
 import { review } from './review.js';
 
 const $ = (id) => document.getElementById(id);
@@ -22,6 +21,7 @@ const link = (href, label) => /^https?:/.test(href)
   ? Object.assign(el('a', '', label), { href, target: '_blank', rel: 'noreferrer' })
   : label;
 
+let lang; // the language whose library is shown
 let words = [];
 let deleted = null;
 let filter = ''; // the exam code whose words are listed, '' for all
@@ -47,9 +47,9 @@ function visible() {
 
 /** The patterns, the forms and the family of a word. A word of the family can be read and saved here. */
 async function renderGrammar(box, record) {
-  const usage = await wordUsage(record, loadUsage);
+  const usage = await usageOf(record);
   if (usage.length) box.append(el('h3', '', '常用文法'), usageList(usage));
-  const grammar = await wordForms(record, loadForms);
+  const grammar = await formsOf(record);
   if (!grammar) return;
   const { forms, family } = grammar;
   if (forms.length) {
@@ -60,7 +60,7 @@ async function renderGrammar(box, record) {
   const detail = el('p', 'family-word');
   detail.setAttribute('role', 'status');
   box.append(el('h3', '', '詞性家族'), el('p', 'forms', ...family.map(({ word, pos }) => button(`${word} ${pos}`, async () => {
-    const entry = await lookupLocal(word, loadShard);
+    const entry = await lookup(word);
     const saved = words.some((r) => r.word === entry.word);
     const { url, title } = record.contexts[0] ?? { url: '', title: '' };
     detail.replaceChildren(el('strong', '', entry.word), ` ${entry.zh.replaceAll('\n', '　')} `, saved ? el('span', 'muted', '已在字庫') : button('存進字庫', async () => {
@@ -72,7 +72,7 @@ async function renderGrammar(box, record) {
 
 function renderBody(body, record) {
   const { english, examples = [] } = record.online ?? {};
-  const phonetic = english?.phonetic || (record.phonetic && `/${record.phonetic}/`);
+  const phonetic = english?.phonetic || soundOf(record);
   body.replaceChildren(el('p', 'muted phonetic', phonetic), el('p', 'zh', record.zh || '內建字典沒有這個字的中文。'));
 
   const grammar = el('div');
@@ -96,7 +96,7 @@ function renderBody(body, record) {
   if (examples.length) {
     body.append(el('h3', '', '例句'));
     for (const x of examples) {
-      body.append(el('p', '', el('span', 'english', x.en), ' ', link(x.source, 'Tatoeba'), x.zh && el('br'), x.zh && el('span', 'muted', x.zh)));
+      body.append(el('p', '', el('span', 'english', x.en), ' ', link(x.source, x.source.includes('tatoeba') ? 'Tatoeba' : '韓國語基礎辭典'), x.zh && el('br'), x.zh && el('span', 'muted', x.zh)));
     }
   }
   if (!record.online?.complete) body.append(el('p', 'muted', '網路資料尚未抓齊，下次展開會再試。'));
@@ -104,12 +104,12 @@ function renderBody(body, record) {
   body.append(el('div', 'actions',
     speakButton(() => chrome.runtime.sendMessage({ type: 'play', url: english?.audio ?? '', word: record.word })),
     button(record.status === 'known' ? '改回學習中' : '標為已學會', async () => {
-      await updateWord(record.word, (r) => r && (r.status === 'known' ? restart(r, Date.now()) : { ...r, status: 'known' }));
+      await updateWord(record.word, (r) => r && (r.status === 'known' ? restart(r, Date.now()) : { ...r, status: 'known' }), record.lang);
       refresh();
     }),
     button('刪除', async () => {
       deleted = words.find((r) => r.word === record.word);
-      await deleteWord(record.word);
+      await deleteWord(record.word, record.lang);
       refresh();
     }),
   ));
@@ -125,7 +125,7 @@ function row(record, open) {
   const body = el('div', 'body');
   const node = el('details', '',
     el('summary', '', el('strong', '', record.word),
-      el('span', 'tags', ...examTags(record.exams, mode).map((tag) => el('span', tag.current ? 'badge current' : 'badge', tag.label))),
+      el('span', 'tags', ...examTags(record.exams, mode, record.lang).map((tag) => el('span', tag.current ? 'badge current' : 'badge', tag.label))),
       el('span', 'gloss', record.zh.split('\n')[0]), el('span', 'next', nextLabel(record))),
     body);
   node.dataset.word = record.word;
@@ -133,7 +133,7 @@ function row(record, open) {
     if (!node.open) return;
     renderBody(body, record);
     if (record.online?.complete) return;
-    const reply = await chrome.runtime.sendMessage({ type: 'enrich', entry: { word: record.word, lemma: record.lemma, zh: record.zh } });
+    const reply = await chrome.runtime.sendMessage({ type: 'enrich', entry: { lang: record.lang, word: record.word, lemma: record.lemma, zh: record.zh } });
     if (reply?.value) renderBody(body, Object.assign(record, { online: reply.value }));
   });
   node.open = open;
@@ -153,7 +153,7 @@ function renderToday() {
   let text = '字庫裡的字都學會了。';
   if (!words.length) {
     [mood, title] = ['empty', '還沒有單字'];
-    text = '到任何英文網頁雙擊一個字，再按書籤圖示。安裝前就開著的網頁要先重新整理。';
+    text = `到任何${languageOf(lang).label}網頁雙擊一個字，再按書籤圖示。安裝前就開著的網頁要先重新整理。`;
   } else if (due) {
     [mood, title] = ['ready', `今天有 ${due} 個字要複習`];
     text = `學習中 ${words.length - known} 個，已學會 ${known} 個。${postponed ? `另有 ${postponed} 個字延到明天。` : ''}`;
@@ -172,7 +172,7 @@ function renderToday() {
 }
 
 function renderFilters() {
-  const options = [{ code: '', label: '全部' }, ...EXAMS].map(({ code, label }) => {
+  const options = [{ code: '', label: '全部' }, ...examsOf(lang)].map(({ code, label }) => {
     const node = button(`${label} ${words.filter((r) => r.exams.includes(code)).length}`, () => {
       filter = code;
       render();
@@ -192,7 +192,7 @@ function render() {
   $('notice').replaceChildren(...(deleted ? [`已刪除 ${deleted.word} `, button('復原', async () => {
     const record = deleted;
     deleted = null;
-    await updateWord(record.word, (r) => r ?? record);
+    await updateWord(record.word, (r) => r ?? record, record.lang);
     refresh();
   })] : []));
   const rows = visible().map((r) => row(r, open.has(r.word)));
@@ -200,8 +200,16 @@ function render() {
 }
 
 async function refresh() {
-  [words, mode, limit, extra] = await Promise.all([allWords(), ...['exam', 'limit', 'extra'].map((key) => getSetting(key))]);
-  $('welcome').hidden = mode !== undefined;
+  const now = languageOf(await getSetting('lang')).code;
+  if (now !== lang) {
+    lang = now;
+    filter = '';
+    deleted = null;
+  }
+  [words, mode, limit, extra] = await Promise.all([allWords(lang), ...[keyOf('exam', lang), 'limit', keyOf('extra', lang)].map((key) => getSetting(key))]);
+  // Only the exams of English are asked for. The Korean levels are a choice in the settings.
+  $('welcome').hidden = lang !== 'en' || mode !== undefined;
+  for (const node of $('languages').children) node.setAttribute('aria-pressed', node.value === lang);
   render();
 }
 
@@ -211,7 +219,7 @@ async function startReview() {
   if (!plan().queue.length) {
     // The daily limit is reached, and the user wants more.
     extra = allowMore(MORE, plan().done, limit, Date.now());
-    await putSetting('extra', extra);
+    await putSetting(keyOf('extra', lang), extra);
   }
   const { queue } = plan();
   if (!queue.length) return;
@@ -224,11 +232,17 @@ async function startReview() {
 $('start').onclick = startReview;
 
 async function chooseMode(code) {
-  await putSetting('exam', code);
+  await putSetting(keyOf('exam', lang), code);
   await refresh();
 }
 
-for (const { code, name, label } of EXAMS) $('choices').append(button(`${label} ${name}`, () => chooseMode(code)));
+async function chooseLanguage(code) {
+  await putSetting('lang', code);
+  await refresh();
+}
+$('languages').append(...LANGUAGES.map(({ code, label }) => Object.assign(button(label, () => chooseLanguage(code)), { value: code })));
+
+for (const { code, name, label } of examsOf('en')) $('choices').append(button(`${label} ${name}`, () => chooseMode(code)));
 $('choices').append(button('先跳過', () => chooseMode('')));
 
 /** Fill a fieldset of the settings with one choice per option. */
@@ -259,10 +273,19 @@ async function renderOffSites() {
 const showTab = makeTabs($('settings-tabs'));
 makeMovable($('settings'), $('settings-bar'), $('settings-grip'));
 
+function renderExams() {
+  $('set-exam').querySelector('legend').textContent = lang === 'en' ? '準備考試' : '優先複習的程度';
+  choices('set-exam', [...examsOf(lang).map((e) => ({ value: e.code, label: `${e.label} ${e.name}` })), { value: '', label: '不指定' }], mode ?? '', chooseMode);
+}
+
 async function openSettings() {
   const look = await applyLook();
   await renderBackup();
-  choices('set-exam', [...EXAMS.map((e) => ({ value: e.code, label: `${e.label} ${e.name}` })), { value: '', label: '不指定' }], mode ?? '', chooseMode);
+  choices('set-lang', LANGUAGES.map((l) => ({ value: l.code, label: l.label })), lang, async (code) => {
+    await chooseLanguage(code);
+    renderExams();
+  });
+  renderExams();
   choices('set-style', STYLES.map((s) => ({ value: s.id, label: s.label })), look.style, (style) => changeLook({ style }));
   choices('set-scheme', SCHEMES.map((s) => ({ value: s.id, label: s.label })), look.scheme, (scheme) => changeLook({ scheme }));
   $('set-limit').value = limitOf(limit);
@@ -291,7 +314,7 @@ function download(text, type, name) {
   Object.assign(document.createElement('a'), { href: url, download: name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-$('export').onclick = () => download(toCsv(words), 'text/csv', 'vocabmon.csv');
+$('export').onclick = () => download(toCsv(words), 'text/csv', lang === 'en' ? 'vocabmon.csv' : `vocabmon-${lang}.csv`);
 $('download-backup').onclick = async () => download(await backupText(), 'application/json', FILE_NAME);
 
 const timeOf = (time) => new Date(time).toLocaleString('zh-TW', { dateStyle: 'medium', timeStyle: 'short' });
@@ -391,8 +414,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { ap
 // Words saved by an older version lack the exam tags added since.
 async function retagOnce() {
   if (!(await getSetting('retag'))) return;
-  for (const { word, exams } of await retag(words, (w) => lookupLocal(w, loadShard))) {
-    await updateWord(word, (record) => record && { ...record, exams });
+  for (const { word, lang: of, exams } of await retag(await allWords(), (w) => lookup(w, true))) {
+    await updateWord(word, (record) => record && { ...record, exams }, of);
   }
   await putSetting('retag', false);
   await refresh();
@@ -400,10 +423,10 @@ async function retagOnce() {
 
 /** Words saved before 0.8.0 may have example translations in Simplified Chinese. */
 async function convertExamples() {
-  const old = words.filter((r) => needsHant(r.online));
+  const old = (await allWords('en')).filter((r) => needsHant(r.online));
   for (const { word, online } of old) {
     const converted = await withHant(online, loadHant);
-    await updateWord(word, (record) => record && { ...record, online: converted });
+    await updateWord(word, (record) => record && { ...record, online: converted }, 'en');
   }
   if (old.length) await refresh();
 }

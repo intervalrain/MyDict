@@ -1,13 +1,15 @@
 /** The content of a backup file: making, checking and merging it. */
 
+import { LANGUAGES, keyOf } from './languages.js';
 import { limitOf } from './schedule.js';
 import { TRIGGERS } from './trigger.js';
 
-const FORMAT = 1;
+// Versions before 0.22.0 know format 1, which has English only. They ask for an update when they see 2.
+const FORMAT = 2;
 export const FILE_NAME = 'vocabmon-backup.json';
 
 export const makeBackup = (entries, settings, now) =>
-  JSON.stringify({ app: 'vocabmon', format: FORMAT, savedAt: now, settings, entries });
+  JSON.stringify({ app: 'vocabmon', format: entries.some((e) => e.lang !== 'en') ? FORMAT : 1, savedAt: now, settings, entries });
 
 const isText = (x) => typeof x === 'string';
 const isTime = (x) => Number.isFinite(x) && x >= 0;
@@ -17,7 +19,8 @@ const isList = (x, check) => Array.isArray(x) && x.every(check);
 const isContext = (c) => isObject(c) && isText(c.sentence) && isText(c.url ?? '') && isText(c.title ?? '') && isTime(c.at ?? 0);
 const isReview = (r) => isObject(r) && Number.isInteger(r.step) && r.step >= 0 && /^(\d{4}-\d\d-\d\d)?$/.test(r.due)
   && isList(r.answers, (a) => isObject(a) && isTime(a.at) && typeof a.remembered === 'boolean');
-const isEntry = (e) => isObject(e) && e.lang === 'en' && isText(e.word) && /^[a-z][a-z' -]{0,59}$/i.test(e.word)
+const isEntry = (e) => isObject(e) && isText(e.word) && LANGUAGES.some((l) => l.code === e.lang && l.word.test(e.word))
+  && isText(e.origin ?? '')
   && [e.zh, e.phonetic, e.lemma, e.exams].every(isText) && ['learning', 'known'].includes(e.status) && isTime(e.savedAt)
   && isList(e.contexts, isContext) && (e.review === undefined || isReview(e.review));
 
@@ -42,7 +45,8 @@ export function readBackup(text) {
   return {
     savedAt: data.savedAt,
     settings: {
-      exam: ['', 'b', 't', 'i'].includes(settings.exam) ? settings.exam : undefined,
+      ...Object.fromEntries(LANGUAGES.map(({ code, exams }) => [keyOf('exam', code), settings[keyOf('exam', code)]])
+        .map(([key, value], i) => [key, value === '' || LANGUAGES[i].exams.some((e) => e.code === value) ? value : undefined]).filter(([, value]) => value !== undefined)),
       look: isObject(settings.look) ? settings.look : undefined,
       limit: Number.isInteger(settings.limit) ? limitOf(settings.limit) : undefined,
       trigger: TRIGGERS.some((t) => t.id === settings.trigger) ? settings.trigger : undefined,

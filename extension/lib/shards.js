@@ -10,6 +10,16 @@ export function loadShard(letter) {
   return shards.get(letter);
 }
 
+const korean = new Map();
+
+/** A file of the bundled Korean dictionary: the number of a first consonant, or "bases". */
+export function loadKorean(name) {
+  if (!korean.has(name)) {
+    korean.set(name, fetch(chrome.runtime.getURL(`data/ko/${name}.json`)).then((r) => r.json()));
+  }
+  return korean.get(name);
+}
+
 const english = new Map();
 
 /** The bundled English definitions of the exam words with one letter. */

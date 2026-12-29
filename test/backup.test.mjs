@@ -32,10 +32,23 @@ test('a file that is not a valid backup is refused with a reason', () => {
   assert.throws(() => readBackup(change().slice(0, -20)), /已損壞/);
   assert.throws(() => readBackup('[]'), /不是 VocabMon/);
   assert.throws(() => readBackup('null'), /不是 VocabMon/);
-  assert.throws(() => readBackup(change().replace('"format":1', '"format":2')), /較新的版本/);
+  assert.throws(() => readBackup(change().replace('"format":1', '"format":3')), /較新的版本/);
   for (const bad of [{ word: 7 }, { word: '' }, { contexts: null }, { contexts: [null] }, { status: 'x' }, { zh: undefined }, { lang: 'ja' }, { savedAt: 'x' }, { review: { step: -1, due: '', answers: [] } }, { review: { step: 1, due: 'soon', answers: [] } }]) {
     assert.throws(() => readBackup(change(bad)), /內容不完整/, JSON.stringify(bad));
   }
+});
+
+test('a backup holds every language, and an older version asks for an update instead of losing words', () => {
+  const korean = { ...word('저는 학교에 가요.', day(1)), lang: 'ko', word: '학교', origin: '學校', exams: '1', online: null };
+  const mine = { ...word('One.', day(1)), online: null };
+  const text = makeBackup([mine, korean], { exam: 'b', 'exam-ko': '2' }, day(2));
+  assert.equal(JSON.parse(text).format, 2);
+  assert.equal(JSON.parse(makeBackup([mine], {}, day(2))).format, 1, 'with English only, older versions can read it');
+  const { entries, settings } = readBackup(text);
+  assert.deepEqual(entries, [mine, korean]);
+  assert.deepEqual([settings.exam, settings['exam-ko']], ['b', '2']);
+  assert.ok(!('exam-ko' in readBackup(makeBackup([mine], { 'exam-ko': 'b' }, day(2))).settings), 'TOEIC is no Korean level');
+  assert.throws(() => readBackup(makeBackup([{ ...korean, word: 'school' }], {}, day(2))), /內容不完整/);
 });
 
 test('a damaged web answer is dropped, because it can be fetched again', () => {

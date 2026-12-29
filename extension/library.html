@@ -12,6 +12,7 @@
   <header class="bar">
     <img src="icons/128.png" alt="" width="36" height="36">
     <h1>VocabMon <span>單字怪</span></h1>
+    <div id="languages" role="group" aria-label="學習語言"></div>
     <button id="open-settings">設定</button>
   </header>
 
@@ -48,7 +49,8 @@
 
   <footer>
     中文詞意：ECDICT（MIT）。英文解釋：WordNet 3.0（Princeton University）、Free Dictionary API／Wiktionary（CC BY-SA）。例句：Tatoeba（CC BY）。<br>
-    多益字表：TOEIC Service List, Browne, C. &amp; Culligan, B.（CC BY-SA 4.0）。托福與雅思標記來自 ECDICT。皆非官方字表。
+    多益字表：TOEIC Service List, Browne, C. &amp; Culligan, B.（CC BY-SA 4.0）。托福與雅思標記來自 ECDICT。皆非官方字表。<br>
+    韓文：國立國語院《韓國語基礎辭典》（한국어기초사전，CC BY-SA 2.0 KR），中文已轉為繁體。程度來自該辭典，並非官方 TOPIK 字表。
   </footer>
 </div>
 
@@ -64,7 +66,7 @@
     </div>
     <div id="panels">
     <section role="tabpanel" id="panel-learn" aria-labelledby="tab-learn">
-    <p class="setting"><span>學習語言</span><span>英文</span></p>
+    <fieldset id="set-lang"><legend>學習語言</legend></fieldset>
     <fieldset id="set-exam"><legend>準備考試</legend></fieldset>
     <p class="setting"><label for="set-limit">每天最多複習幾張（5–200）</label><input type="number" id="set-limit" min="5" max="200" step="5"></p>
     </section>
@@ -85,7 +87,7 @@
     <p class="setting"><span>把備份檔的單字加進字庫，不會刪除任何字</span><button type="button" class="choose-file">從檔案還原</button></p>
     <p id="restore-text" role="status"></p>
     <h3>匯出</h3>
-    <p class="setting"><span>把字庫存成試算表，也能匯入 Anki</span><button type="button" id="export">匯出 CSV</button></p>
+    <p class="setting"><span>把目前語言的字庫存成試算表，也能匯入 Anki</span><button type="button" id="export">匯出 CSV</button></p>
     </section>
     </div>
   </form>

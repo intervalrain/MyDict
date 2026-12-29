@@ -21,3 +21,8 @@ for each part of speech.
 forms/a.json to forms/z.json, the forms and families of words, combine ECDICT
 (MIT License) and WordNet 3.0 (WordNet License). Changes: a selection of common
 words, with some pairs added or removed by hand.
+
+The files in ko/ are adapted from the Korean Basic Dictionary (한국어기초사전) of the National Institute of
+Korean Language, https://krdict.korean.go.kr, edition of December 2026, licensed under CC BY-SA 2.0 KR:
+https://creativecommons.org/licenses/by-sa/2.0/kr/. Changes: words with a Chinese equivalent were selected,
+the Chinese was converted to Traditional Chinese, and the patterns were rewritten. They are under the same license.

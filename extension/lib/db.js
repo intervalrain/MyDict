@@ -44,8 +44,9 @@ export const onChange = (listener) => { changed = listener; };
 const store = async (name, mode = 'readonly') => (await open()).transaction(name, mode).objectStore(name);
 
 export const getWord = async (word, lang = 'en') => request((await store('entries')).get([lang, word]));
-export const allWords = async (lang = 'en') =>
-  request((await store('entries')).getAll(IDBKeyRange.bound([lang], [lang, []])));
+/** The words of one language, or of all of them. */
+export const allWords = async (lang) =>
+  request((await store('entries')).getAll(lang && IDBKeyRange.bound([lang], [lang, []])));
 export async function deleteWord(word, lang = 'en') {
   await request((await store('entries', 'readwrite')).delete([lang, word]));
   changed();
@@ -90,5 +91,5 @@ export const putCache = async (word, value, lang = 'en') => request((await store
 export const getSetting = async (key) => request((await store('settings')).get(key));
 export async function putSetting(key, value) {
   await request((await store('settings', 'readwrite')).put(value, key));
-  if (['exam', 'look', 'limit', 'extra', 'trigger', 'offSites'].includes(key)) changed();
+  if (['exam', 'look', 'limit', 'extra', 'trigger', 'offSites'].includes(key.split('-')[0])) changed();
 }
