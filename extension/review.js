@@ -1,7 +1,7 @@
 import { wordsOf } from './lib/styles.js';
 import { updateWord } from './lib/db.js';
 import { lookupLocal } from './lib/dictionary.js';
-import { button, el } from './lib/dom.js';
+import { button, el, speakButton } from './lib/dom.js';
 import { highlight } from './lib/highlight.js';
 import { answer } from './lib/schedule.js';
 import { loadShard } from './lib/shards.js';
@@ -90,7 +90,7 @@ export function review(box, records) {
       const phonetic = english?.phonetic || (record.phonetic && `/${record.phonetic}/`);
       const example = examples[0];
       const back = el('div', 'review-back',
-        el('p', 'muted', el('span', 'phonetic', phonetic), ' ', button('🔊 發音', play)),
+        el('p', 'muted', el('span', 'phonetic', phonetic), ' ', speakButton(play)),
         el('p', 'zh', record.zh || english?.meanings[0]?.definitions[0]?.text || '內建字典沒有這個字的中文。'),
         example && el('p', '', el('span', 'english', example.en), example.zh && el('br'), example.zh && el('span', 'muted', example.zh)));
       back.tabIndex = -1;

@@ -22,9 +22,24 @@
     button:hover { border-color: var(--accent); }
     button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .save { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
-    .save:disabled { background: transparent; color: var(--accent); cursor: default; }
+    .save:disabled { background: var(--soft); border-color: var(--accent); color: var(--accent); cursor: default; }
     .quiet { border: 0; padding: 0; margin-top: 12px; font-size: 12px; color: var(--muted); text-decoration: underline; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }`;
+    .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .icon { display: grid; place-items: center; width: 38px; height: 36px; padding: 0; color: var(--accent); }
+    .icon.save:enabled { color: var(--bg); }
+    svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    svg .solid { fill: currentColor; }
+    .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .failed { margin: 8px 0 0; }`;
+
+  // Drawn here, because an emoji looks different on every system. The first path is filled when "solid".
+  const ICONS = {
+    speak: { solid: true, paths: ['M11 5 6.5 9H3v6h3.5L11 19z', 'M15 9a4.2 4.2 0 0 1 0 6', 'M18 6a8.5 8.5 0 0 1 0 12'] },
+    save: { paths: ['M6 3.5h12v17l-6-4.5-6 4.5z'] },
+    again: { paths: ['M6 3.5h12v17l-6-4.5-6 4.5z', 'M12 7v6M9 10h6'] },
+    saved: { paths: ['M6 3.5h12v17l-6-4.5-6 4.5z', 'm9 10 2.2 2.2L15 8'] },
+    library: { paths: ['M12 6.5C10 5 7 4.5 3 4.5v13c4 0 7 .5 9 2 2-1.5 5-2 9-2v-13c-4 0-7 .5-9 2z', 'M12 6.5v13'] },
+  };
 
   let host = null;
 
@@ -34,6 +49,21 @@
     if (text) node.textContent = text;
     return node;
   };
+
+  function setIcon(button, name, label) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    ICONS[name].paths.forEach((d, i) => {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', d);
+      if (ICONS[name].solid && !i) path.setAttribute('class', 'solid');
+      svg.append(path);
+    });
+    button.replaceChildren(svg);
+    button.title = label;
+    button.setAttribute('aria-label', label);
+  }
 
   async function send(message) {
     // After the extension is reloaded, old tabs lose their connection to it.
@@ -112,37 +142,44 @@
       card.style.cssText += entry.look.variables;
       const head = el('div', 'head');
       const phonetic = el('span', 'muted', entry.phonetic && `/${entry.phonetic}/`);
-      const speak = el('button', '', '🔊');
-      speak.setAttribute('aria-label', '播放發音');
+      const speak = el('button', 'icon');
+      setIcon(speak, 'speak', '播放發音');
       let audio = '';
       speak.onclick = () => send({ type: 'play', url: audio, word: entry.word }).catch(() => {});
-      head.append(el('span', 'word', entry.word), phonetic, speak);
-      for (const tag of entry.tags) head.append(el('span', tag.current ? 'badge current' : 'badge', tag.label));
+      head.append(el('span', 'word', entry.word), phonetic);
+      const tools = el('div', 'tools');
+      for (const tag of entry.tags) tools.append(el('span', tag.current ? 'badge current' : 'badge', tag.label));
 
       const zh = el('div', 'zh', entry.zh || '內建字典沒有這個字的中文。');
       const more = el('div', 'section');
       more.append(el('span', 'muted', '載入英文解釋與例句…'));
 
-      const actions = el('div', 'actions');
-      const save = el('button', 'save', entry.saved ? '再存這一句' : '儲存');
+      const save = el('button', 'icon save');
+      setIcon(save, entry.saved ? 'again' : 'save', entry.saved ? '已在字庫，再存這一句' : '儲存');
+      const status = el('p', 'spoken');
+      status.setAttribute('role', 'status');
       save.onclick = async (event) => {
         if (!event.isTrusted) return;
         save.disabled = true;
         try {
           await send({ type: 'save', text: entry.word, context });
-          save.textContent = '已儲存 ✓';
+          setIcon(save, 'saved', '已儲存');
+          status.className = 'spoken';
+          status.textContent = '已儲存';
         } catch (error) {
           save.disabled = false;
-          save.textContent = '儲存失敗，再試一次';
+          status.className = 'failed';
+          status.textContent = '儲存失敗，請再按一次。';
         }
       };
-      const library = el('button', '', '字庫');
+      const library = el('button', 'icon');
+      setIcon(library, 'library', '打開字庫');
       library.onclick = (event) => event.isTrusted && send({ type: 'library' }).catch(() => {});
-      actions.append(save, library);
+      tools.prepend(speak, save, library);
       if (entry.lemma) {
         const base = el('button', '', `原形 ${entry.lemma}`);
         base.onclick = () => show(entry.lemma, rect, context);
-        actions.append(base);
+        tools.append(base);
       }
 
       const off = el('button', 'quiet', '在這個網站停用');
@@ -158,7 +195,7 @@
         place(card, rect);
       };
 
-      card.replaceChildren(head, zh, actions, more, off);
+      card.replaceChildren(head, tools, status, zh, more, off);
       place(card, rect);
 
       const request = { word: entry.word, lemma: entry.lemma, zh: entry.zh };

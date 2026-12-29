@@ -19,7 +19,7 @@ VocabMon 單字怪陪你把網頁上遇到的單字，變成真正記得的單�
 • 考試單字的中英文解釋都內建，網路不穩也查得到
 
 【存】
-• 按下「儲存」才會記錄，不會偷偷記下你看過的字
+• 按下書籤圖示才會記錄，不會偷偷記下你看過的字
 • 連同當時看到的句子一起保存，記得是在哪裡遇到的
 
 【記】
@@ -60,7 +60,7 @@ Look up English words on web pages, save the ones the user chooses, and review t
 | `unlimitedStorage` | Keeps the user's word library, which grows over the years, from being removed when the disk is nearly full. |
 | `https://api.dictionaryapi.dev/*` | Gets the English definition of a looked-up word that is not bundled. |
 | `https://api.tatoeba.org/*` | Gets example sentences for a looked-up word. |
-| Content script on `http://*/*` and `https://*/*` | The user can double-click an English word on any page to look it up. The script waits for a double-click and reads only the selected word and its sentence. The sentence is stored only when the user presses Save, and never leaves the computer. It can be turned off for each site. |
+| Content script on `http://*/*` and `https://*/*` | The user can double-click an English word on any page to look it up. The script waits for a double-click and reads only the selected word and its sentence. The sentence is stored only when the user presses the save icon, and never leaves the computer. It can be turned off for each site. |
 
 **Remote code**: No. All code is in the package.
 
