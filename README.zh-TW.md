@@ -1,10 +1,10 @@
-# MyDict
+# VocabMon 單字怪
 
 [English](README.md) | 繁體中文
 
-[![Test](https://github.com/intervalrain/MyDict/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/intervalrain/MyDict/actions/workflows/test.yml)
-[![Latest release](https://img.shields.io/github/v/release/intervalrain/MyDict)](https://github.com/intervalrain/MyDict/releases/latest)
-[![License](https://img.shields.io/github/license/intervalrain/MyDict)](LICENSE)
+[![Test](https://github.com/intervalrain/VocabMon/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/intervalrain/VocabMon/actions/workflows/test.yml)
+[![Latest release](https://img.shields.io/github/v/release/intervalrain/VocabMon)](https://github.com/intervalrain/VocabMon/releases/latest)
+[![License](https://img.shields.io/github/license/intervalrain/VocabMon)](LICENSE)
 
 給英文學習者的 Chrome / Edge 擴充功能：在任何網頁雙擊單字就能查詞意，想學的字自己存起來。多益、托福與雅思單字會有標記。
 
@@ -30,7 +30,7 @@
 
 ## 安裝
 
-1. 從 [Releases](https://github.com/intervalrain/MyDict/releases) 下載 zip 並解壓縮到固定的資料夾（或直接 clone 這個 repo）。
+1. 從 [Releases](https://github.com/intervalrain/VocabMon/releases) 下載 zip 並解壓縮到固定的資料夾（或直接 clone 這個 repo）。
 2. 打開 `chrome://extensions`（Edge：`edge://extensions`），開啟「開發人員模式」。
 3. 「載入未封裝項目」，選這個資料夾（用 clone 的話，選裡面的 `extension` 資料夾）。
 4. 重新整理已開著的網頁，再雙擊任一英文單字。
@@ -79,7 +79,7 @@ python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 
 ## 參與開發
 
-功能需求與進度都在 [issues](https://github.com/intervalrain/MyDict/issues) 與 [milestones](https://github.com/intervalrain/MyDict/milestones) 上追蹤。從挑選 issue 到合併的完整步驟：[CONTRIBUTING.md](CONTRIBUTING.md)
+功能需求與進度都在 [issues](https://github.com/intervalrain/VocabMon/issues) 與 [milestones](https://github.com/intervalrain/VocabMon/milestones) 上追蹤。從挑選 issue 到合併的完整步驟：[CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 資料來源與授權
 

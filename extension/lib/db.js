@@ -24,6 +24,7 @@ function upgrade(db, transaction, from) {
 let opening;
 function open() {
   opening ??= new Promise((resolve, reject) => {
+    // The former name of the extension. Never change it: saved words would be lost.
     const req = indexedDB.open('mydict', 2);
     req.onupgradeneeded = (event) => upgrade(req.result, req.transaction, event.oldVersion);
     req.onsuccess = () => {

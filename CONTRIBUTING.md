@@ -4,9 +4,9 @@ Thank you for helping. These are the steps from an issue to a merged pull reques
 
 ## 1. Pick an issue
 
-Every feature starts as an [issue](https://github.com/intervalrain/MyDict/issues) with user stories, acceptance criteria and test scenarios. Choose one from the [nearest open milestone](https://github.com/intervalrain/MyDict/milestones), and comment on it so that nobody else starts the same work.
+Every feature starts as an [issue](https://github.com/intervalrain/VocabMon/issues) with user stories, acceptance criteria and test scenarios. Choose one from the [nearest open milestone](https://github.com/intervalrain/VocabMon/milestones), and comment on it so that nobody else starts the same work.
 
-If there is no issue for your idea or bug yet, [open one](https://github.com/intervalrain/MyDict/issues/new/choose) first. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+If there is no issue for your idea or bug yet, [open one](https://github.com/intervalrain/VocabMon/issues/new/choose) first. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 Progress is visible in three places: the milestone shows how much of a version is done, the check boxes of an issue show which acceptance criteria are met, and its linked pull request shows the work in progress.
 
@@ -15,8 +15,8 @@ Progress is visible in three places: the milestone shows how much of a version i
 You need Git, Chrome or Edge, and Node.js 24. There are no packages to install. Fork the repository, then:
 
 ```
-git clone https://github.com/<your account>/MyDict.git
-cd MyDict
+git clone https://github.com/<your account>/VocabMon.git
+cd VocabMon
 npm test
 ```
 

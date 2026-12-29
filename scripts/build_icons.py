@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 
 root = pathlib.Path(__file__).resolve().parent.parent
 with sync_playwright() as p:
-    browser = p.chromium.launch(channel="chrome")
+    browser = p.chromium.launch(channel="chrome", args=["--disable-gpu"])
     for size in (16, 32, 48, 128):
         svg = (root / "design" / ("icon-small.svg" if size == 16 else "icon.svg")).read_text()
         page = browser.new_page(viewport={"width": size, "height": size})
