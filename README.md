@@ -1,10 +1,10 @@
-# MyDict
+# VocabMon
 
 English | [繁體中文](README.zh-TW.md)
 
-[![Test](https://github.com/intervalrain/MyDict/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/intervalrain/MyDict/actions/workflows/test.yml)
-[![Latest release](https://img.shields.io/github/v/release/intervalrain/MyDict)](https://github.com/intervalrain/MyDict/releases/latest)
-[![License](https://img.shields.io/github/license/intervalrain/MyDict)](LICENSE)
+[![Test](https://github.com/intervalrain/VocabMon/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/intervalrain/VocabMon/actions/workflows/test.yml)
+[![Latest release](https://img.shields.io/github/v/release/intervalrain/VocabMon)](https://github.com/intervalrain/VocabMon/releases/latest)
+[![License](https://img.shields.io/github/license/intervalrain/VocabMon)](LICENSE)
 
 A Chrome and Edge extension for Chinese-speaking English learners: double-click a word on any page to see what it means, and save the ones you want to learn. TOEIC, TOEFL and IELTS words are marked.
 
@@ -30,7 +30,7 @@ The interface is in Traditional Chinese.
 
 ## Install
 
-1. Download the zip from [Releases](https://github.com/intervalrain/MyDict/releases) and extract it to a folder you will keep (or clone this repository).
+1. Download the zip from [Releases](https://github.com/intervalrain/VocabMon/releases) and extract it to a folder you will keep (or clone this repository).
 2. Open `chrome://extensions` (`edge://extensions` in Edge) and turn on "Developer mode".
 3. Choose "Load unpacked" and select that folder (in a clone, its `extension` folder).
 4. Reload the pages you have open, then double-click an English word.
@@ -79,7 +79,7 @@ python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 
 ## Contributing
 
-Features and progress are tracked in [issues](https://github.com/intervalrain/MyDict/issues) and [milestones](https://github.com/intervalrain/MyDict/milestones). All steps from picking an issue to the merge: [CONTRIBUTING.md](CONTRIBUTING.md)
+Features and progress are tracked in [issues](https://github.com/intervalrain/VocabMon/issues) and [milestones](https://github.com/intervalrain/VocabMon/milestones). All steps from picking an issue to the merge: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Sources and licenses
 
