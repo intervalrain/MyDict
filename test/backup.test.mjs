@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeBackup, mergeEntry, readBackup } from '../extension/lib/backup.js';
+import { answerQuestion } from '../extension/lib/grammar.js';
 import { answer, saveWord } from '../extension/lib/schedule.js';
 
 const day = (n) => new Date(2026, 11, n, 12).getTime();
@@ -11,9 +12,10 @@ const online = { english: null, examples: [{ en: 'An invoice.', zh: '發票。',
 
 test('a backup holds words, sentences, schedule, answers and settings', () => {
   const mine = { ...answer(word('One.', day(1)), true, day(2)), online };
-  const { entries, settings, savedAt } = readBackup(makeBackup([mine], { exam: 'b', look: { style: 'animals' }, limit: 50, trigger: 'alt', offSites: ['example.com'] }, day(3)));
+  const grammar = { 'pos-01': answerQuestion(undefined, false, day(2)) };
+  const { entries, settings, savedAt } = readBackup(makeBackup([mine], { exam: 'b', look: { style: 'animals' }, limit: 50, trigger: 'alt', offSites: ['example.com'], grammar }, day(3)));
   assert.deepEqual(entries, [mine]);
-  assert.deepEqual(settings, { exam: 'b', look: { style: 'animals' }, limit: 50, trigger: 'alt', offSites: ['example.com'] });
+  assert.deepEqual(settings, { exam: 'b', look: { style: 'animals' }, limit: 50, trigger: 'alt', offSites: ['example.com'], grammar });
   assert.equal(savedAt, day(3));
 });
 

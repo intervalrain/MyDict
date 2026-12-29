@@ -90,5 +90,5 @@ export const putCache = async (word, value, lang = 'en') => request((await store
 export const getSetting = async (key) => request((await store('settings')).get(key));
 export async function putSetting(key, value) {
   await request((await store('settings', 'readwrite')).put(value, key));
-  if (['exam', 'look', 'limit', 'extra', 'trigger', 'offSites'].includes(key)) changed();
+  if (['exam', 'look', 'limit', 'extra', 'trigger', 'offSites', 'grammar'].includes(key)) changed();
 }

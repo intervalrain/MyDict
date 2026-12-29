@@ -30,6 +30,16 @@ export function loadForms(letter) {
   return forms.get(letter);
 }
 
+const grammar = new Map();
+
+/** The bundled lesson and questions of one grammar topic. */
+export function loadGrammar(topic) {
+  if (!grammar.has(topic)) {
+    grammar.set(topic, fetch(chrome.runtime.getURL(`data/grammar/${topic}.json`)).then((r) => r.json()));
+  }
+  return grammar.get(topic);
+}
+
 let hant;
 
 /** The function that turns Simplified into Traditional Chinese. Loaded only when it is needed. */

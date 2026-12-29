@@ -6,6 +6,8 @@ import { TRIGGERS } from './trigger.js';
 const FORMAT = 1;
 export const FILE_NAME = 'vocabmon-backup.json';
 
+export const BACKED_UP = ['exam', 'look', 'limit', 'trigger', 'offSites', 'grammar'];
+
 export const makeBackup = (entries, settings, now) =>
   JSON.stringify({ app: 'vocabmon', format: FORMAT, savedAt: now, settings, entries });
 
@@ -17,6 +19,8 @@ const isList = (x, check) => Array.isArray(x) && x.every(check);
 const isContext = (c) => isObject(c) && isText(c.sentence) && isText(c.url ?? '') && isText(c.title ?? '') && isTime(c.at ?? 0);
 const isReview = (r) => isObject(r) && Number.isInteger(r.step) && r.step >= 0 && /^(\d{4}-\d\d-\d\d)?$/.test(r.due)
   && isList(r.answers, (a) => isObject(a) && isTime(a.at) && typeof a.remembered === 'boolean');
+const isProgress = (p) => isObject(p) && Object.values(p).every((r) => isObject(r) && ['learning', 'known'].includes(r.status)
+  && isReview(r.review) && r.review.answers.length > 0);
 const isEntry = (e) => isObject(e) && e.lang === 'en' && isText(e.word) && /^[a-z][a-z' -]{0,59}$/i.test(e.word)
   && [e.zh, e.phonetic, e.lemma, e.exams].every(isText) && ['learning', 'known'].includes(e.status) && isTime(e.savedAt)
   && isList(e.contexts, isContext) && (e.review === undefined || isReview(e.review));
@@ -47,6 +51,7 @@ export function readBackup(text) {
       limit: Number.isInteger(settings.limit) ? limitOf(settings.limit) : undefined,
       trigger: TRIGGERS.some((t) => t.id === settings.trigger) ? settings.trigger : undefined,
       offSites: isList(settings.offSites, isText) ? settings.offSites : undefined,
+      grammar: isProgress(settings.grammar) ? settings.grammar : undefined,
     },
     // Web answers can be fetched again, so a damaged one is no reason to refuse the file.
     entries: data.entries.map((e) => ({ ...e, online: isOnline(e.online) ? e.online : null })),
@@ -71,5 +76,12 @@ export function mergeEntry(mine, theirs) {
     const answers = [...(theirs.review?.answers ?? []), ...(mine.review?.answers ?? [])];
     merged.review = { ...latest.review, answers: unique(answers, (a) => a.at).sort((a, b) => a.at - b.at) };
   }
+  return merged;
+}
+
+/** Grammar answers from two places: of each question, the record answered last. */
+export function mergeGrammar(mine = {}, theirs = {}) {
+  const merged = { ...theirs, ...mine };
+  for (const [id, record] of Object.entries(theirs)) if (lastAnswer(record) > lastAnswer(merged[id])) merged[id] = record;
   return merged;
 }

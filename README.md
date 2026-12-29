@@ -26,6 +26,7 @@ Choose a style that you like: plain icons for the office, or a character that ke
 
 - **Card**: Traditional Chinese meaning, phonetics, pronunciation, English definitions and example sentences. For an inflected form such as `invoices`, one button opens the base form. If it gets in your way, let it open only with Alt (Option on a Mac), or turn it off for a site.
 - **Forms and families**: for Part 5 of TOEIC, the card and the library show the forms of a word, such as chose and chosen, with irregular ones in bold, and its family: comply, compliance, compliant. Choose one to look it up.
+- **Grammar practice**: questions like those of TOEIC Part 5, ten in a round, each with a translation and an explanation in Chinese. The ones you get wrong return like the flashcards, and the library marks the topics you are weak in. The first topic is parts of speech.
 - **You choose what to save**: nothing is recorded until you press the bookmark icon. The sentence and the page address are saved with the word.
 - **Exam mode**: choose TOEIC, TOEFL or IELTS, and the tag of that exam comes first and stands out. Your other words always stay in the library, which can be filtered by exam.
 - **Flashcards**: a new word is asked on the next day. Each time you remember it, it returns later: after 1, 3, 7, 14 and 30 days. A forgotten word is asked again in the same review and on the next day. At most 30 words a day, or as many as you set, and the extension's icon shows how many are left. Everything works with the keyboard.
@@ -57,11 +58,13 @@ extension/content.js          double-click, find the sentence, show the card
 extension/background.js       lookups, cache, saving, pronunciation
 extension/library.html        the word library page
 extension/review.js           the flashcards
+extension/practice.js         grammar lessons and questions
 extension/offscreen.js        plays audio, because pages may block it
 extension/lib/dictionary.js   bundled dictionary and web sources
 extension/lib/styles.js       the styles, and the colors of the card
 extension/lib/look.js         applies the chosen style, light or dark
 extension/lib/schedule.js     when each word is reviewed
+extension/lib/grammar.js      grammar topics, rounds and scores
 extension/lib/highlight.js    finds a word in its sentence
 extension/lib/db.js           IndexedDB: one library per language, cached answers, settings
 extension/lib/backup.js       the backup file: making, checking, merging

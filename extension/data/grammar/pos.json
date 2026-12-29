@@ -1,0 +1,333 @@
+{
+ "lesson": [
+  {
+   "title": "先看空格的前後",
+   "text": "四個選項是同一個字的不同詞性時，先看空格前後的字，通常就能判斷要填哪一種詞性，不用先讀懂整句。",
+   "items": []
+  },
+  {
+   "title": "位置決定詞性",
+   "text": "",
+   "items": [
+    {
+     "label": "冠詞、所有格、形容詞後面：名詞",
+     "text": "the final *decision*、your *approval*"
+    },
+    {
+     "label": "名詞前面：形容詞",
+     "text": "a *reliable* supplier"
+    },
+    {
+     "label": "be、become、remain、seem 後面：形容詞",
+     "text": "The process is *simple*."
+    },
+    {
+     "label": "修飾動詞：副詞",
+     "text": "Sales rose *sharply*."
+    },
+    {
+     "label": "修飾形容詞：副詞",
+     "text": "a *highly* effective plan"
+    },
+    {
+     "label": "助動詞和主要動詞之間：副詞",
+     "text": "has *recently* opened"
+    },
+    {
+     "label": "to、can、will 後面，或主詞後面缺動詞：動詞",
+     "text": "to *shorten* the report"
+    }
+   ]
+  },
+  {
+   "title": "從字尾認詞性",
+   "text": "",
+   "items": [
+    {
+     "label": "名詞",
+     "text": "-tion *decision*、-ment *agreement*、-ness *kindness*、-ity *quality*、-ance *reliance*"
+    },
+    {
+     "label": "形容詞",
+     "text": "-able *reliable*、-ive *effective*、-ful *careful*、-ous *various*、-al *final*"
+    },
+    {
+     "label": "副詞",
+     "text": "形容詞加 -ly：*carefully*、*conveniently*"
+    },
+    {
+     "label": "動詞",
+     "text": "-en *strengthen*、-ize *organize*、-ify *simplify*"
+    }
+   ]
+  },
+  {
+   "title": "常見陷阱",
+   "text": "",
+   "items": [
+    {
+     "label": "-ly 不一定是副詞",
+     "text": "*friendly*、*costly*、*timely* 是形容詞"
+    },
+    {
+     "label": "-al 不一定是形容詞",
+     "text": "*approval*、*proposal*、*arrival* 是名詞"
+    },
+    {
+     "label": "同樣是名詞，分清楚人和事物",
+     "text": "*applicant* 申請人、*application* 申請"
+    },
+    {
+     "label": "名詞也能修飾名詞",
+     "text": "*safety* regulations 安全規定"
+    },
+    {
+     "label": "加了 -ly 意思就變了",
+     "text": "work *hard* 努力工作、*hardly* 幾乎不"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pos-01",
+   "text": "The board will announce its final ___ on the merger next Monday.",
+   "answer": "decision",
+   "others": [
+    "decide",
+    "decisive",
+    "decisively"
+   ],
+   "zh": "董事會將在下週一宣布對合併案的最終決定。",
+   "why": "所有格 its 和形容詞 final 後面要接名詞，decision 是「決定」。"
+  },
+  {
+   "id": "pos-02",
+   "text": "Ms. Chen has found a more ___ supplier for the packaging materials.",
+   "answer": "reliable",
+   "others": [
+    "rely",
+    "reliance",
+    "reliably"
+   ],
+   "zh": "陳女士找到了更可靠的包裝材料供應商。",
+   "why": "空格在名詞 supplier 前面，要用形容詞。more reliable 是比較級。"
+  },
+  {
+   "id": "pos-03",
+   "text": "Online sales rose ___ after the new website was launched.",
+   "answer": "sharply",
+   "others": [
+    "sharp",
+    "sharpen",
+    "sharpness"
+   ],
+   "zh": "新網站上線後，線上銷售額大幅上升。",
+   "why": "rose 是不及物動詞，後面用副詞說明上升的程度。"
+  },
+  {
+   "id": "pos-04",
+   "text": "The hotel is ___ located within walking distance of the conference center.",
+   "answer": "conveniently",
+   "others": [
+    "convenient",
+    "convenience",
+    "conveniences"
+   ],
+   "zh": "這家飯店地點便利，走路就能到會議中心。",
+   "why": "空格在 be 動詞和 located 之間，修飾 located，要用副詞。"
+  },
+  {
+   "id": "pos-05",
+   "text": "All visitors must sign in at the front desk before they ___ the laboratory.",
+   "answer": "enter",
+   "others": [
+    "entry",
+    "entrance",
+    "entrances"
+   ],
+   "zh": "所有訪客進入實驗室前，都必須先在櫃檯登記。",
+   "why": "before 後面是子句：主詞 they 後面缺動詞，再接受詞 the laboratory。"
+  },
+  {
+   "id": "pos-06",
+   "text": "The new printing machines are surprisingly ___ to operate.",
+   "answer": "easy",
+   "others": [
+    "ease",
+    "easily",
+    "eased"
+   ],
+   "zh": "新的印刷機操作起來出乎意料地簡單。",
+   "why": "are 後面要用形容詞說明主詞。surprisingly 是副詞，修飾 easy。"
+  },
+  {
+   "id": "pos-07",
+   "text": "Each ___ should send a résumé and two letters of reference.",
+   "answer": "applicant",
+   "others": [
+    "application",
+    "applicable",
+    "apply"
+   ],
+   "zh": "每位應徵者都應寄來履歷和兩封推薦信。",
+   "why": "each 後面接單數名詞。能寄履歷的是人，所以是 applicant（應徵者），不是 application（申請）。"
+  },
+  {
+   "id": "pos-08",
+   "text": "Mr. Lopez reviewed the contract ___ before signing it.",
+   "answer": "carefully",
+   "others": [
+    "careful",
+    "care",
+    "caring"
+   ],
+   "zh": "羅培茲先生簽約前仔細看過合約。",
+   "why": "動詞 reviewed 已經有受詞 the contract，後面用副詞說明怎麼看。"
+  },
+  {
+   "id": "pos-09",
+   "text": "The store offers a full refund to customers who are not completely ___ with a purchase.",
+   "answer": "satisfied",
+   "others": [
+    "satisfy",
+    "satisfaction",
+    "satisfactorily"
+   ],
+   "zh": "顧客若對購買的商品不完全滿意，這家店提供全額退款。",
+   "why": "are 後面用形容詞。be satisfied with 是「對……感到滿意」。"
+  },
+  {
+   "id": "pos-10",
+   "text": "Factory employees are required to follow all safety ___.",
+   "answer": "regulations",
+   "others": [
+    "regulate",
+    "regulatory",
+    "regulated"
+   ],
+   "zh": "工廠員工必須遵守所有安全規定。",
+   "why": "follow 的受詞要是名詞。safety 也是名詞，在這裡修飾 regulations。"
+  },
+  {
+   "id": "pos-11",
+   "text": "The manager asked the team to ___ the report to two pages.",
+   "answer": "shorten",
+   "others": [
+    "short",
+    "shortly",
+    "shortness"
+   ],
+   "zh": "經理要求團隊把報告縮短成兩頁。",
+   "why": "ask 人 to 後面接原形動詞。字尾 -en 常表示「使變成」。"
+  },
+  {
+   "id": "pos-12",
+   "text": "Because of strong ___ from other airlines, the company lowered its fares.",
+   "answer": "competition",
+   "others": [
+    "compete",
+    "competitive",
+    "competitively"
+   ],
+   "zh": "因為其他航空公司競爭激烈，這家公司調降了票價。",
+   "why": "because of 後面接名詞，形容詞 strong 也是修飾名詞。"
+  },
+  {
+   "id": "pos-13",
+   "text": "The company has ___ opened a second branch in Kaohsiung.",
+   "answer": "successfully",
+   "others": [
+    "successful",
+    "success",
+    "succeed"
+   ],
+   "zh": "這家公司成功在高雄開了第二家分店。",
+   "why": "空格在 has 和 opened 之間，修飾動詞，要用副詞。"
+  },
+  {
+   "id": "pos-14",
+   "text": "Many customers remained ___ to the brand even after the prices went up.",
+   "answer": "loyal",
+   "others": [
+    "loyally",
+    "loyalty",
+    "loyalties"
+   ],
+   "zh": "即使漲價，許多顧客仍然忠於這個品牌。",
+   "why": "remain 和 be 一樣是連綴動詞，後面接形容詞說明主詞。"
+  },
+  {
+   "id": "pos-15",
+   "text": "The accounting department needs your ___ by Friday to pay the invoice.",
+   "answer": "approval",
+   "others": [
+    "approve",
+    "approved",
+    "approvingly"
+   ],
+   "zh": "會計部需要你在星期五前核准，才能支付這張發票。",
+   "why": "所有格 your 後面要接名詞。approval 的字尾雖然是 -al，卻是名詞。"
+  },
+  {
+   "id": "pos-16",
+   "text": "Guests often praise the ___ service at the front desk.",
+   "answer": "friendly",
+   "others": [
+    "friend",
+    "friends",
+    "friendliness"
+   ],
+   "zh": "客人常稱讚櫃檯親切的服務。",
+   "why": "空格在名詞 service 前面，要用形容詞。friendly 的字尾雖然是 -ly，卻是形容詞。"
+  },
+  {
+   "id": "pos-17",
+   "text": "The technicians worked ___ all night to restore power.",
+   "answer": "hard",
+   "others": [
+    "hardly",
+    "harden",
+    "hardness"
+   ],
+   "zh": "技術人員整夜努力工作，讓電力恢復。",
+   "why": "hard 可以直接當副詞，意思是「努力地」。hardly 是「幾乎不」，意思不合。"
+  },
+  {
+   "id": "pos-18",
+   "text": "The instructions should be ___ written so that new employees can follow them.",
+   "answer": "clearly",
+   "others": [
+    "clear",
+    "clarity",
+    "clarify"
+   ],
+   "zh": "說明應該寫清楚，讓新員工能照著做。",
+   "why": "空格在 be 和 written 之間，修飾被動的動詞 written，要用副詞。"
+  },
+  {
+   "id": "pos-19",
+   "text": "The city plans to ___ the old bridge so that it can carry heavier trucks.",
+   "answer": "strengthen",
+   "others": [
+    "strong",
+    "strongly",
+    "strength"
+   ],
+   "zh": "市政府計劃補強這座舊橋，讓它能承載更重的卡車。",
+   "why": "plan to 後面接原形動詞。strengthen 是「加強」。"
+  },
+  {
+   "id": "pos-20",
+   "text": "The sales team has developed a highly ___ marketing plan.",
+   "answer": "effective",
+   "others": [
+    "effect",
+    "effectively",
+    "effectiveness"
+   ],
+   "zh": "業務團隊擬定了非常有效的行銷計畫。",
+   "why": "空格在 marketing plan 前面，要用形容詞。副詞 highly 修飾 effective。"
+  }
+ ]
+}
