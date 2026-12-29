@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyDict 字庫</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="library.css">
+<header>
+  <h1>我的字庫</h1>
+  <p id="summary"></p>
+</header>
+<div class="tools">
+  <input id="search" type="search" placeholder="搜尋單字或中文" aria-label="搜尋單字或中文">
+  <select id="exam" aria-label="考試">
+    <option value="">全部單字</option><option value="b">多益 TOEIC</option><option value="t">托福 TOEFL</option>
+  </select>
+  <select id="status" aria-label="學習狀態">
+    <option value="">全部狀態</option><option value="learning">學習中</option><option value="known">已學會</option>
+  </select>
+  <select id="sort" aria-label="排序">
+    <option value="new">最近儲存</option><option value="az">A–Z</option>
+  </select>
+  <button id="export">匯出 CSV</button>
+</div>
+<main id="list"></main>
+<footer>
+  中文詞意：ECDICT（MIT）。英文解釋與發音：Free Dictionary API／Wiktionary（CC BY-SA）。例句：Tatoeba（CC BY）。<br>
+  多益字表：TOEIC Service List, Browne, C. &amp; Culligan, B.（CC BY-SA 4.0）。托福標記來自 ECDICT。皆非 ETS 官方字表。
+</footer>
+<script type="module" src="library.js"></script>
+</html>
