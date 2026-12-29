@@ -25,6 +25,7 @@
 ## 功能
 
 - **小卡片**：繁體中文詞意、音標、發音、英文解釋與例句。遇到 `invoices` 這類變化形，可以一鍵切到原形。覺得干擾時，可以改成按住 Alt（Mac 為 Option）再雙擊才打開，或在個別網站停用。
+- **詞形變化與詞性家族**：針對多益 Part 5，小卡片與字庫會列出單字的變化（例如 chose、chosen，不規則的以粗體標出）與詞性家族（comply、compliance、compliant），點一下就能查。
 - **自己決定要存什麼**：按下書籤圖示才會記錄，並一起存下原句與網址。
 - **考試模式**：選擇多益、托福或雅思，該考試的標記會優先並突顯。其他單字都會留在字庫，也可以依考試篩選。
 - **Flashcard 複習**：新的字隔天開始考。每次答「記得」，就隔更久再考：1、3、7、14、30 天。忘了的字當次會再考一次，隔天也會再考。每天最多 30 張，可以自己調整，擴充功能圖示會顯示還剩幾張。全部都能用鍵盤操作。
@@ -68,6 +69,7 @@ extension/lib/backup-file.js  寫入選擇的資料夾，以及還原
 extension/lib/migrate.js      把舊版存的字更新成新格式
 extension/lib/exams.js        支援的考試與標記
 extension/lib/hant.js         簡體轉繁體
+extension/lib/forms.js        詞形變化與詞性家族
 extension/lib/trigger.js      決定何時打開小卡片
 extension/lib/csv.js          匯出 CSV
 extension/styles/             每種風格一個資料夾：顏色、字型、圖片
@@ -92,7 +94,7 @@ npm test
 python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 ```
 
-簡轉繁的對照表用 `scripts/build_hant.py` 從 OpenCC 的原始檔產生，英文解釋用 `scripts/build_english.py` 從 WordNet 3.0 產生。
+簡轉繁的對照表用 `scripts/build_hant.py` 從 OpenCC 的原始檔產生，英文解釋用 `scripts/build_english.py` 從 WordNet 3.0 產生，詞形變化與詞性家族用 `scripts/build_forms.py` 從 ECDICT 與 WordNet 產生。
 
 ## 參與開發
 
@@ -106,7 +108,7 @@ python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 | --- | --- | --- |
 | 中文詞意、音標、托福與雅思標記 | [ECDICT](https://github.com/skywind3000/ECDICT)，轉為繁體 | MIT |
 | 多益標記 | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list)，Browne, C. & Culligan, B. | CC BY-SA 4.0 |
-| 考試單字的英文解釋 | [WordNet 3.0](https://wordnet.princeton.edu)，Princeton University | WordNet License |
+| 考試單字的英文解釋、詞性家族 | [WordNet 3.0](https://wordnet.princeton.edu)，Princeton University | WordNet License |
 | 其他英文解釋、發音 | [Free Dictionary API](https://dictionaryapi.dev)，來自 Wiktionary | CC BY-SA |
 | 例句 | [Tatoeba](https://tatoeba.org)，轉為繁體 | CC BY 2.0 FR |
 | 簡轉繁對照表 | [OpenCC](https://github.com/BYVoid/OpenCC) | Apache 2.0 |
