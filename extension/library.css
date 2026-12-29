@@ -66,6 +66,11 @@ footer { font-size: 13px; margin-top: 28px; }
 #settings::backdrop { background: #0c102099; }
 #settings h3 { font-size: 14px; color: var(--muted); margin: 24px 0 8px; }
 .setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0; }
+.setting .actions { flex: none; margin: 0; }
+.setting button { flex: none; }
+#welcome .setting { margin-top: 16px; }
+#paused, #found { background: var(--soft); border: var(--border); border-radius: var(--radius-small); padding: 10px 16px; margin-bottom: 16px; }
+#restore-text:not(:empty) { font-weight: 700; padding: 6px 0; }
 fieldset { border: 0; margin: 0; padding: 6px 0; min-width: 0; }
 legend { padding: 0 0 6px; }
 .options { display: flex; flex-wrap: wrap; gap: 8px; }

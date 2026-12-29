@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { makeBackup, mergeEntry, readBackup } from '../extension/lib/backup.js';
+import { answer, saveWord } from '../extension/lib/schedule.js';
+
+const day = (n) => new Date(2026, 11, n, 12).getTime();
+const entry = { word: 'invoice', phonetic: 'x', zh: '發票', lemma: '', exams: 'b' };
+const seen = (sentence, at) => ({ sentence, url: 'https://example.com', title: 'T', at });
+const word = (sentence, at) => ({ ...saveWord(undefined, entry, seen(sentence, at), at), lang: 'en' });
+const online = { english: null, examples: [{ en: 'An invoice.', zh: '發票。', source: 'https://tatoeba.org' }], complete: true };
+
+test('a backup holds words, sentences, schedule, answers and settings', () => {
+  const mine = { ...answer(word('One.', day(1)), true, day(2)), online };
+  const { entries, settings, savedAt } = readBackup(makeBackup([mine], { exam: 'b', look: { style: 'animals' } }, day(3)));
+  assert.deepEqual(entries, [mine]);
+  assert.deepEqual(settings, { exam: 'b', look: { style: 'animals' } });
+  assert.equal(savedAt, day(3));
+});
+
+test('a file that is not a valid backup is refused with a reason', () => {
+  const change = (more) => makeBackup([{ ...word('One.', day(1)), ...more }], {}, day(1));
+  assert.throws(() => readBackup('word,zh\ninvoice,發票'), /不是備份檔/);
+  assert.throws(() => readBackup(change().slice(0, -20)), /已損壞/);
+  assert.throws(() => readBackup('[]'), /不是 VocabMon/);
+  assert.throws(() => readBackup('null'), /不是 VocabMon/);
+  assert.throws(() => readBackup(change().replace('"format":1', '"format":2')), /較新的版本/);
+  for (const bad of [{ word: 7 }, { word: '' }, { contexts: null }, { contexts: [null] }, { status: 'x' }, { zh: undefined }, { lang: 'ja' }, { savedAt: 'x' }, { review: { step: -1, due: '', answers: [] } }, { review: { step: 1, due: 'soon', answers: [] } }]) {
+    assert.throws(() => readBackup(change(bad)), /內容不完整/, JSON.stringify(bad));
+  }
+});
+
+test('a damaged web answer is dropped, because it can be fetched again', () => {
+  const read = (value) => readBackup(makeBackup([{ ...word('One.', day(1)), online: value }], {}, day(1))).entries[0].online;
+  assert.deepEqual(read(online), online);
+  assert.equal(read({ examples: 'x' }), null);
+  assert.equal(read({ english: { meanings: [{}] }, examples: [] }), null);
+});
+
+test('a word in both places keeps all sentences once and the most recent schedule', () => {
+  const mine = answer(word('Mine.', day(3)), false, day(4));
+  const theirs = answer(answer(word('Theirs.', day(1)), true, day(2)), true, day(5));
+  const merged = mergeEntry(mine, theirs);
+  assert.deepEqual(merged.contexts.map((c) => c.sentence), ['Mine.', 'Theirs.'], 'newest first');
+  assert.equal(merged.review.due, theirs.review.due);
+  assert.equal(merged.review.step, theirs.review.step);
+  assert.deepEqual(merged.review.answers.map((a) => a.at), [day(2), day(4), day(5)]);
+  assert.equal(merged.savedAt, day(1));
+  assert.deepEqual(mergeEntry(merged, theirs), merged, 'restoring twice changes nothing');
+  assert.equal(mergeEntry(theirs, mine).review.due, theirs.review.due, 'the order does not matter');
+});
+
+test('a new word is added as it is, and an older backup does not undo later work', () => {
+  const old = word('One.', day(1));
+  assert.equal(mergeEntry(undefined, old), old);
+  const later = answer(old, true, day(2));
+  assert.deepEqual(mergeEntry(later, old), later);
+});

@@ -1,11 +1,24 @@
 import { lookupLocal, lookupOnline } from './lib/dictionary.js';
-import { getCache, getSetting, getWord, putCache, updateWord } from './lib/db.js';
+import { backUp } from './lib/backup-file.js';
+import { getCache, getSetting, getWord, onChange, putCache, updateWord } from './lib/db.js';
 import { needsHant, withHant } from './lib/hant.js';
 import { loadHant, loadShard } from './lib/shards.js';
 import { examTags } from './lib/exams.js';
 import { saveWord } from './lib/schedule.js';
 import { cardVariables, lookOf } from './lib/styles.js';
 import { pickVoice } from './lib/voice.js';
+
+// Changes often come together, such as saving a word and its web answer a moment later.
+let waiting;
+function backUpSoon() {
+  clearTimeout(waiting);
+  waiting = setTimeout(async () => {
+    await backUp();
+    // Tell the library page, if it is open.
+    chrome.runtime.sendMessage({ target: 'library' }).catch(() => {});
+  }, 1000);
+}
+onChange(backUpSoon);
 
 // One request per word at a time, shared by the card, saving and the library.
 const inFlight = new Map();
@@ -80,10 +93,12 @@ const handlers = {
   save: ({ text, context }) => save(text, context),
   play: ({ url, word }) => play(url, word),
   library: () => openLibrary(),
+  // The library page may be closed right after a change, so the file is written here.
+  changed: () => backUpSoon(),
 };
 
 chrome.runtime.onMessage.addListener((message, _sender, respond) => {
-  if (message.target === 'offscreen' || !Object.hasOwn(handlers, message.type)) return;
+  if (message.target || !Object.hasOwn(handlers, message.type)) return;
   Promise.resolve(handlers[message.type](message)).then(
     (value) => respond({ value: value ?? null }),
     (error) => { console.error(error); respond({ error: String(error) }); },

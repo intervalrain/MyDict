@@ -1,4 +1,6 @@
-import { allWords, deleteWord, getSetting, putSetting, updateWord } from './lib/db.js';
+import { FILE_NAME, readBackup } from './lib/backup.js';
+import { backUp, backupText, existingBackup, restore, useFolder } from './lib/backup-file.js';
+import { allWords, deleteWord, getSetting, onChange, putSetting, updateWord } from './lib/db.js';
 import { toCsv } from './lib/csv.js';
 import { lookupLocal } from './lib/dictionary.js';
 import { retag } from './lib/migrate.js';
@@ -192,23 +194,122 @@ function choices(id, options, current, choose) {
   $(id).append(group);
 }
 
-$('open-settings').onclick = async () => {
+async function openSettings() {
   const look = await applyLook();
+  await renderBackup();
   choices('set-exam', [...EXAMS.map((e) => ({ value: e.code, label: `${e.label} ${e.name}` })), { value: '', label: '不指定' }], mode ?? '', chooseMode);
   choices('set-style', STYLES.map((s) => ({ value: s.id, label: s.label })), look.style, (style) => changeLook({ style }));
   choices('set-scheme', SCHEMES.map((s) => ({ value: s.id, label: s.label })), look.scheme, (scheme) => changeLook({ scheme }));
   $('set-style').hidden = STYLES.length < 2;
   $('settings').showModal();
+}
+$('open-settings').onclick = () => {
+  $('restore-text').textContent = '';
+  openSettings();
 };
 // A click outside the window lands on the dialog itself.
 $('settings').addEventListener('click', (event) => { if (event.target === $('settings')) $('settings').close(); });
 
 for (const id of ['search', 'status', 'sort']) $(id).addEventListener('input', render);
-$('export').onclick = () => {
-  const url = URL.createObjectURL(new Blob([toCsv(words)], { type: 'text/csv' }));
-  Object.assign(document.createElement('a'), { href: url, download: 'vocabmon.csv' }).click();
+function download(text, type, name) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  Object.assign(document.createElement('a'), { href: url, download: name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('export').onclick = () => download(toCsv(words), 'text/csv', 'vocabmon.csv');
+$('download-backup').onclick = async () => download(await backupText(), 'application/json', FILE_NAME);
+
+const timeOf = (time) => new Date(time).toLocaleString('zh-TW', { dateStyle: 'medium', timeStyle: 'short' });
+
+async function renderBackup() {
+  const [folder, { at, paused } = {}] = await Promise.all([getSetting('backup'), getSetting('backupState')]);
+  const last = at ? `上次備份：${timeOf(at)}。` : '';
+  $('backup-text').textContent = folder ? `自動備份到「${folder.name}」資料夾。${last}` : '選一個資料夾，之後每次存字或複習都會自動備份。';
+  $('choose-folder').textContent = folder ? '更換' : '選擇資料夾';
+  $('stop-backup').hidden = !folder;
+  $('paused').hidden = !folder || !paused;
+  $('paused-text').textContent = paused === 'permission'
+    ? `自動備份已暫停，因為瀏覽器收回了資料夾的權限。${last}`
+    : `自動備份已暫停，因為無法寫入「${folder?.name}」資料夾。${last}`;
+  $('resume-backup').textContent = paused === 'permission' ? '允許存取' : '再試一次';
+}
+
+$('resume-backup').onclick = async () => {
+  const folder = await getSetting('backup');
+  await folder.requestPermission({ mode: 'readwrite' }).catch(console.warn);
+  await backUp();
+  await renderBackup();
 };
+
+async function restoreText(text) {
+  try {
+    const { added, updated } = await restore(text);
+    $('restore-text').textContent = `還原完成：新增 ${added} 個字，更新 ${updated} 個字。`;
+    await applyLook();
+    await refresh();
+    await retagOnce();
+    return true;
+  } catch (error) {
+    $('restore-text').textContent = error.message;
+    return false;
+  }
+}
+
+for (const node of document.querySelectorAll('.choose-file')) node.onclick = () => $('backup-file').click();
+$('backup-file').onchange = async ({ target }) => {
+  const [file] = target.files;
+  target.value = ''; // so that the same file can be chosen again
+  if (!file) return;
+  await restoreText(await file.text());
+  if (!$('settings').open) await openSettings();
+  $('restore-text').scrollIntoView({ block: 'center' });
+};
+
+/** Ask what to do with a backup that is already in the chosen folder. */
+function askAbout(folder, text) {
+  let found;
+  try {
+    found = readBackup(text);
+  } catch { /* not a backup of ours: it can only be replaced */ }
+  const finish = async (use) => {
+    $('found').hidden = true;
+    if (use) await useFolder(folder);
+    await renderBackup();
+  };
+  $('found-text').textContent = found
+    ? `「${folder.name}」裡已經有一份備份：${found.entries.length} 個字，${timeOf(found.savedAt)}。要先還原嗎？`
+    : `「${folder.name}」裡已經有 ${FILE_NAME}，但它不是有效的備份檔。`;
+  $('found-actions').replaceChildren(
+    ...(found ? [button('還原，並繼續備份到這裡', async () => finish(await restoreText(text)), 'primary')] : []),
+    button('用目前的字庫取代它', () => finish(true)),
+    button('取消', () => finish(false)),
+  );
+  // Inside a form, a button would otherwise close the window.
+  for (const node of $('found-actions').children) node.type = 'button';
+  $('found').hidden = false;
+  $('found').scrollIntoView({ block: 'center' });
+}
+
+$('choose-folder').onclick = async () => {
+  let folder;
+  try {
+    folder = await window.showDirectoryPicker({ id: 'backup', mode: 'readwrite', startIn: 'documents' });
+  } catch (error) {
+    if (error.name !== 'AbortError') $('restore-text').textContent = '無法使用這個資料夾，請選另一個。';
+    return;
+  }
+  const text = await existingBackup(folder);
+  if (text !== null) return askAbout(folder, text);
+  await useFolder(folder);
+  await renderBackup();
+};
+$('stop-backup').onclick = async () => {
+  await useFolder(null);
+  await renderBackup();
+};
+
+onChange(() => chrome.runtime.sendMessage({ type: 'changed' }));
+chrome.runtime.onMessage.addListener((message) => { if (message.target === 'library') renderBackup(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { applyLook(); refresh(); } });
 
 // Words saved by an older version lack the exam tags added since.
@@ -235,3 +336,6 @@ await applyLook();
 await refresh();
 await retagOnce();
 await convertExamples();
+// Catch up on changes that could not be written, and find out whether the folder may still be used.
+await backUp();
+await renderBackup();
