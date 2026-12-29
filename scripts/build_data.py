@@ -6,7 +6,10 @@ Needs the `opencc` command (brew install opencc).
 Each shard maps lowercase word -> [headword, phonetic, translation, lemma, exams]
 (exams: "t" TOEFL, "b" TOEIC, "i" IELTS).
 """
-import csv, json, pathlib, re, subprocess, sys
+import csv, json, pathlib, re, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))  # python3 -I does not add it
+from chinese import traditional
 
 ecdict, tsl, out = sys.argv[1:4]
 out = pathlib.Path(out)
@@ -38,10 +41,9 @@ with open(ecdict, encoding="utf-8") as f:
 
 out.mkdir(parents=True, exist_ok=True)
 for letter, shard in sorted(shards.items()):
-    text = json.dumps(shard, ensure_ascii=False, separators=(",", ":"))
-    text = subprocess.run(["opencc", "-c", "s2twp.json"], input=text, text=True, capture_output=True, check=True).stdout
-    json.loads(text)
-    (out / f"{letter}.json").write_text(text, encoding="utf-8")
+    for row, zh in zip(shard.values(), traditional(row[2] for row in shard.values()), strict=True):
+        row[2] = zh
+    (out / f"{letter}.json").write_text(json.dumps(shard, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 rows = [e for s in shards.values() for e in s.values()]
 print(f"{len(rows)} words, TOEFL {sum('t' in e[4] for e in rows)}, IELTS {sum('i' in e[4] for e in rows)}, TOEIC {sum('b' in e[4] for e in rows)}/{len(toeic)}")

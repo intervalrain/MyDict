@@ -9,7 +9,10 @@ word -> [pronunciation, level, hanja, [[part of speech, meanings], ...], [[patte
 Levels are 1 beginner, 2 intermediate, 3 advanced, "" none. bases.json maps the irregular bases of verbs and
 adjectives to them: "A" is the base before 아/어, such as 도와, and "B" the one before (으)니, such as 도우.
 """
-import collections, json, pathlib, re, subprocess, sys
+import collections, json, pathlib, re, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))  # python3 -I does not add it
+from chinese import traditional
 
 source, out = map(pathlib.Path, sys.argv[1:3])
 LEVELS = {"초급": "1", "중급": "2", "고급": "3"}
@@ -128,8 +131,7 @@ size = 0
 for name, data in [*shards.items(), ("bases", {k: sorted(v) for k, v in sorted(bases.items())})]:
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     if name != "bases":
-        text = subprocess.run(["opencc", "-c", "s2twp.json"], input=text, text=True, capture_output=True, check=True).stdout
-        converted = json.loads(text)
+        converted = json.loads(traditional([text])[0])
         assert converted.keys() == data.keys()
         for w, row in converted.items():
             row[2] = data[w][2]  # the Chinese characters of Korean are Korean
