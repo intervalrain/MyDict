@@ -2,6 +2,7 @@ import { lookupLocal, lookupOnline } from './lib/dictionary.js';
 import { getCache, getSetting, getWord, putCache, updateWord } from './lib/db.js';
 import { loadShard } from './lib/shards.js';
 import { examTags } from './lib/exams.js';
+import { pickVoice } from './lib/voice.js';
 
 // One request per word at a time, shared by the card, saving and the library.
 const inFlight = new Map();
@@ -44,9 +45,14 @@ async function save(text, context) {
   return true;
 }
 
+async function speak(word) {
+  const voiceName = pickVoice(await chrome.tts.getVoices())?.voiceName;
+  await chrome.tts.speak(word, { voiceName, lang: 'en-US', rate: 0.9 });
+}
+
 let offscreen;
 async function play(url, word) {
-  if (!url) return void chrome.tts.speak(word, { lang: 'en-US', rate: 0.9 });
+  if (!url) return speak(word);
   // Pages can block outside audio with their CSP, so play it from our own document.
   if (!(await chrome.offscreen.hasDocument())) {
     offscreen ??= chrome.offscreen.createDocument({
@@ -55,7 +61,7 @@ async function play(url, word) {
     await offscreen;
   }
   const ok = await chrome.runtime.sendMessage({ target: 'offscreen', url });
-  if (!ok) chrome.tts.speak(word, { lang: 'en-US', rate: 0.9 });
+  if (!ok) await speak(word);
 }
 
 const handlers = {

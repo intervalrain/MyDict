@@ -1,16 +1,15 @@
 name: Rules
 
-# pull_request_target gives this job write access, also for pull requests from forks, so that it can
-# request changes. It must therefore never check out or run anything from the pull request: it runs
-# the script on main and reads the pull request through the API, as data.
+# pull_request, never pull_request_target: a pull request from a fork must not get write access. The script
+# comes from main and reads the pull request through the API, as data.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
   contents: read
   issues: read
-  pull-requests: write
+  pull-requests: read
 
 concurrency:
   group: rules-${{ github.event.pull_request.number }}

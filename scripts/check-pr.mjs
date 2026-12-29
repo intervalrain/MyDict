@@ -1,6 +1,5 @@
-// Checks a pull request against the contribution rules. If it breaks any, the bot requests changes
-// and this script fails, which blocks merging; once all are met, the bot withdraws its request.
-// Runs with write access: treat everything that comes from the pull request as untrusted data.
+// Checks a pull request against the contribution rules. If it breaks any, this script lists them and
+// fails, which blocks merging. Treat everything that comes from the pull request as untrusted data.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -9,8 +8,6 @@ const CLOSES = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+#(\d+)\b/gi;
 const TEST_FILE = /^test\/.+\.test\.mjs$/;
 const DOC_FILE = /\.md$|^LICENSE$|^docs\//;
 const VERSION_FILE = /^(?:extension\/manifest|package)\.json$/;
-const BOT = 'github-actions[bot]';
-const MARKER = '<!-- contribution-rules -->'; // tells this bot's reviews from other workflows' ones
 
 const visible = (markdown) => (markdown ?? '').replace(/<!--[\s\S]*?(?:-->|$)/g, '');
 export const issueNumbers = (body) => [...new Set([...visible(body).matchAll(CLOSES)].map((m) => Number(m[1])))];
@@ -69,66 +66,44 @@ export function brokenRules({ branch, body, files, issues, template }) {
   return broken;
 }
 
-const reviewBody = (broken) => `${MARKER}
-This pull request breaks ${broken.length === 1 ? 'a contribution rule' : `${broken.length} contribution rules`}:
-
-${broken.map((rule) => `- ${rule}`).join('\n')}
-
-The check runs again after every push and every edit of the description. This request is withdrawn once all rules are met.`;
-
-// github(method, path, body) calls the API of this repository. Returns the broken rules.
+// github(path) reads from the API of this repository. Returns the broken rules.
 export async function check(github, number, template) {
   const all = async (path) => {
     const items = [];
     for (let page = 1; ; page++) {
-      const batch = await github('GET', `${path}?per_page=100&page=${page}`);
+      const batch = await github(`${path}?per_page=100&page=${page}`);
       items.push(...batch);
       if (batch.length < 100) return items;
     }
   };
   const isIssue = async (n) => {
     try {
-      return !(await github('GET', `/issues/${n}`)).pull_request;
+      return !(await github(`/issues/${n}`)).pull_request;
     } catch (err) {
       if (err.status === 404 || err.status === 410) return false;
       throw err;
     }
   };
 
-  const pull = await github('GET', `/pulls/${number}`);
+  const pull = await github(`/pulls/${number}`);
   const issues = [];
   for (const n of issueNumbers(pull.body).slice(0, 10)) if (await isIssue(n)) issues.push(n);
   const files = await all(`/pulls/${number}/files`);
-  const broken = brokenRules({ branch: pull.head.ref, body: pull.body, files, issues, template });
-
-  const requests = (await all(`/pulls/${number}/reviews`)).filter(
-    (r) => r.user?.login === BOT && r.state === 'CHANGES_REQUESTED' && r.body.startsWith(MARKER),
-  );
-  const body = broken.length ? reviewBody(broken) : null;
-  const current = requests.find((r) => r.body === body);
-  // Post the new request before withdrawing the old one, so there is never a moment without any.
-  if (body && !current) await github('POST', `/pulls/${number}/reviews`, { event: 'REQUEST_CHANGES', body, commit_id: pull.head.sha });
-  const message = body ? 'Replaced by a newer check.' : 'All contribution rules are met.';
-  for (const r of requests) {
-    if (r !== current) await github('PUT', `/pulls/${number}/reviews/${r.id}/dismissals`, { event: 'DISMISS', message });
-  }
-  return broken;
+  return brokenRules({ branch: pull.head.ref, body: pull.body, files, issues, template });
 }
 
 async function main() {
   const { GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_API_URL = 'https://api.github.com', PR_NUMBER } = process.env;
-  const github = async (method, path, body) => {
+  const github = async (path) => {
     const res = await fetch(`${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}${path}`, {
-      method,
       headers: { accept: 'application/vnd.github+json', authorization: `Bearer ${GITHUB_TOKEN}`, 'x-github-api-version': '2022-11-28' },
-      body: body && JSON.stringify(body),
     });
-    if (!res.ok) throw Object.assign(new Error(`${method} ${path}: HTTP ${res.status} ${await res.text()}`), { status: res.status });
+    if (!res.ok) throw Object.assign(new Error(`${path}: HTTP ${res.status} ${await res.text()}`), { status: res.status });
     return res.json();
   };
   const template = readFileSync(new URL('../.github/pull_request_template.md', import.meta.url), 'utf8');
   const broken = await check(github, Number(PR_NUMBER), template);
-  console.log(broken.length ? broken.map((rule) => `- ${rule}`).join('\n') : 'All contribution rules are met.');
+  console.log(broken.length ? broken.map((rule) => `::error::${rule}`).join('\n') : 'All contribution rules are met.');
   if (broken.length) process.exitCode = 1;
 }
 
