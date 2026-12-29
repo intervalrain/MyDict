@@ -26,6 +26,7 @@
 
 - **小卡片**：繁體中文詞意、音標、發音、英文解釋與例句。遇到 `invoices` 這類變化形，可以一鍵切到原形。覺得干擾時，可以改成按住 Alt（Mac 為 Option）再雙擊才打開，或在個別網站停用。
 - **詞形變化與詞性家族**：針對多益 Part 5，小卡片與字庫會列出單字的變化（例如 chose、chosen，不規則的以粗體標出）與詞性家族（comply、compliance、compliant），點一下就能查。
+- **文法練習**：多益 Part 5 題型，每回合 10 題，每題都有中文翻譯與解說。答錯的題目會依 flashcard 的間隔再出現，字庫頁會標出要加強的主題。第一個主題是「詞性」。
 - **自己決定要存什麼**：按下書籤圖示才會記錄，並一起存下原句與網址。
 - **考試模式**：選擇多益、托福或雅思，該考試的標記會優先並突顯。其他單字都會留在字庫，也可以依考試篩選。
 - **Flashcard 複習**：新的字隔天開始考。每次答「記得」，就隔更久再考：1、3、7、14、30 天。忘了的字當次會再考一次，隔天也會再考。每天最多 30 張，可以自己調整，擴充功能圖示會顯示還剩幾張。全部都能用鍵盤操作。
@@ -57,11 +58,13 @@ extension/content.js          雙擊、找出原句、顯示卡片
 extension/background.js       查詢、快取、儲存、發音
 extension/library.html        字庫頁
 extension/review.js           複習卡片
+extension/practice.js         文法講解與題目
 extension/offscreen.js        播放音檔（網頁可能會擋音檔）
 extension/lib/dictionary.js   內建字典與網路來源
 extension/lib/styles.js       風格清單與小卡片的顏色
 extension/lib/look.js         套用選擇的風格與明暗
 extension/lib/schedule.js     決定每個字何時複習
+extension/lib/grammar.js      文法主題、每回合的題目與成績
 extension/lib/highlight.js    在原句裡找出單字
 extension/lib/db.js           IndexedDB：每種語言一個字庫、查過的結果、設定
 extension/lib/backup.js       備份檔：產生、檢查、合併

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "VocabMon 單字怪",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "雙擊網頁上的英文單字，看中文詞意、發音與例句，並存進自己的字庫。標示多益、托福與雅思單字。",
   "minimum_chrome_version": "123",
   "permissions": ["alarms", "offscreen", "tts", "unlimitedStorage"],

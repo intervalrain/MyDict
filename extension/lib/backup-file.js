@@ -1,5 +1,5 @@
 import { allWords, getSetting, mergeWords, putSetting } from './db.js';
-import { FILE_NAME, makeBackup, mergeEntry, readBackup } from './backup.js';
+import { BACKED_UP, FILE_NAME, makeBackup, mergeEntry, mergeGrammar, readBackup } from './backup.js';
 
 /**
  * The backup file in the folder that the user chose. The settings keep `backup`, the folder, and
@@ -8,9 +8,8 @@ import { FILE_NAME, makeBackup, mergeEntry, readBackup } from './backup.js';
 const state = (change) => getSetting('backupState').then((old) => putSetting('backupState', { ...old, ...change }));
 
 export async function backupText() {
-  const keys = ['exam', 'look', 'limit', 'trigger', 'offSites'];
-  const [entries, ...values] = await Promise.all([allWords(), ...keys.map((key) => getSetting(key))]);
-  return makeBackup(entries, Object.fromEntries(keys.map((key, i) => [key, values[i]])), Date.now());
+  const [entries, ...values] = await Promise.all([allWords(), ...BACKED_UP.map((key) => getSetting(key))]);
+  return makeBackup(entries, Object.fromEntries(BACKED_UP.map((key, i) => [key, values[i]])), Date.now());
 }
 
 /** Write the file now. Never throws: saving and reviewing go on without a backup. */
@@ -52,8 +51,9 @@ export async function useFolder(folder) {
 
 /** Add the words of a backup to the library. Returns how many words were `added` and `updated`. */
 export async function restore(text) {
-  const { entries, settings } = readBackup(text);
+  const { entries, settings: { grammar, ...settings } } = readBackup(text);
   const counts = await mergeWords(entries, mergeEntry);
+  if (grammar) await putSetting('grammar', mergeGrammar(await getSetting('grammar'), grammar));
   // Settings that were already chosen here stay.
   for (const [key, value] of Object.entries(settings)) {
     if (value !== undefined && (await getSetting(key)) === undefined) await putSetting(key, value);
