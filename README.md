@@ -64,6 +64,7 @@ extension/lib/highlight.js    finds a word in its sentence
 extension/lib/db.js           IndexedDB: one library per language, cached answers, settings
 extension/lib/migrate.js      brings words of older versions up to date
 extension/lib/exams.js        the exams and their tags
+extension/lib/hant.js         turns Simplified into Traditional Chinese
 extension/lib/csv.js          CSV export
 extension/styles/             one folder per style: colors, fonts, pictures
 extension/fonts/              handwritten, monospaced fonts
@@ -87,6 +88,8 @@ To rebuild the dictionary, download `ecdict.csv` from ECDICT and the "lemmatized
 python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 ```
 
+`scripts/build_hant.py` builds the Chinese conversion table from a copy of OpenCC.
+
 ## Contributing
 
 Features and progress are tracked in [issues](https://github.com/intervalrain/VocabMon/issues) and [milestones](https://github.com/intervalrain/VocabMon/milestones). All steps from picking an issue to the merge: [CONTRIBUTING.md](CONTRIBUTING.md)
@@ -100,7 +103,8 @@ The code is under the [MIT License](LICENSE). The dictionary files in `extension
 | Chinese meanings, phonetics, TOEFL and IELTS tags | [ECDICT](https://github.com/skywind3000/ECDICT), converted to Traditional Chinese | MIT |
 | TOEIC tags | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list), Browne, C. & Culligan, B. | CC BY-SA 4.0 |
 | English definitions, pronunciation | [Free Dictionary API](https://dictionaryapi.dev), from Wiktionary | CC BY-SA |
-| Example sentences | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
+| Example sentences | [Tatoeba](https://tatoeba.org), converted to Traditional Chinese | CC BY 2.0 FR |
+| Conversion to Traditional Chinese | [OpenCC](https://github.com/BYVoid/OpenCC) | Apache 2.0 |
 | Fonts | [LXGW WenKai Mono TC](https://github.com/lxgw/LxgwWenkaiTC), shortened | OFL 1.1 |
 | Fonts | [Comic Mono](https://github.com/dtinth/comic-mono-font), shortened | MIT |
 
