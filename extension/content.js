@@ -3,7 +3,7 @@
   const CSS = `
     :host { all: initial; }
     .card { position: fixed; z-index: 2147483647; box-sizing: border-box; width: 340px; max-width: calc(100vw - 16px);
-      max-height: 400px; overflow: auto; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line, #8888);
+      max-height: 400px; overflow: auto; padding: 16px 18px; border-radius: var(--radius, 14px); border: var(--width, 1px) solid var(--line, #8888);
       color-scheme: light dark; background: var(--bg, light-dark(#fff, #20253a)); color: var(--text, light-dark(#1b2540, #eceefa));
       box-shadow: 0 10px 32px #0000003d; font: 14px/1.55 system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif; }
     .card[data-scheme=light] { color-scheme: light; }
@@ -108,7 +108,7 @@
       if (!entry) return close();
 
       card.dataset.scheme = entry.look.scheme;
-      card.style.cssText += entry.look.colors;
+      card.style.cssText += entry.look.variables;
       const head = el('div', 'head');
       const phonetic = el('span', 'muted', entry.phonetic && `/${entry.phonetic}/`);
       const speak = el('button', '', '🔊');

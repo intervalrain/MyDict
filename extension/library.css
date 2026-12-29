@@ -23,7 +23,7 @@ button:hover { border-color: var(--accent); }
 #welcome { background: var(--card); border: var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 16px; }
 #welcome h2 { font-size: 20px; margin-bottom: 4px; }
 
-#today { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 208px; padding: 28px 32px; margin-bottom: 28px; overflow: hidden; background: var(--hero); color: var(--on-hero); border-radius: var(--radius); }
+#today { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 208px; padding: 28px 32px; margin-bottom: 28px; overflow: hidden; background: var(--hero-art, none) bottom / 100% 60px no-repeat var(--hero); color: var(--on-hero); border-radius: var(--radius); }
 #today h2 { font-size: 30px; line-height: 1.3; }
 #today p { margin: 6px 0 18px; }
 #today #start { font-size: 17px; min-height: 48px; padding: 8px 28px; }
@@ -78,9 +78,9 @@ legend { padding: 0 0 6px; }
 .review-top progress { flex: 1; height: 10px; appearance: none; border: 0; }
 progress::-webkit-progress-bar { background: var(--soft); border-radius: 5px; }
 progress::-webkit-progress-value { background: var(--accent); border-radius: 5px; transition: inline-size .3s; }
-.review-mascot { display: var(--review-mascot, none); flex-direction: column; align-items: center; gap: 4px; min-height: 156px; }
-.review-mascot .mascot { width: 124px; height: 124px; }
-.flashcard { display: flex; flex-direction: column; justify-content: center; min-height: 320px; padding: 40px 32px; text-align: center; overflow-wrap: anywhere; background: var(--card); border: var(--border); border-radius: var(--radius); }
+.review-mascot { display: var(--review-mascot, none); flex-direction: column; align-items: center; margin-bottom: 10px; }
+.review-mascot .mascot { width: 104px; height: 104px; }
+.flashcard { display: flex; flex-direction: column; justify-content: center; min-height: 280px; padding: 32px; text-align: center; overflow-wrap: anywhere; background: var(--card); border: var(--border); border-radius: var(--radius); }
 .flashcard.turned { animation: var(--turn) both; }
 .flashcard .review-word { font-size: 48px; line-height: 1.2; }
 .flashcard .mascot { margin: 0 auto 12px; }
@@ -90,9 +90,10 @@ mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 3
 .review-back:focus { outline: none; }
 .review-back p + p { margin-top: 14px; }
 .review-back .zh { font-size: 20px; }
-.review-actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+/* Stays in view when the answer is long. */
+.review-actions { position: sticky; bottom: 0; display: flex; justify-content: center; gap: 12px; margin-top: 8px; padding: 12px 0; background: var(--page); }
 .review-actions button { flex: 0 1 180px; min-height: 52px; font-size: 17px; }
-.keys { text-align: center; font-size: 13px; margin-top: 14px; }
+.keys { text-align: center; font-size: 13px; margin-top: 4px; }
 @keyframes rise { from { opacity: .2; transform: translateY(8px); } }
 
 @media (max-width: 560px) {
