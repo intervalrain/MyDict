@@ -45,7 +45,7 @@ There is nothing to build. **Removing the extension deletes your library**, so c
 
 ## Privacy
 
-Your library stays in your browser. A double-click sends that word, and nothing else from the page, to the Free Dictionary API and Tatoeba. Details: [PRIVACY.md](PRIVACY.md)
+Your library stays in your browser. A double-click sends that word, and nothing else from the page, to Tatoeba and, unless it is an exam word, to the Free Dictionary API. Details: [PRIVACY.md](PRIVACY.md)
 
 ## Architecture
 
@@ -92,7 +92,7 @@ To rebuild the dictionary, download `ecdict.csv` from ECDICT and the "lemmatized
 python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 ```
 
-`scripts/build_hant.py` builds the Chinese conversion table from a copy of OpenCC.
+`scripts/build_hant.py` builds the Chinese conversion table from a copy of OpenCC, and `scripts/build_english.py` the English definitions from WordNet 3.0.
 
 ## Contributing
 
@@ -106,7 +106,8 @@ The code is under the [MIT License](LICENSE). The dictionary files in `extension
 | --- | --- | --- |
 | Chinese meanings, phonetics, TOEFL and IELTS tags | [ECDICT](https://github.com/skywind3000/ECDICT), converted to Traditional Chinese | MIT |
 | TOEIC tags | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list), Browne, C. & Culligan, B. | CC BY-SA 4.0 |
-| English definitions, pronunciation | [Free Dictionary API](https://dictionaryapi.dev), from Wiktionary | CC BY-SA |
+| English definitions of exam words | [WordNet 3.0](https://wordnet.princeton.edu), Princeton University | WordNet License |
+| Other English definitions, pronunciation | [Free Dictionary API](https://dictionaryapi.dev), from Wiktionary | CC BY-SA |
 | Example sentences | [Tatoeba](https://tatoeba.org), converted to Traditional Chinese | CC BY 2.0 FR |
 | Conversion to Traditional Chinese | [OpenCC](https://github.com/BYVoid/OpenCC) | Apache 2.0 |
 | Fonts | [LXGW WenKai Mono TC](https://github.com/lxgw/LxgwWenkaiTC), shortened | OFL 1.1 |

@@ -59,7 +59,7 @@ function renderBody(body, record) {
       }
       if (m.synonyms.length) body.append(el('p', 'muted', `同義字：${m.synonyms.join(', ')}`));
     }
-    if (english.source) body.append(el('p', '', link(english.source, 'Wiktionary')));
+    if (english.source) body.append(el('p', '', link(english.source, english.source.includes('wordnet') ? 'WordNet' : 'Wiktionary')));
   }
   if (examples.length) {
     body.append(el('h3', '', '例句'));

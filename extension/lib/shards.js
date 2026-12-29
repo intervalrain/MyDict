@@ -10,6 +10,16 @@ export function loadShard(letter) {
   return shards.get(letter);
 }
 
+const english = new Map();
+
+/** The bundled English definitions of the exam words with one letter. */
+export function loadEnglish(letter) {
+  if (!english.has(letter)) {
+    english.set(letter, fetch(chrome.runtime.getURL(`data/english/${letter}.json`)).then((r) => r.json()));
+  }
+  return english.get(letter);
+}
+
 let hant;
 
 /** The function that turns Simplified into Traditional Chinese. Loaded only when it is needed. */

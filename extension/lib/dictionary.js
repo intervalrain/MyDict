@@ -53,6 +53,26 @@ export function parseEnglish(entries, zh = '') {
   };
 }
 
+/** The bundled English definitions of an exam word, in the same form as those of the web, or null. */
+export async function bundledEnglish({ word, lemma, zh }, load) {
+  for (const key of [word, lemma].filter(Boolean).map((w) => w.toLowerCase())) {
+    const shard = await load(key[0]);
+    if (!Object.hasOwn(shard, key)) continue;
+    const meanings = [];
+    for (const [pos, text, example, synonyms] of shard[key]) {
+      let meaning = meanings.find((m) => m.pos === pos);
+      if (!meaning) meanings.push(meaning = { pos, partOfSpeech: pos, definitions: [], synonyms: [] });
+      meaning.definitions.push({ text, example });
+      meaning.synonyms = [...new Set([...meaning.synonyms, ...synonyms])].slice(0, 5);
+    }
+    return {
+      phonetic: '', audio: '', source: 'https://wordnet.princeton.edu/',
+      meanings: meanings.sort(byGloss(zh)).map(({ partOfSpeech, ...meaning }) => meaning),
+    };
+  }
+  return null;
+}
+
 export function parseExamples(body) {
   const rank = (e) => (e.script === 'Hant' ? 0 : e.zh ? 1 : 2);
   return body.data.map((s) => {
@@ -90,9 +110,10 @@ async function fetchExamples(word, fetcher) {
 /**
  * Start fetching what the web has. `english` resolves first; `all` adds the slower examples.
  * `all.complete` is false when a source failed, so callers can retry later.
+ * `bundled(entry)` returns the definitions that need no request, or null.
  */
-export function lookupOnline(entry, fetcher = fetch) {
-  const english = fetchEnglish(entry, fetcher);
+export function lookupOnline(entry, fetcher = fetch, bundled = async () => null) {
+  const english = bundled(entry).then((found) => found ?? fetchEnglish(entry, fetcher));
   const all = Promise.allSettled([english, fetchExamples(entry.word, fetcher)]).then(([en, ex]) => ({
     english: en.value ?? null,
     examples: ex.value ?? [],

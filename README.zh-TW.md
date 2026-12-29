@@ -45,7 +45,7 @@
 
 ## 隱私
 
-字庫只存在你的瀏覽器裡。雙擊時只會把那個單字送到 Free Dictionary API 與 Tatoeba，不會送出頁面上的其他內容。詳見 [PRIVACY.md](PRIVACY.md)
+字庫只存在你的瀏覽器裡。雙擊時只會把那個單字送到 Tatoeba；如果不是考試單字，也會送到 Free Dictionary API。頁面上的其他內容都不會送出。詳見 [PRIVACY.md](PRIVACY.md)
 
 ## 架構
 
@@ -92,7 +92,7 @@ npm test
 python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 ```
 
-簡轉繁的對照表用 `scripts/build_hant.py` 從 OpenCC 的原始檔產生。
+簡轉繁的對照表用 `scripts/build_hant.py` 從 OpenCC 的原始檔產生，英文解釋用 `scripts/build_english.py` 從 WordNet 3.0 產生。
 
 ## 參與開發
 
@@ -106,7 +106,8 @@ python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 | --- | --- | --- |
 | 中文詞意、音標、托福與雅思標記 | [ECDICT](https://github.com/skywind3000/ECDICT)，轉為繁體 | MIT |
 | 多益標記 | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list)，Browne, C. & Culligan, B. | CC BY-SA 4.0 |
-| 英文解釋、發音 | [Free Dictionary API](https://dictionaryapi.dev)，來自 Wiktionary | CC BY-SA |
+| 考試單字的英文解釋 | [WordNet 3.0](https://wordnet.princeton.edu)，Princeton University | WordNet License |
+| 其他英文解釋、發音 | [Free Dictionary API](https://dictionaryapi.dev)，來自 Wiktionary | CC BY-SA |
 | 例句 | [Tatoeba](https://tatoeba.org)，轉為繁體 | CC BY 2.0 FR |
 | 簡轉繁對照表 | [OpenCC](https://github.com/BYVoid/OpenCC) | Apache 2.0 |
 | 字型 | [霞鶩文楷 Mono TC](https://github.com/lxgw/LxgwWenkaiTC)（裁切版） | OFL 1.1 |
