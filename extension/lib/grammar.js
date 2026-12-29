@@ -1,7 +1,12 @@
 import { answer, dayOf, isDue } from './schedule.js';
 
 /** Grammar topics. To add one, add `data/grammar/<id>.json` with a lesson and questions, and a line here. */
-export const TOPICS = [{ id: 'pos', label: '詞性' }];
+export const TOPICS = [
+  { id: 'pos', label: '詞性' },
+  { id: 'tense', label: '時態' },
+  { id: 'agreement', label: '主詞動詞一致' },
+  { id: 'passive', label: '主動與被動' },
+];
 
 export const ROUND = 10; // questions in one round
 const RECENT = 10; // answers that count for the score of a topic

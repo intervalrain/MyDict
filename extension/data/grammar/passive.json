@@ -1,0 +1,305 @@
+{
+ "lesson": [
+  {
+   "title": "主詞是做的人，還是被做的？",
+   "text": "主詞自己做這個動作，用主動；主詞承受動作，用被動。被動的形式是 be 加過去分詞。",
+   "items": []
+  },
+  {
+   "title": "快速判斷",
+   "text": "",
+   "items": [
+    {
+     "label": "動詞後面有受詞：通常是主動",
+     "text": "The committee *rejected* the proposal."
+    },
+    {
+     "label": "動詞後面沒有受詞，或接 by：通常是被動",
+     "text": "The proposal *was rejected* by the committee."
+    }
+   ]
+  },
+  {
+   "title": "各種時態的被動",
+   "text": "",
+   "items": [
+    {
+     "label": "現在、過去",
+     "text": "*is cleaned*、*was published*"
+    },
+    {
+     "label": "未來、助動詞後面",
+     "text": "*will be built*、must *be placed*"
+    },
+    {
+     "label": "完成式",
+     "text": "*has been postponed*"
+    },
+    {
+     "label": "進行式",
+     "text": "*is being repaired*"
+    }
+   ]
+  },
+  {
+   "title": "常見陷阱",
+   "text": "",
+   "items": [
+    {
+     "label": "沒有被動的動詞：occur、happen、arrive、consist of",
+     "text": "The accident *occurred* this morning."
+    },
+    {
+     "label": "give、send、offer 的被動後面還能有受詞",
+     "text": "Employees *were given* a day off."
+    },
+    {
+     "label": "常見的固定用法",
+     "text": "*be required to* 必須、*be included in* 包含在……裡"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "passive-01",
+   "text": "The new bridge ___ by a local company next year.",
+   "answer": "will be built",
+   "others": [
+    "will build",
+    "builds",
+    "has built"
+   ],
+   "zh": "新橋明年將由一家當地公司建造。",
+   "why": "橋是被建造的，又有 by a local company，用被動。next year 用未來式。"
+  },
+  {
+   "id": "passive-02",
+   "text": "All orders must ___ before noon to arrive the next day.",
+   "answer": "be placed",
+   "others": [
+    "place",
+    "placing",
+    "placed"
+   ],
+   "zh": "所有訂單必須在中午前下單，隔天才會送達。",
+   "why": "訂單是被人下的。助動詞 must 後面用 be 加過去分詞。"
+  },
+  {
+   "id": "passive-03",
+   "text": "The committee ___ the proposal yesterday afternoon.",
+   "answer": "rejected",
+   "others": [
+    "was rejected",
+    "is rejected",
+    "has been rejected"
+   ],
+   "zh": "委員會昨天下午否決了這項提案。",
+   "why": "後面有受詞 the proposal，委員會是做動作的一方，用主動。"
+  },
+  {
+   "id": "passive-04",
+   "text": "Visitors are ___ to wear a badge at all times.",
+   "answer": "required",
+   "others": [
+    "require",
+    "requiring",
+    "requirement"
+   ],
+   "zh": "訪客必須隨時配戴識別證。",
+   "why": "be required to 是「必須」，訪客是被要求的一方。"
+  },
+  {
+   "id": "passive-05",
+   "text": "The meeting has been ___ until next Monday.",
+   "answer": "postponed",
+   "others": [
+    "postpone",
+    "postponing",
+    "postpones"
+   ],
+   "zh": "會議已延到下週一。",
+   "why": "會議是被延期的。has been 後面接過去分詞。"
+  },
+  {
+   "id": "passive-06",
+   "text": "The annual report ___ on the company's website last week.",
+   "answer": "was published",
+   "others": [
+    "published",
+    "publishes",
+    "has published"
+   ],
+   "zh": "年度報告上週已在公司網站上發布。",
+   "why": "報告是被發布的，後面也沒有受詞，用被動。last week 用過去式。"
+  },
+  {
+   "id": "passive-07",
+   "text": "The elevator is being ___, so please use the stairs.",
+   "answer": "repaired",
+   "others": [
+    "repair",
+    "repairing",
+    "repairs"
+   ],
+   "zh": "電梯正在維修，請走樓梯。",
+   "why": "is being 加過去分詞，是進行式的被動，表示正在被維修。"
+  },
+  {
+   "id": "passive-08",
+   "text": "The accident ___ early this morning near the main gate.",
+   "answer": "occurred",
+   "others": [
+    "was occurred",
+    "is occurred",
+    "has been occurred"
+   ],
+   "zh": "這起意外今天清晨發生在大門附近。",
+   "why": "occur 是不及物動詞，沒有被動。"
+  },
+  {
+   "id": "passive-09",
+   "text": "Your application will be ___ within five business days.",
+   "answer": "reviewed",
+   "others": [
+    "review",
+    "reviewing",
+    "reviews"
+   ],
+   "zh": "您的申請將在五個工作天內審查。",
+   "why": "申請是被審查的。will be 後面接過去分詞。"
+  },
+  {
+   "id": "passive-10",
+   "text": "The company ___ its employees with free uniforms.",
+   "answer": "provides",
+   "others": [
+    "is provided",
+    "was provided",
+    "has been provided"
+   ],
+   "zh": "這家公司提供員工免費制服。",
+   "why": "後面有受詞 its employees，公司是提供的一方，用主動。"
+  },
+  {
+   "id": "passive-11",
+   "text": "Mr. Davis ___ to regional manager last month.",
+   "answer": "was promoted",
+   "others": [
+    "promoted",
+    "promotes",
+    "has promoted"
+   ],
+   "zh": "戴維斯先生上個月升為區經理。",
+   "why": "升遷是公司決定的，戴維斯先生是被升職的一方，用被動。"
+  },
+  {
+   "id": "passive-12",
+   "text": "The workshop ___ of three sessions and a short test.",
+   "answer": "consists",
+   "others": [
+    "is consisted",
+    "was consisted",
+    "has been consisted"
+   ],
+   "zh": "這個工作坊包含三堂課和一個小測驗。",
+   "why": "consist of 是「由……組成」，沒有被動。"
+  },
+  {
+   "id": "passive-13",
+   "text": "Tickets can ___ online or at the station.",
+   "answer": "be purchased",
+   "others": [
+    "purchase",
+    "purchased",
+    "purchasing"
+   ],
+   "zh": "車票可以在網路上或車站購買。",
+   "why": "車票是被購買的。助動詞 can 後面用 be 加過去分詞。"
+  },
+  {
+   "id": "passive-14",
+   "text": "The conference room ___ every evening by the night staff.",
+   "answer": "is cleaned",
+   "others": [
+    "cleans",
+    "is cleaning",
+    "has cleaned"
+   ],
+   "zh": "會議室每天晚上由夜班人員打掃。",
+   "why": "會議室是被打掃的，又有 by the night staff，用被動。"
+  },
+  {
+   "id": "passive-15",
+   "text": "The store manager ___ a replacement to the customer yesterday.",
+   "answer": "sent",
+   "others": [
+    "was sent",
+    "is sent",
+    "has been sent"
+   ],
+   "zh": "店長昨天寄了替換品給顧客。",
+   "why": "後面有受詞 a replacement，店長是寄的人，用主動。"
+  },
+  {
+   "id": "passive-16",
+   "text": "Employees ___ an extra day off by the company after the project ended.",
+   "answer": "were given",
+   "others": [
+    "gave",
+    "have given",
+    "were giving"
+   ],
+   "zh": "專案結束後，公司多給了員工一天假。",
+   "why": "有 by the company，員工是得到假期的一方，用被動。give 的被動後面還可以有受詞。"
+  },
+  {
+   "id": "passive-17",
+   "text": "The package ___ damaged when it arrived at our office.",
+   "answer": "was",
+   "others": [
+    "had",
+    "has",
+    "did"
+   ],
+   "zh": "包裹送到我們辦公室時，已經損壞了。",
+   "why": "包裹是被損壞的，過去分詞 damaged 前面用 be 動詞。"
+  },
+  {
+   "id": "passive-18",
+   "text": "The software ___ by more than two hundred companies since its release.",
+   "answer": "has been used",
+   "others": [
+    "has used",
+    "uses",
+    "was using"
+   ],
+   "zh": "這套軟體推出以來，已有超過兩百家公司使用。",
+   "why": "軟體是被使用的，since 又要用完成式，所以是 has been 加過去分詞。"
+  },
+  {
+   "id": "passive-19",
+   "text": "Breakfast ___ in the price of the room.",
+   "answer": "is included",
+   "others": [
+    "includes",
+    "is including",
+    "has included"
+   ],
+   "zh": "房價包含早餐。",
+   "why": "早餐是被包含在房價裡的。be included in 是「包含在……裡」。"
+  },
+  {
+   "id": "passive-20",
+   "text": "The secretary is ___ the documents for tomorrow's meeting.",
+   "answer": "preparing",
+   "others": [
+    "prepared",
+    "prepare",
+    "prepares"
+   ],
+   "zh": "祕書正在準備明天會議的文件。",
+   "why": "後面有受詞 the documents，祕書是做的人，用主動的進行式。"
+  }
+ ]
+}
