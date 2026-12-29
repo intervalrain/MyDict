@@ -24,6 +24,11 @@ test('the texts and pictures have the sizes that the store asks for', () => {
   assert.ok(manifest.description.length <= 132);
   assert.ok(manifest.name.length <= 75);
   const size = (path) => { const png = read(path); return [png.readUInt32BE(16), png.readUInt32BE(20)]; };
-  for (let i = 1; i <= 5; i += 1) assert.deepEqual(size(`store/screenshot-${i}.png`), [1280, 800]);
+  for (let i = 1; i <= 5; i += 1) {
+    assert.deepEqual(size(`store/screenshot-${i}.png`), [1280, 800]);
+    assert.equal(read(`store/screenshot-${i}.png`)[25], 2, 'the store takes no transparency');
+    assert.match(listing, new RegExp(`^${i}\\. \`screenshot-${i}\\.png\`: .+`, 'm'));
+  }
+  for (const language of ['Korean', 'Japanese']) assert.match(listing, new RegExp(`screenshot-\\d\\.png\`: .*${language}`));
   assert.deepEqual(size('store/tile.png'), [440, 280]);
 });

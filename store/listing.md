@@ -43,7 +43,13 @@ VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單�
 單字標記來自公開的字表，並非官方字表；韓文程度來自韓國國立國語院的《韓國語基礎辭典》，日文程度來自 Jonathan Waller 整理的 JLPT 字表。TOEIC 與 TOEFL 是 ETS 的註冊商標，IELTS 是其所有者的商標。本擴充功能與上述單位無關，也未經其認可。
 ```
 
-**Pictures**: `screenshot-1.png` to `screenshot-5.png`, small promo tile `tile.png`, store icon `extension/icons/128.png`
+**Pictures**: small promo tile `tile.png`, store icon `extension/icons/128.png`, and these screenshots in this order:
+
+1. `screenshot-1.png`: look up a word
+2. `screenshot-2.png`: the library
+3. `screenshot-3.png`: review
+4. `screenshot-4.png`: the styles
+5. `screenshot-5.png`: Korean and Japanese
 
 **Homepage**: https://github.com/intervalrain/VocabMon · **Support**: https://github.com/intervalrain/VocabMon/issues
 
