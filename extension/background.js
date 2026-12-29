@@ -6,6 +6,7 @@ import { LANGUAGES, detect, keyOf, languageOf, soundOf } from './lib/languages.j
 import { bundledOnline, formsOf, lookup, usageOf } from './lib/lookup.js';
 import { loadEnglish, loadHant } from './lib/shards.js';
 import { examTags } from './lib/exams.js';
+import { SITE, missed } from './lib/practice.js';
 import { dayOf, planToday, saveWord } from './lib/schedule.js';
 import { cardVariables, lookOf } from './lib/styles.js';
 import { mayOpen, switchSite } from './lib/trigger.js';
@@ -144,6 +145,23 @@ chrome.runtime.onMessage.addListener((message, _sender, respond) => {
     (value) => respond({ value: value ?? null }),
     (error) => { console.error(error); respond({ error: String(error) }); },
   );
+  return true;
+});
+
+// What the website may ask for: the words that the user chose for it with their sentences, and to note a mistake with one of them.
+const external = {
+  set: () => getSetting('practice'),
+  async missed({ id, word }) {
+    const set = await getSetting('practice');
+    if (set?.id !== id || !set.words.includes(word)) return null;
+    await updateWord(word, (record) => record && missed(record, id, Date.now()), set.lang);
+    return true;
+  },
+};
+
+chrome.runtime.onMessageExternal.addListener((message, sender, respond) => {
+  if (sender.origin !== SITE || !Object.hasOwn(external, message?.type)) return;
+  external[message.type](message).then((value) => respond(value ?? null), (error) => { console.error(error); respond(null); });
   return true;
 });
 
