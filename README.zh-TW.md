@@ -70,6 +70,7 @@ extension/lib/migrate.js      把舊版存的字更新成新格式
 extension/lib/exams.js        支援的考試與標記
 extension/lib/hant.js         簡體轉繁體
 extension/lib/forms.js        詞形變化與詞性家族
+extension/lib/window.js       設定視窗的移動與分頁
 extension/lib/trigger.js      決定何時打開小卡片
 extension/lib/csv.js          匯出 CSV
 extension/styles/             每種風格一個資料夾：顏色、字型、圖片

@@ -70,6 +70,7 @@ extension/lib/migrate.js      brings words of older versions up to date
 extension/lib/exams.js        the exams and their tags
 extension/lib/hant.js         turns Simplified into Traditional Chinese
 extension/lib/forms.js        forms and families of words
+extension/lib/window.js       the settings window: moving and tabs
 extension/lib/trigger.js      when the card may open
 extension/lib/csv.js          CSV export
 extension/styles/             one folder per style: colors, fonts, pictures
