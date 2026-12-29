@@ -1,0 +1,319 @@
+{
+ "lesson": [
+  {
+   "title": "先找出真正的主詞",
+   "text": "動詞的單複數跟主詞走，不是跟離它最近的名詞走。先把介系詞片語和插入的說明劃掉，剩下的名詞就是主詞。",
+   "items": []
+  },
+  {
+   "title": "找主詞",
+   "text": "",
+   "items": [
+    {
+     "label": "of、in、on 後面的名詞不是主詞",
+     "text": "The *list* of names *is* here."
+    },
+    {
+     "label": "兩個逗號之間的說明先跳過",
+     "text": "The *manager*, together with two engineers, *is* here."
+    },
+    {
+     "label": "who、which、that 後面的動詞，看前面的名詞",
+     "text": "*employees* who *work* late"
+    },
+    {
+     "label": "there 開頭，看動詞後面的名詞",
+     "text": "There *are* several *reasons*."
+    }
+   ]
+  },
+  {
+   "title": "固定用單數動詞",
+   "text": "",
+   "items": [
+    {
+     "label": "each、every、everyone、one of",
+     "text": "*Each* of the rooms *has* a view."
+    },
+    {
+     "label": "the number of（……的數量）",
+     "text": "*The number* of orders *has* increased."
+    },
+    {
+     "label": "不可數名詞：information、equipment、news",
+     "text": "The *equipment* *is* new."
+    },
+    {
+     "label": "一筆金額、一段時間或距離",
+     "text": "Three hundred dollars *is* fair."
+    }
+   ]
+  },
+  {
+   "title": "固定用複數動詞",
+   "text": "",
+   "items": [
+    {
+     "label": "a number of（許多）",
+     "text": "*A number of* customers *have* complained."
+    },
+    {
+     "label": "both A and B",
+     "text": "*Both* the hotel *and* the café *offer* parking."
+    }
+   ]
+  },
+  {
+   "title": "看靠近動詞的那一個",
+   "text": "",
+   "items": [
+    {
+     "label": "either A or B、neither A nor B",
+     "text": "Either the manager or her *assistants* *are* here."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "agreement-01",
+   "text": "The list of new employees ___ on the second page.",
+   "answer": "is",
+   "others": [
+    "are",
+    "were",
+    "have been"
+   ],
+   "zh": "新進員工的名單在第二頁。",
+   "why": "主詞是單數的 list，of new employees 只是說明。"
+  },
+  {
+   "id": "agreement-02",
+   "text": "Each of the rooms ___ a view of the harbor.",
+   "answer": "has",
+   "others": [
+    "have",
+    "having",
+    "are having"
+   ],
+   "zh": "每一間客房都看得到港口。",
+   "why": "主詞是 each，固定用單數動詞。"
+  },
+  {
+   "id": "agreement-03",
+   "text": "The documents on the desk ___ to be signed today.",
+   "answer": "need",
+   "others": [
+    "needs",
+    "needing",
+    "is needed"
+   ],
+   "zh": "桌上的文件今天需要簽名。",
+   "why": "主詞是複數的 documents，不是 desk。"
+  },
+  {
+   "id": "agreement-04",
+   "text": "Everyone in the two departments ___ invited to the dinner.",
+   "answer": "was",
+   "others": [
+    "were",
+    "are",
+    "have been"
+   ],
+   "zh": "這兩個部門的每個人都受邀參加晚宴。",
+   "why": "everyone 固定用單數動詞，跟後面的 departments 無關。"
+  },
+  {
+   "id": "agreement-05",
+   "text": "Either the manager or her assistants ___ available to help you.",
+   "answer": "are",
+   "others": [
+    "is",
+    "was",
+    "has been"
+   ],
+   "zh": "經理或她的助理們可以協助您。",
+   "why": "either A or B 的動詞看靠近的那一個，也就是複數的 assistants。"
+  },
+  {
+   "id": "agreement-06",
+   "text": "The number of online orders ___ increased this month.",
+   "answer": "has",
+   "others": [
+    "have",
+    "are",
+    "were"
+   ],
+   "zh": "這個月線上訂單的數量增加了。",
+   "why": "the number of 是「……的數量」，主詞是單數的 number。"
+  },
+  {
+   "id": "agreement-07",
+   "text": "A number of customers ___ complained about the delay.",
+   "answer": "have",
+   "others": [
+    "has",
+    "is",
+    "was"
+   ],
+   "zh": "許多顧客抱怨延誤。",
+   "why": "a number of 是「許多」，主詞是複數的 customers。"
+  },
+  {
+   "id": "agreement-08",
+   "text": "The manager, together with two engineers, ___ visiting the factory today.",
+   "answer": "is",
+   "others": [
+    "are",
+    "were",
+    "have been"
+   ],
+   "zh": "經理今天和兩位工程師一起參觀工廠。",
+   "why": "together with 只是補充說明，主詞仍是單數的 manager。"
+  },
+  {
+   "id": "agreement-09",
+   "text": "The equipment in the laboratories ___ checked every month.",
+   "answer": "is",
+   "others": [
+    "are",
+    "were",
+    "have been"
+   ],
+   "zh": "實驗室的設備每個月都會檢查。",
+   "why": "equipment 是不可數名詞，用單數動詞。"
+  },
+  {
+   "id": "agreement-10",
+   "text": "There ___ several reasons for the change in schedule.",
+   "answer": "are",
+   "others": [
+    "is",
+    "was",
+    "has been"
+   ],
+   "zh": "行程變更有幾個原因。",
+   "why": "there 開頭的句子，動詞看後面的名詞，reasons 是複數。"
+  },
+  {
+   "id": "agreement-11",
+   "text": "Three hundred dollars ___ a reasonable price for this printer.",
+   "answer": "is",
+   "others": [
+    "are",
+    "were",
+    "have been"
+   ],
+   "zh": "三百美元買這台印表機，價格很合理。",
+   "why": "一筆金額看成一個整體，用單數動詞。"
+  },
+  {
+   "id": "agreement-12",
+   "text": "The results of the survey ___ that customers prefer home delivery.",
+   "answer": "show",
+   "others": [
+    "shows",
+    "showing",
+    "has shown"
+   ],
+   "zh": "調查結果顯示，顧客比較喜歡宅配。",
+   "why": "主詞是複數的 results，不是 survey。"
+  },
+  {
+   "id": "agreement-13",
+   "text": "Employees who ___ overtime must inform their supervisor.",
+   "answer": "work",
+   "others": [
+    "works",
+    "working",
+    "is working"
+   ],
+   "zh": "加班的員工必須告知主管。",
+   "why": "who 代替前面的 employees，所以用複數動詞。"
+  },
+  {
+   "id": "agreement-14",
+   "text": "The woman who ___ the marketing team started her career as an intern.",
+   "answer": "leads",
+   "others": [
+    "lead",
+    "leading",
+    "are leading"
+   ],
+   "zh": "帶領行銷團隊的那位女士，是從實習生做起的。",
+   "why": "who 代替單數的 the woman，動詞要加 -s。"
+  },
+  {
+   "id": "agreement-15",
+   "text": "Both the hotel and the restaurant ___ free parking.",
+   "answer": "offer",
+   "others": [
+    "offers",
+    "offering",
+    "is offering"
+   ],
+   "zh": "飯店和餐廳都提供免費停車。",
+   "why": "both A and B 是兩個，用複數動詞。"
+  },
+  {
+   "id": "agreement-16",
+   "text": "Ms. Lee, one of our most experienced designers, ___ currently working on the new logo.",
+   "answer": "is",
+   "others": [
+    "are",
+    "were",
+    "have"
+   ],
+   "zh": "李女士是我們最資深的設計師之一，目前正在設計新的標誌。",
+   "why": "兩個逗號之間是補充說明，主詞是單數的 Ms. Lee。"
+  },
+  {
+   "id": "agreement-17",
+   "text": "The price of raw materials ___ sharply every winter.",
+   "answer": "rises",
+   "others": [
+    "rise",
+    "rising",
+    "have risen"
+   ],
+   "zh": "每年冬天，原物料的價格都會大幅上漲。",
+   "why": "主詞是單數的 price，不是 materials。"
+  },
+  {
+   "id": "agreement-18",
+   "text": "All of the information in these files ___ confidential.",
+   "answer": "is",
+   "others": [
+    "are",
+    "were",
+    "have been"
+   ],
+   "zh": "這些檔案裡的所有資訊都是機密。",
+   "why": "all of 後面看名詞，information 是不可數名詞，用單數動詞。"
+  },
+  {
+   "id": "agreement-19",
+   "text": "One of the elevators ___ out of service until Friday.",
+   "answer": "is",
+   "others": [
+    "are",
+    "were",
+    "have been"
+   ],
+   "zh": "其中一部電梯停用到星期五。",
+   "why": "主詞是 one，不是複數的 elevators。"
+  },
+  {
+   "id": "agreement-20",
+   "text": "The news about the merger ___ good for both companies.",
+   "answer": "was",
+   "others": [
+    "were",
+    "are",
+    "have been"
+   ],
+   "zh": "合併的消息對兩家公司都是好事。",
+   "why": "news 雖然以 -s 結尾，卻是不可數名詞，用單數動詞。"
+  }
+ ]
+}

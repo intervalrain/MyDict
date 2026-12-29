@@ -12,6 +12,18 @@ test('every topic has a file, and every file is a topic', () => {
   assert.deepEqual(TOPICS.map((t) => `${t.id}.json`).sort(), readdirSync(file('data/grammar')).sort());
 });
 
+test('no question is in two topics, and labels differ', () => {
+  const all = TOPICS.flatMap(({ id }) => JSON.parse(readFileSync(file(`data/grammar/${id}.json`), 'utf8')).questions);
+  for (const key of ['id', 'text']) assert.equal(new Set(all.map((q) => q[key])).size, all.length, key);
+  assert.equal(new Set(TOPICS.map((t) => t.label)).size, TOPICS.length);
+});
+
+test('answers of one topic do not count for another', () => {
+  const progress = Object.fromEntries(list(3).map(({ id }) => [id, answerQuestion(undefined, false, day(1))]));
+  assert.equal(topicState(list(3), progress, day(1)).weak, true);
+  assert.deepEqual(topicState([{ id: 'other' }], progress, day(1)), { total: 1, seen: 0, due: 0, score: null, weak: false });
+});
+
 for (const { id } of TOPICS) {
   const { lesson, questions } = JSON.parse(readFileSync(file(`data/grammar/${id}.json`), 'utf8'));
 
