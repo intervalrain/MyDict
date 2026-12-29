@@ -37,19 +37,50 @@ function open() {
   return opening;
 }
 
+/** Call `listener` after each change that belongs in a backup. */
+let changed = () => {};
+export const onChange = (listener) => { changed = listener; };
+
 const store = async (name, mode = 'readonly') => (await open()).transaction(name, mode).objectStore(name);
 
 export const getWord = async (word, lang = 'en') => request((await store('entries')).get([lang, word]));
 export const allWords = async (lang = 'en') =>
   request((await store('entries')).getAll(IDBKeyRange.bound([lang], [lang, []])));
-export const deleteWord = async (word, lang = 'en') => request((await store('entries', 'readwrite')).delete([lang, word]));
+export async function deleteWord(word, lang = 'en') {
+  await request((await store('entries', 'readwrite')).delete([lang, word]));
+  changed();
+}
 
 /** Read-modify-write in one transaction. `change` gets the record or undefined; returning undefined skips the write. */
 export async function updateWord(word, change, lang = 'en') {
   const entries = await store('entries', 'readwrite');
   const next = change(await request(entries.get([lang, word])));
-  if (next) await request(entries.put({ ...next, lang }));
+  if (next) {
+    await request(entries.put({ ...next, lang }));
+    changed();
+  }
   return next;
+}
+
+/** Add `records` in one transaction, so that all or none are added. `merge(mine, theirs)` returns the record to keep. */
+export async function mergeWords(records, merge) {
+  const entries = await store('entries', 'readwrite');
+  const { transaction } = entries;
+  const done = new Promise((resolve, reject) => {
+    transaction.oncomplete = resolve;
+    transaction.onabort = () => reject(transaction.error);
+  });
+  const counts = { added: 0, updated: 0 };
+  for (const theirs of records) {
+    const mine = await request(entries.get([theirs.lang, theirs.word]));
+    const next = merge(mine, theirs);
+    if (mine && JSON.stringify(mine) === JSON.stringify(next)) continue;
+    counts[mine ? 'updated' : 'added'] += 1;
+    entries.put(next);
+  }
+  await done;
+  changed();
+  return counts;
 }
 
 /** Answers of the web sources, kept so that they are not requested again. */
@@ -57,4 +88,7 @@ export const getCache = async (word, lang = 'en') => (await request((await store
 export const putCache = async (word, value, lang = 'en') => request((await store('answers', 'readwrite')).put({ lang, word, value }));
 
 export const getSetting = async (key) => request((await store('settings')).get(key));
-export const putSetting = async (key, value) => request((await store('settings', 'readwrite')).put(value, key));
+export async function putSetting(key, value) {
+  await request((await store('settings', 'readwrite')).put(value, key));
+  if (key === 'exam' || key === 'look') changed();
+}

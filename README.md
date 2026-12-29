@@ -30,6 +30,7 @@ Choose a style that you like: plain icons for the office, or a character that ke
 - **Flashcards**: a new word is asked on the next day. Each time you remember it, it returns later: after 1, 3, 7, 14 and 30 days. A forgotten word is asked again in the same review and on the next day. Everything works with the keyboard.
 - **Library**: click the extension's icon. It shows how many words to review today and when each word returns. Search, sort, mark as learned, and delete with undo.
 - **Settings**: change the exam, choose one of eight styles (Simple, a plain Office one, Animals, Age of Sail, two Hand-drawn and two Taiwanese ones) and light or dark, and export to CSV, which Anki can import.
+- **Backup**: choose a folder in the settings, and a backup file there is updated whenever you save or review. Restoring adds and combines words, and never deletes one.
 
 The interface is in Traditional Chinese.
 
@@ -40,7 +41,7 @@ The interface is in Traditional Chinese.
 3. Choose "Load unpacked" and select that folder (in a clone, its `extension` folder).
 4. Reload the pages you have open, then double-click an English word.
 
-There is nothing to build. **Removing the extension deletes your library**, so export it first.
+There is nothing to build. **Removing the extension deletes your library**, so choose a backup folder first.
 
 ## Privacy
 
@@ -62,6 +63,8 @@ extension/lib/look.js         applies the chosen style, light or dark
 extension/lib/schedule.js     when each word is reviewed
 extension/lib/highlight.js    finds a word in its sentence
 extension/lib/db.js           IndexedDB: one library per language, cached answers, settings
+extension/lib/backup.js       the backup file: making, checking, merging
+extension/lib/backup-file.js  writes it to the chosen folder, and restores
 extension/lib/migrate.js      brings words of older versions up to date
 extension/lib/exams.js        the exams and their tags
 extension/lib/hant.js         turns Simplified into Traditional Chinese

@@ -9,7 +9,8 @@
 - 按下「儲存」時，單字、原句、網址與頁面標題會存在瀏覽器的 IndexedDB。查過的字典結果、你的設定與複習紀錄也會存在那裡。
 - 雙擊單字時，該單字會送到 api.dictionaryapi.dev 與 api.tatoeba.org 查詢。原句、網址與頁面的其他內容不會送出。這兩個服務和任何網站一樣，會看到你的 IP 位址。
 - 播放發音時，音檔從字典服務提供的網址載入；沒有音檔時，使用瀏覽器的語音功能。
-- 移除擴充功能，即可刪除上述所有本機資料。
+- 如果你選了備份資料夾，字庫、複習紀錄與設定也會存成該資料夾裡的一個檔案。資料夾若由雲端硬碟同步，檔案也會傳到那裡。
+- 移除擴充功能，即可刪除瀏覽器裡的上述資料。備份檔會留著，需要自行刪除。
 
 **English**
 
@@ -18,4 +19,5 @@ This extension has no analytics and no server of its own. The developer receives
 - When you press Save, the word, its sentence, the page address and the page title are kept in IndexedDB in your browser. Dictionary answers, your settings and your review history are kept there too.
 - When you double-click a word, that word is sent to api.dictionaryapi.dev and api.tatoeba.org to look it up. The sentence, the page address and the rest of the page are not sent. Like any website, both services can see your IP address.
 - Pronunciation is loaded from the address given by the dictionary service. If there is none, the browser's speech feature is used.
-- Removing the extension deletes all of the local data above.
+- If you choose a backup folder, your library, review history and settings are also written to a file there. If a cloud drive syncs that folder, it receives the file.
+- Removing the extension deletes the data above from your browser. A backup file stays until you delete it.

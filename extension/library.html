@@ -19,7 +19,10 @@
     <h2 id="welcome-title">你在準備什麼考試？</h2>
     <p>這個考試的單字會優先並突顯，其他單字也都會保留。之後可以在「設定」切換。</p>
     <div id="choices" class="actions"></div>
+    <p class="setting"><span>以前用過 VocabMon？</span><button type="button" class="choose-file">從備份還原</button></p>
   </section>
+
+  <div id="paused" class="setting" role="status" hidden><span id="paused-text"></span><button id="resume-backup"></button></div>
 
   <section id="today" aria-labelledby="today-title">
     <div>
@@ -58,9 +61,17 @@
     <h3>外觀</h3>
     <fieldset id="set-style"><legend>風格</legend></fieldset>
     <fieldset id="set-scheme"><legend>明暗</legend></fieldset>
-    <h3>資料</h3>
+    <h3>備份</h3>
+    <div class="setting"><span id="backup-text" role="status"></span><span class="actions">
+      <button type="button" id="choose-folder">選擇資料夾</button><button type="button" id="stop-backup">停止</button></span></div>
+    <div id="found" hidden><p id="found-text"></p><div id="found-actions" class="actions"></div></div>
+    <p class="setting"><span>手動下載同一份備份檔</span><button type="button" id="download-backup">下載備份</button></p>
+    <p class="setting"><span>把備份檔的單字加進字庫，不會刪除任何字</span><button type="button" class="choose-file">從檔案還原</button></p>
+    <p id="restore-text" role="status"></p>
+    <h3>匯出</h3>
     <p class="setting"><span>把字庫存成試算表，也能匯入 Anki</span><button type="button" id="export">匯出 CSV</button></p>
   </form>
 </dialog>
+<input type="file" id="backup-file" accept=".json,application/json" hidden>
 <script type="module" src="library.js"></script>
 </html>
