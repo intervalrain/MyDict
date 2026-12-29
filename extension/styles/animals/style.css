@@ -9,7 +9,7 @@
   --turn: flip .45s cubic-bezier(.2, .9, .3, 1.15);
   --review-mascot: flex;
   /* Full paths: a relative one would be looked up next to library.css, which uses it. */
-  --hero-art: url(/styles/animals/river.svg);
+  --hero-art: url(/styles/animals/river.svg) bottom / 100% 60px no-repeat;
   --mascot-ready: url(/styles/animals/ready.svg); --mascot-done: url(/styles/animals/done.svg); --mascot-empty: url(/styles/animals/empty.svg);
   --mascot-remembered: url(/styles/animals/remembered.svg); --mascot-forgotten: url(/styles/animals/forgotten.svg);
 }

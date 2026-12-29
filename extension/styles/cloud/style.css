@@ -1,0 +1,18 @@
+@import "/fonts/fonts.css";
+:root {
+  --page: light-dark(#f3f8fb, #1b2430); --card: light-dark(#ffffff, #263241); --text: light-dark(#2f3b52, #ecf2f8);
+  --muted: light-dark(#5a6880, #b0bed0); --line: light-dark(#8bb3cf, #58728c); --soft: light-dark(#e2f1fa, #33475c);
+  --accent: light-dark(#1f668f, #9dd2f2); --on-accent: light-dark(#ffffff, #10283a);
+  --hero: light-dark(#cfe8f7, #2b4a63); --on-hero: light-dark(#2f3b52, #f1f8fd); --action: #ffd25e; --on-action: #2f3b52;
+  --mark: light-dark(#ffd9e0, #6d3d4a);
+  --font: "Comic Mono", "WenKai Mono", monospace; --font-word: var(--font); --font-phonetic: "WenKai Mono", monospace;
+  --radius: 26px; --radius-small: 20px; --border: 2.5px dashed var(--line); --hero-border: var(--border); --turn: drift .45s ease-out;
+  --review-mascot: flex;
+  /* Full paths: a relative one would be looked up next to library.css, which uses it. */
+  --mascot-ready: url(/styles/cloud/ready.svg); --mascot-done: url(/styles/cloud/done.svg); --mascot-empty: url(/styles/cloud/empty.svg); --mascot-remembered: url(/styles/cloud/remembered.svg); --mascot-forgotten: url(/styles/cloud/forgotten.svg);
+}
+.mascot { animation: hover 5s ease-in-out infinite; }
+.mascot[data-mood=remembered] { animation: puff .5s ease-out; }
+@keyframes drift { from { opacity: 0; transform: translateX(36px); } }
+@keyframes hover { 50% { transform: translate(6px, -5px); } }
+@keyframes puff { 50% { transform: scale(1.14); } }
