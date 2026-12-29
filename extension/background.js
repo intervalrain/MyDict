@@ -2,7 +2,8 @@ import { bundledEnglish, lookupLocal, lookupOnline } from './lib/dictionary.js';
 import { backUp } from './lib/backup-file.js';
 import { allWords, getCache, getSetting, getWord, onChange, putCache, putSetting, updateWord } from './lib/db.js';
 import { needsHant, withHant } from './lib/hant.js';
-import { loadEnglish, loadHant, loadShard } from './lib/shards.js';
+import { wordForms } from './lib/forms.js';
+import { loadEnglish, loadForms, loadHant, loadShard } from './lib/shards.js';
 import { examTags } from './lib/exams.js';
 import { dayOf, planToday, saveWord } from './lib/schedule.js';
 import { cardVariables, lookOf } from './lib/styles.js';
@@ -104,9 +105,10 @@ const handlers = {
   async lookup({ text }) {
     const entry = await lookupLocal(text, loadShard);
     if (!entry) return null;
-    const [saved, mode, stored] = await Promise.all([getWord(entry.word), getSetting('exam'), getSetting('look')]);
+    const [saved, mode, stored, grammar] = await Promise.all([
+      getWord(entry.word), getSetting('exam'), getSetting('look'), wordForms(entry, loadForms)]);
     const look = lookOf(stored);
-    return { ...entry, saved: Boolean(saved), tags: examTags(entry.exams, mode), look: { scheme: look.scheme, variables: cardVariables(look) } };
+    return { ...entry, grammar, saved: Boolean(saved), tags: examTags(entry.exams, mode), look: { scheme: look.scheme, variables: cardVariables(look) } };
   },
   async mayOpen({ alt, site }) {
     const [trigger, offSites] = await Promise.all([getSetting('trigger'), getSetting('offSites')]);

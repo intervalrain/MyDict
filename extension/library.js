@@ -5,12 +5,13 @@ import { toCsv } from './lib/csv.js';
 import { lookupLocal } from './lib/dictionary.js';
 import { retag } from './lib/migrate.js';
 import { needsHant, withHant } from './lib/hant.js';
-import { loadHant, loadShard } from './lib/shards.js';
+import { loadForms, loadHant, loadShard } from './lib/shards.js';
 import { EXAMS, examTags } from './lib/exams.js';
 import { button, el, speakButton } from './lib/dom.js';
 import { applyLook, changeLook } from './lib/look.js';
 import { allowMore, daysUntil, limitOf, planToday, restart } from './lib/schedule.js';
 import { SCHEMES, STYLES } from './lib/styles.js';
+import { wordForms } from './lib/forms.js';
 import { TRIGGERS, switchSite } from './lib/trigger.js';
 import { review } from './review.js';
 
@@ -42,14 +43,41 @@ function visible() {
     .sort(SORTS[$('sort').value]);
 }
 
+/** The forms and the family of a word. A word of the family can be read and saved here. */
+async function renderGrammar(box, record) {
+  const grammar = await wordForms(record, loadForms);
+  if (!grammar) return;
+  const { forms, family } = grammar;
+  if (forms.length) {
+    box.append(el('h3', '', `${grammar.word} 的變化`), el('p', 'forms', ...forms.map(({ label, form, irregular }) =>
+      el('span', 'muted', `${label} `, el('span', irregular ? 'english irregular' : 'english', form), irregular && '（不規則）'))));
+  }
+  if (!family.length) return;
+  const detail = el('p', 'family-word');
+  detail.setAttribute('role', 'status');
+  box.append(el('h3', '', '詞性家族'), el('p', 'forms', ...family.map(({ word, pos }) => button(`${word} ${pos}`, async () => {
+    const entry = await lookupLocal(word, loadShard);
+    const saved = words.some((r) => r.word === entry.word);
+    const { url, title } = record.contexts[0] ?? { url: '', title: '' };
+    detail.replaceChildren(el('strong', '', entry.word), ` ${entry.zh.replaceAll('\n', '　')} `, saved ? el('span', 'muted', '已在字庫') : button('存進字庫', async () => {
+      await chrome.runtime.sendMessage({ type: 'save', text: word, context: { sentence: '', url, title } });
+      await refresh();
+    }));
+  }))), detail);
+}
+
 function renderBody(body, record) {
   const { english, examples = [] } = record.online ?? {};
   const phonetic = english?.phonetic || (record.phonetic && `/${record.phonetic}/`);
   body.replaceChildren(el('p', 'muted phonetic', phonetic), el('p', 'zh', record.zh || '內建字典沒有這個字的中文。'));
 
+  const grammar = el('div');
+  body.append(grammar);
+  renderGrammar(grammar, record).catch(console.error);
+
   body.append(el('h3', '', '我在哪裡看到'));
   for (const c of record.contexts) {
-    body.append(el('p', '', el('span', 'english', c.sentence), el('br'), link(c.url, c.title || c.url)));
+    body.append(el('p', '', c.sentence && el('span', 'english', c.sentence), c.sentence && el('br'), link(c.url, c.title || c.url)));
   }
   if (english) {
     body.append(el('h3', '', '英文解釋'));

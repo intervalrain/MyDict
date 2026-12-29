@@ -20,6 +20,16 @@ export function loadEnglish(letter) {
   return english.get(letter);
 }
 
+const forms = new Map();
+
+/** The bundled forms and families of the words with one letter. */
+export function loadForms(letter) {
+  if (!forms.has(letter)) {
+    forms.set(letter, fetch(chrome.runtime.getURL(`data/forms/${letter}.json`)).then((r) => r.json()));
+  }
+  return forms.get(letter);
+}
+
 let hant;
 
 /** The function that turns Simplified into Traditional Chinese. Loaded only when it is needed. */

@@ -30,6 +30,10 @@
     svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     svg .solid { fill: currentColor; }
     .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .grammar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 8px 0; font-size: 13px; }
+    .grammar .english { font-size: 14px; }
+    .irregular { font-weight: 700; color: var(--accent); }
+    .grammar button { padding: 2px 9px; }
     .failed { margin: 8px 0 0; }`;
 
   // Drawn here, because an emoji looks different on every system. The first path is filled when "solid".
@@ -121,6 +125,35 @@
     else if (!box.childNodes.length) box.append(el('p', 'muted', '網路上沒有更多資料。'));
   }
 
+  /** The forms of the word, and its family, whose words can be looked up. */
+  function renderGrammar({ word, forms, family }, open) {
+    const nodes = [];
+    if (forms.length) {
+      const line = el('div', 'grammar');
+      line.append(el('span', 'muted', `${word} 的變化`));
+      for (const { label, form, irregular } of forms) {
+        const item = el('span', 'muted', `${label} `);
+        const text = el('span', irregular ? 'english irregular' : 'english', form);
+        if (irregular) text.title = '不規則變化';
+        item.append(text);
+        line.append(item);
+      }
+      nodes.push(line);
+    }
+    if (family.length) {
+      const line = el('div', 'grammar');
+      line.append(el('span', 'muted', '詞性家族'));
+      for (const { word: text, pos } of family) {
+        const item = el('button', '', `${text} `);
+        item.append(el('span', 'muted', pos));
+        item.onclick = () => open(text);
+        line.append(item);
+      }
+      nodes.push(line);
+    }
+    return nodes;
+  }
+
   async function show(text, rect, context) {
     close();
     const current = host = el('div');
@@ -195,7 +228,9 @@
         place(card, rect);
       };
 
-      card.replaceChildren(head, tools, status, zh, more, off);
+      // The sentence on the page has another word of the family, so it is not kept.
+      const grammar = entry.grammar ? renderGrammar(entry.grammar, (word) => show(word, rect, { ...context, sentence: '' })) : [];
+      card.replaceChildren(head, tools, status, zh, ...grammar, more, off);
       place(card, rect);
 
       const request = { word: entry.word, lemma: entry.lemma, zh: entry.zh };

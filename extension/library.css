@@ -95,6 +95,11 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: 5px
 .flashcard .review-word { font-size: 48px; line-height: 1.2; }
 .flashcard .mascot { margin: 0 auto 12px; }
 .review-sentence { font-size: 20px; margin-top: 18px; }
+/* Forms and families of words. */
+.forms { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.irregular { font-weight: 700; color: var(--accent); }
+.family-word:empty { display: none; }
+
 mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 3px; }
 .review-back { border-top: var(--border); margin-top: 26px; padding-top: 18px; }
 .review-back:focus { outline: none; }
