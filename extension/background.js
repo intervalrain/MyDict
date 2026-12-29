@@ -2,6 +2,7 @@ import { lookupLocal, lookupOnline } from './lib/dictionary.js';
 import { getCache, getSetting, getWord, putCache, updateWord } from './lib/db.js';
 import { loadShard } from './lib/shards.js';
 import { examTags } from './lib/exams.js';
+import { saveWord } from './lib/schedule.js';
 import { pickVoice } from './lib/voice.js';
 
 // One request per word at a time, shared by the card, saving and the library.
@@ -38,9 +39,7 @@ async function save(text, context) {
   const entry = await lookupLocal(text, loadShard);
   if (!entry) return null;
   const seen = { ...context, at: Date.now() };
-  const record = await updateWord(entry.word, (old) => old
-    ? { ...old, contexts: old.contexts.some((c) => c.sentence === seen.sentence) ? old.contexts : [seen, ...old.contexts] }
-    : { ...entry, contexts: [seen], status: 'learning', savedAt: Date.now(), online: null });
+  const record = await updateWord(entry.word, (old) => saveWord(old, entry, seen, seen.at));
   if (!record.online?.complete) enrich(entry).catch(console.error);
   return true;
 }

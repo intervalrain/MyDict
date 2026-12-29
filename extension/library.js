@@ -4,15 +4,11 @@ import { lookupLocal } from './lib/dictionary.js';
 import { retag } from './lib/migrate.js';
 import { loadShard } from './lib/shards.js';
 import { EXAMS, examTags } from './lib/exams.js';
+import { button, el } from './lib/dom.js';
+import { dueWords, restart } from './lib/schedule.js';
+import { review } from './review.js';
 
 const $ = (id) => document.getElementById(id);
-const el = (tag, className, ...children) => {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  node.append(...children.filter(Boolean));
-  return node;
-};
-const button = (label, onclick) => Object.assign(el('button', '', label), { onclick });
 const link = (href, label) => /^https?:/.test(href)
   ? Object.assign(el('a', '', label), { href, target: '_blank', rel: 'noreferrer' })
   : label;
@@ -60,7 +56,7 @@ function renderBody(body, record) {
   body.append(el('div', 'actions',
     button('🔊 發音', () => chrome.runtime.sendMessage({ type: 'play', url: english?.audio ?? '', word: record.word })),
     button(record.status === 'known' ? '改回學習中' : '標為已學會', async () => {
-      await updateWord(record.word, (r) => r && { ...r, status: r.status === 'known' ? 'learning' : 'known' });
+      await updateWord(record.word, (r) => r && (r.status === 'known' ? restart(r, Date.now()) : { ...r, status: 'known' }));
       refresh();
     }),
     button('刪除', async () => {
@@ -95,6 +91,10 @@ function render() {
   const count = (test) => words.filter(test).length;
   $('summary').textContent = [`共 ${words.length} 字`, ...EXAMS.map((e) => `${e.label} ${count((r) => r.exams.includes(e.code))}`),
     `已學會 ${count((r) => r.status === 'known')}`].join('，');
+  const due = dueWords(words, mode, Date.now()).length;
+  $('start').hidden = !words.length;
+  $('start').disabled = !due;
+  $('start').textContent = due ? `開始複習（${due}）` : '今天沒有要複習的字';
   const rows = visible().map((r) => row(r, open.has(r.word)));
   const undo = deleted && el('p', '', `已刪除 ${deleted.word} `, button('復原', async () => {
     const record = deleted;
@@ -113,6 +113,18 @@ async function refresh() {
   $('mode').value = mode ?? '';
   render();
 }
+
+async function startReview() {
+  await refresh();
+  const due = dueWords(words, mode, Date.now());
+  if (!due.length) return;
+  $('library').hidden = true;
+  await review($('review'), due);
+  await refresh();
+  $('library').hidden = false;
+  $('start').focus();
+}
+$('start').onclick = startReview;
 
 async function chooseMode(code) {
   await putSetting('exam', code);
