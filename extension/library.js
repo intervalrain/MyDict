@@ -9,7 +9,7 @@ import { loadHant, loadShard } from './lib/shards.js';
 import { EXAMS, examTags } from './lib/exams.js';
 import { button, el } from './lib/dom.js';
 import { applyLook, changeLook } from './lib/look.js';
-import { daysUntil, dueWords, restart } from './lib/schedule.js';
+import { allowMore, daysUntil, limitOf, planToday, restart } from './lib/schedule.js';
 import { SCHEMES, STYLES } from './lib/styles.js';
 import { review } from './review.js';
 
@@ -21,6 +21,8 @@ const link = (href, label) => /^https?:/.test(href)
 let words = [];
 let deleted = null;
 let filter = ''; // the exam code whose words are listed, '' for all
+let limit; // how many words a day, as stored
+let extra; // more words that the user asked for today
 let mode; // an exam code, '' for none, undefined until the user has answered
 
 const byWord = (a, b) => a.word.localeCompare(b.word);
@@ -105,9 +107,12 @@ function row(record, open) {
   return node;
 }
 
+const MORE = 10; // words that can be added after the daily limit
+
 function renderToday() {
   const now = Date.now();
-  const due = dueWords(words, mode, now).length;
+  const { queue, postponed } = planToday(words, { mode, limit, extra }, now);
+  const due = queue.length;
   const known = words.filter((r) => r.status === 'known').length;
   const next = Math.min(...words.map((r) => daysUntil(r, now)));
   let mood = 'done';
@@ -118,7 +123,10 @@ function renderToday() {
     text = '到任何英文網頁雙擊一個字，再按「儲存」。安裝前就開著的網頁要先重新整理。';
   } else if (due) {
     [mood, title] = ['ready', `今天有 ${due} 個字要複習`];
-    text = `學習中 ${words.length - known} 個，已學會 ${known} 個。`;
+    text = `學習中 ${words.length - known} 個，已學會 ${known} 個。${postponed ? `另有 ${postponed} 個字延到明天。` : ''}`;
+  } else if (postponed) {
+    title = '今天的複習完成了';
+    text = `還有 ${postponed} 個字延到明天。`;
   } else if (next < Infinity) {
     const count = words.filter((r) => daysUntil(r, now) === next).length;
     text = `下次複習是${next === 1 ? '明天' : ` ${next} 天後`}，有 ${count} 個字。`;
@@ -126,7 +134,8 @@ function renderToday() {
   $('today-title').textContent = title;
   $('today-text').textContent = text;
   $('today-mascot').dataset.mood = mood;
-  $('start').hidden = !due;
+  $('start').hidden = !due && !postponed;
+  $('start').textContent = due ? '開始複習' : `再多複習 ${Math.min(MORE, postponed)} 張`;
 }
 
 function renderFilters() {
@@ -158,17 +167,23 @@ function render() {
 }
 
 async function refresh() {
-  [words, mode] = await Promise.all([allWords(), getSetting('exam')]);
+  [words, mode, limit, extra] = await Promise.all([allWords(), ...['exam', 'limit', 'extra'].map((key) => getSetting(key))]);
   $('welcome').hidden = mode !== undefined;
   render();
 }
 
 async function startReview() {
   await refresh();
-  const due = dueWords(words, mode, Date.now());
-  if (!due.length) return;
+  const plan = () => planToday(words, { mode, limit, extra }, Date.now());
+  if (!plan().queue.length) {
+    // The daily limit is reached, and the user wants more.
+    extra = allowMore(MORE, plan().done, limit, Date.now());
+    await putSetting('extra', extra);
+  }
+  const { queue } = plan();
+  if (!queue.length) return;
   $('library').hidden = true;
-  await review($('review'), due);
+  await review($('review'), queue);
   await refresh();
   $('library').hidden = false;
   $('start').focus();
@@ -200,6 +215,7 @@ async function openSettings() {
   choices('set-exam', [...EXAMS.map((e) => ({ value: e.code, label: `${e.label} ${e.name}` })), { value: '', label: '不指定' }], mode ?? '', chooseMode);
   choices('set-style', STYLES.map((s) => ({ value: s.id, label: s.label })), look.style, (style) => changeLook({ style }));
   choices('set-scheme', SCHEMES.map((s) => ({ value: s.id, label: s.label })), look.scheme, (scheme) => changeLook({ scheme }));
+  $('set-limit').value = limitOf(limit);
   $('set-style').hidden = STYLES.length < 2;
   $('settings').showModal();
 }
@@ -211,6 +227,12 @@ $('open-settings').onclick = () => {
 $('settings').addEventListener('click', (event) => { if (event.target === $('settings')) $('settings').close(); });
 
 for (const id of ['search', 'status', 'sort']) $(id).addEventListener('input', render);
+$('set-limit').onchange = async ({ target }) => {
+  await putSetting('limit', limitOf(target.valueAsNumber));
+  await refresh();
+  target.value = limitOf(limit);
+};
+
 function download(text, type, name) {
   const url = URL.createObjectURL(new Blob([text], { type }));
   Object.assign(document.createElement('a'), { href: url, download: name }).click();

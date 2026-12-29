@@ -68,6 +68,7 @@ footer { font-size: 13px; margin-top: 28px; }
 .setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0; }
 .setting .actions { flex: none; margin: 0; }
 .setting button { flex: none; }
+#set-limit { width: 96px; }
 #welcome .setting { margin-top: 16px; }
 #paused, #found { background: var(--soft); border: var(--border); border-radius: var(--radius-small); padding: 10px 16px; margin-bottom: 16px; }
 #restore-text:not(:empty) { font-weight: 700; padding: 6px 0; }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { lookupLocal } from '../extension/lib/dictionary.js';
 import { highlight } from '../extension/lib/highlight.js';
-import { answer, dayOf, daysUntil, dueWords, isDue, restart, saveWord } from '../extension/lib/schedule.js';
+import { allowMore, answer, dayOf, daysUntil, dueWords, isDue, limitOf, planToday, restart, saveWord } from '../extension/lib/schedule.js';
 
 const at = (day, hour = 12, minute = 0) => new Date(2026, 11, day, hour, minute).getTime(); // December 2026
 const entry = { word: 'invoice', zh: '發票', exams: 'b' };
@@ -91,4 +91,35 @@ test('a word says in how many days it is reviewed', () => {
   assert.equal(daysUntil({ ...word, review: { step: 5, due: '2027-01-28', answers: [] } }, at(29)), 30);
   assert.equal(daysUntil({ ...word, status: 'known' }, at(29)), Infinity);
   assert.equal(daysUntil({ ...word, review: undefined }, at(28)), 0, 'saved before reviews existed');
+});
+
+const many = (count, exams = 'b') => Array.from({ length: count }, (_, i) => saved(at(1) + i, { word: `w${exams}${i}`, exams }));
+const plan = (records, more, now = at(2)) => planToday(records, { mode: '', ...more }, now);
+
+test('at most 30 words are reviewed a day, unless the limit is changed', () => {
+  assert.equal(plan(many(40)).queue.length, 30);
+  assert.equal(plan(many(40)).postponed, 10);
+  assert.equal(plan(many(40), { limit: 5 }).queue.length, 5);
+  assert.deepEqual([limitOf(undefined), limitOf(1), limitOf(999), limitOf(NaN), limitOf(50)], [30, 5, 200, 30, 50]);
+});
+
+test('a word counts once a day, even when it was forgotten and asked again', () => {
+  let words = many(8);
+  words = words.map((w, i) => (i === 0 ? answer(answer(w, false, at(2)), true, at(2, 13)) : w));
+  const { queue, done, postponed } = plan(words, { limit: 5 }, at(2, 14));
+  assert.deepEqual([done, queue.length, postponed], [1, 4, 3]);
+});
+
+test('postponed words can be added in tens, and wait for the next day otherwise', () => {
+  const words = many(45).map((w, i) => (i < 30 ? answer(w, true, at(2)) : w));
+  const before = plan(words, {}, at(2, 13));
+  assert.deepEqual([before.queue.length, before.postponed], [0, 15]);
+  const extra = allowMore(10, before.done, undefined, at(2, 13));
+  assert.deepEqual([plan(words, { extra }, at(2, 13)).queue.length, plan(words, { extra }, at(2, 13)).postponed], [10, 5]);
+  assert.equal(plan(many(45), { extra }, at(3)).queue.length, 30, 'extra words are for that day only');
+});
+
+test('words of the exam mode come first within the limit', () => {
+  const { queue } = plan([...many(5, 't'), ...many(5, 'b')], { mode: 'b', limit: 5 });
+  assert.ok(queue.every((w) => w.exams === 'b'));
 });
