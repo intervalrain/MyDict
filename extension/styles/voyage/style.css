@@ -1,0 +1,19 @@
+@import "/fonts/fonts.css";
+:root {
+  --page: light-dark(#f1e3c3, #131d2b); --card: light-dark(#fcf5e2, #1d2b3e); --text: light-dark(#33261a, #f3e8cf);
+  --muted: light-dark(#65513b, #bdb79f); --line: light-dark(#a98450, #6f6243); --soft: light-dark(#ecdcb4, #2c3d54);
+  --accent: light-dark(#7f3318, #f0c465); --on-accent: light-dark(#ffffff, #2b1f08);
+  --hero: light-dark(#1f3a5f, #1a3352); --on-hero: #fff8ea; --action: #f2c14e; --on-action: #33261a;
+  --mark: light-dark(#f7d27a, #6a4f16);
+  --font: "Comic Mono", "WenKai Mono", monospace; --font-word: var(--font); --font-phonetic: "WenKai Mono", monospace;
+  --radius: 6px; --radius-small: 5px; --border: 3px double var(--line); --turn: unroll .5s ease-out;
+  --review-mascot: flex;
+  --hero-art: linear-gradient(90deg, var(--hero) 40%, transparent 70%), url(/styles/voyage/chart.svg) right bottom / cover no-repeat;
+  /* Full paths: a relative one would be looked up next to library.css, which uses it. */
+  --mascot-ready: url(/styles/voyage/ready.svg); --mascot-done: url(/styles/voyage/done.svg); --mascot-empty: url(/styles/voyage/empty.svg); --mascot-remembered: url(/styles/voyage/remembered.svg); --mascot-forgotten: url(/styles/voyage/forgotten.svg);
+}
+.mascot { animation: sail 4s ease-in-out infinite; }
+.mascot[data-mood=remembered] { animation: flap .4s ease-out 2; }
+@keyframes unroll { from { clip-path: inset(0 48%); } to { clip-path: inset(0); } }
+@keyframes sail { 25% { transform: rotate(-3deg) translateY(2px); } 75% { transform: rotate(3deg) translateY(-3px); } }
+@keyframes flap { 50% { transform: translateY(-12px); } }
