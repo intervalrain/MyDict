@@ -1,5 +1,7 @@
 /** The content of a backup file: making, checking and merging it. */
 
+import { limitOf } from './schedule.js';
+
 const FORMAT = 1;
 export const FILE_NAME = 'vocabmon-backup.json';
 
@@ -41,6 +43,7 @@ export function readBackup(text) {
     settings: {
       exam: ['', 'b', 't', 'i'].includes(settings.exam) ? settings.exam : undefined,
       look: isObject(settings.look) ? settings.look : undefined,
+      limit: Number.isInteger(settings.limit) ? limitOf(settings.limit) : undefined,
     },
     // Web answers can be fetched again, so a damaged one is no reason to refuse the file.
     entries: data.entries.map((e) => ({ ...e, online: isOnline(e.online) ? e.online : null })),

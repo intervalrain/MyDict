@@ -51,3 +51,23 @@ export function dueWords(records, mode, now) {
   return records.filter((r) => isDue(r, now)).sort((a, b) =>
     other(a) - other(b) || reviewOf(a).due.localeCompare(reviewOf(b).due) || a.savedAt - b.savedAt);
 }
+
+export const LIMIT = { min: 5, max: 200, standard: 30 };
+export const limitOf = (stored) => (Number.isInteger(stored) ? Math.min(LIMIT.max, Math.max(LIMIT.min, stored)) : LIMIT.standard);
+
+/**
+ * What to review today. At most `limit` different words a day, plus the `extra` ones that the user
+ * asked for on that day. Returns the `queue`, how many words are `postponed`, and how many are `done`.
+ */
+export function planToday(records, { mode, limit, extra }, now) {
+  const today = dayOf(now);
+  // Answers are in the order of time. A word counts once, however often it was asked.
+  const done = records.filter((r) => r.review?.answers.length && dayOf(r.review.answers.at(-1).at) === today).length;
+  const due = dueWords(records, mode, now);
+  const allowed = limitOf(limit) + (extra?.day === today ? extra.count : 0);
+  const queue = due.slice(0, Math.max(0, allowed - done));
+  return { queue, postponed: due.length - queue.length, done };
+}
+
+/** The setting that allows `count` more words today, whatever was allowed before. */
+export const allowMore = (count, done, limit, now) => ({ day: dayOf(now), count: Math.max(0, done + count - limitOf(limit)) });

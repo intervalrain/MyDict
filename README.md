@@ -27,7 +27,7 @@ Choose a style that you like: plain icons for the office, or a character that ke
 - **Card**: Traditional Chinese meaning, phonetics, pronunciation, English definitions and example sentences. For an inflected form such as `invoices`, one button opens the base form.
 - **You choose what to save**: nothing is recorded until you press Save (儲存). The sentence and the page address are saved with the word.
 - **Exam mode**: choose TOEIC, TOEFL or IELTS, and the tag of that exam comes first and stands out. Your other words always stay in the library, which can be filtered by exam.
-- **Flashcards**: a new word is asked on the next day. Each time you remember it, it returns later: after 1, 3, 7, 14 and 30 days. A forgotten word is asked again in the same review and on the next day. Everything works with the keyboard.
+- **Flashcards**: a new word is asked on the next day. Each time you remember it, it returns later: after 1, 3, 7, 14 and 30 days. A forgotten word is asked again in the same review and on the next day. At most 30 words a day, or as many as you set, and the extension's icon shows how many are left. Everything works with the keyboard.
 - **Library**: click the extension's icon. It shows how many words to review today and when each word returns. Search, sort, mark as learned, and delete with undo.
 - **Settings**: change the exam, choose one of eight styles (Simple, a plain Office one, Animals, Age of Sail, two Hand-drawn and two Taiwanese ones) and light or dark, and export to CSV, which Anki can import.
 - **Backup**: choose a folder in the settings, and a backup file there is updated whenever you save or review. Restoring adds and combines words, and never deletes one.

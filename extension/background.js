@@ -1,10 +1,10 @@
 import { lookupLocal, lookupOnline } from './lib/dictionary.js';
 import { backUp } from './lib/backup-file.js';
-import { getCache, getSetting, getWord, onChange, putCache, updateWord } from './lib/db.js';
+import { allWords, getCache, getSetting, getWord, onChange, putCache, updateWord } from './lib/db.js';
 import { needsHant, withHant } from './lib/hant.js';
 import { loadHant, loadShard } from './lib/shards.js';
 import { examTags } from './lib/exams.js';
-import { saveWord } from './lib/schedule.js';
+import { dayOf, planToday, saveWord } from './lib/schedule.js';
 import { cardVariables, lookOf } from './lib/styles.js';
 import { pickVoice } from './lib/voice.js';
 
@@ -18,7 +18,27 @@ function backUpSoon() {
     chrome.runtime.sendMessage({ target: 'library' }).catch(() => {});
   }, 1000);
 }
-onChange(backUpSoon);
+
+/** Show on the icon how many cards are left today. */
+async function updateBadge() {
+  const now = Date.now();
+  const [words, mode, limit, extra] = await Promise.all([allWords(), ...['exam', 'limit', 'extra'].map((key) => getSetting(key))]);
+  const left = planToday(words, { mode, limit, extra }, now).queue.length;
+  await chrome.action.setBadgeText({ text: left ? String(left) : '' });
+  // Wake up when the next day starts, for the words that become due.
+  await chrome.alarms.create('day', { when: new Date(`${dayOf(now, 1)}T00:00:01`).getTime() });
+}
+chrome.action.setBadgeBackgroundColor({ color: '#ffcb3d' });
+chrome.action.setBadgeTextColor({ color: '#1b2540' });
+chrome.alarms.onAlarm.addListener(updateBadge);
+chrome.runtime.onStartup.addListener(updateBadge);
+chrome.runtime.onInstalled.addListener(updateBadge);
+
+function afterChange() {
+  backUpSoon();
+  updateBadge();
+}
+onChange(afterChange);
 
 // One request per word at a time, shared by the card, saving and the library.
 const inFlight = new Map();
@@ -94,7 +114,7 @@ const handlers = {
   play: ({ url, word }) => play(url, word),
   library: () => openLibrary(),
   // The library page may be closed right after a change, so the file is written here.
-  changed: () => backUpSoon(),
+  changed: () => afterChange(),
 };
 
 chrome.runtime.onMessage.addListener((message, _sender, respond) => {
