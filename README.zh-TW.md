@@ -113,6 +113,7 @@ python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 | 例句 | [Tatoeba](https://tatoeba.org)，轉為繁體 | CC BY 2.0 FR |
 | 簡轉繁對照表 | [OpenCC](https://github.com/BYVoid/OpenCC) | Apache 2.0 |
 | 字型 | [霞鶩文楷 Mono TC](https://github.com/lxgw/LxgwWenkaiTC)（裁切版） | OFL 1.1 |
+| 圖案中的韓文字 | [Black Han Sans](https://github.com/zesstype/Black-Han-Sans)（轉為外框） | OFL 1.1 |
 | 字型 | [Comic Mono](https://github.com/dtinth/comic-mono-font)（裁切版） | MIT |
 
 多益字表約 1,250 字，不含最基本的 2,800 字，所以很常見的字不會標記。這些字表都不是官方字表。TOEIC 與 TOEFL 是 ETS 的註冊商標，IELTS 是其所有者的商標，本專案未經上述單位認可或核准。

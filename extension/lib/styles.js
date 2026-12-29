@@ -51,20 +51,23 @@ export const STYLES = [
   {
     id: 'voyage',
     label: '大航海',
-    card: { bg: ['#fcf5e2', '#1d2b3e'], text: ['#33261a', '#f3e8cf'], muted: ['#65513b', '#bdb79f'], line: ['#a98450', '#6f6243'], accent: ['#7f3318', '#f0c465'], soft: ['#ecdcb4', '#2c3d54'] },
-    shape: { width: '3px', radius: '6px' },
+    card: { bg: ['#fbf3df', '#2a1d13'], text: ['#2b1a0f', '#f0dfbd'], muted: ['#5c4126', '#c4a87c'], line: ['#8a6236', '#6e4e2c'], accent: ['#8a1c14', '#f0b94a'], soft: ['#e6cf9f', '#3d2a1a'] },
+    shape: { width: '2px', radius: '3px' },
+    words: { ready: '揚起船帆，出發尋寶', remembered: '找到寶藏了！', forgotten: '起風浪了，待會再闖一次' },
   },
   {
     id: 'cyber',
     label: '賽博龐克',
-    card: { bg: ['#fbfaff', '#171230'], text: ['#1b1538', '#eae6ff'], muted: ['#5b5480', '#a99fd6'], line: ['#6a5cff', '#4a3fa8'], accent: ['#4a34d6', '#3fe9ff'], soft: ['#dfdaff', '#2a2152'] },
-    shape: { width: '1.5px', radius: '4px' },
+    card: { bg: ['#0f1020', '#0f1020'], text: ['#dfe6ff', '#dfe6ff'], muted: ['#8f9bc4', '#8f9bc4'], line: ['#2c3560', '#2c3560'], accent: ['#19e3ff', '#19e3ff'], soft: ['#1a1c36', '#1a1c36'] },
+    shape: { width: '1px', radius: '0px' },
+    words: { ready: '連線中，讀取記憶', remembered: '記憶寫入完成', forgotten: '訊號中斷，稍後重新連線' },
   },
   {
     id: 'kpop',
     label: 'K-pop',
-    card: { bg: ['#ffffff', '#301e39'], text: ['#40204a', '#fbeaf6'], muted: ['#765680', '#d0b3d2'], line: ['#f0b3da', '#6d4579'], accent: ['#a3237f', '#ffa6dc'], soft: ['#fde4f3', '#4a2b55'] },
-    shape: { width: '2px', radius: '18px' },
+    card: { bg: ['#ffffff', '#1c1528'], text: ['#16111f', '#f6f0fb'], muted: ['#625a70', '#b5a9c6'], line: ['#d5cedf', '#43355a'], accent: ['#b80f68', '#ff8fc8'], soft: ['#f5e4f0', '#332145'] },
+    shape: { width: '1.5px', radius: '10px' },
+    words: { ready: '화이팅！準備上台', remembered: '최고！記住了', forgotten: '괜찮아，沒關係，等一下再來一次' },
   },
 ];
 
