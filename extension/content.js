@@ -9,6 +9,7 @@
     .word { font-size: 20px; font-weight: 700; }
     .muted { color: #5d6878; font-size: 13px; }
     .badge { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 9px; background: #e3edff; color: #1c4fa8; }
+    .badge.current { background: #1c4fa8; color: #fff; }
     .zh { white-space: pre-line; margin: 8px 0; }
     .section { border-top: 1px solid #e6e9ee; padding-top: 8px; margin-top: 8px; }
     .section p { margin: 0 0 6px; }
@@ -19,7 +20,7 @@
     .actions { display: flex; gap: 8px; margin-top: 10px; }
     @media (prefers-color-scheme: dark) {
       .card { background: #1e232b; color: #e8ebf0; border-color: #3a424e; }
-      .muted { color: #a4afbd; } .badge { background: #26406e; color: #cfe0ff; }
+      .muted { color: #a4afbd; } .badge { background: #26406e; color: #cfe0ff; } .badge.current { background: #cfe0ff; color: #14284d; }
       .section { border-color: #3a424e; } button { border-color: #4a5462; }
       .save:disabled { color: #7fd0a3; border-color: #7fd0a3; }
     }`;
@@ -112,8 +113,7 @@
       let audio = '';
       speak.onclick = () => send({ type: 'play', url: audio, word: entry.word }).catch(() => {});
       head.append(el('span', 'word', entry.word), phonetic, speak);
-      if (entry.exams.includes('b')) head.append(el('span', 'badge', '多益'));
-      if (entry.exams.includes('t')) head.append(el('span', 'badge', '托福'));
+      for (const tag of entry.tags) head.append(el('span', tag.current ? 'badge current' : 'badge', tag.label));
 
       const zh = el('div', 'zh', entry.zh || '內建字典沒有這個字的中文。');
       const more = el('div', 'section');

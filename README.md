@@ -6,7 +6,7 @@ English | [繁體中文](README.zh-TW.md)
 [![Latest release](https://img.shields.io/github/v/release/intervalrain/MyDict)](https://github.com/intervalrain/MyDict/releases/latest)
 [![License](https://img.shields.io/github/license/intervalrain/MyDict)](LICENSE)
 
-A Chrome and Edge extension for Chinese-speaking English learners: double-click a word on any page to see what it means, and save the ones you want to learn. TOEIC and TOEFL words are marked.
+A Chrome and Edge extension for Chinese-speaking English learners: double-click a word on any page to see what it means, and save the ones you want to learn. TOEIC, TOEFL and IELTS words are marked.
 
 ![The card of a word](docs/card.png)
 
@@ -18,7 +18,7 @@ Saved words go to your own library, with the sentence you found them in:
 
 - **Card**: Traditional Chinese meaning, phonetics, pronunciation, English definitions and example sentences. For an inflected form such as `invoices`, one button opens the base form.
 - **You choose what to save**: nothing is recorded until you press Save (儲存). The sentence and the page address are saved with the word.
-- **TOEIC and TOEFL**: words are tagged, and the library can be filtered by exam.
+- **Exam mode**: choose TOEIC, TOEFL or IELTS, and the tag of that exam comes first and stands out. Your other words always stay in the library, which can be filtered by exam.
 - **Library**: click the extension's icon. Search, sort, mark as learned, delete with undo, and export to CSV, which Anki can import.
 
 The interface is in Traditional Chinese.
@@ -46,7 +46,9 @@ extension/background.js       lookups, cache, saving, pronunciation
 extension/library.html        the word library page
 extension/offscreen.js        plays audio, because pages may block it
 extension/lib/dictionary.js   bundled dictionary and web sources
-extension/lib/db.js           IndexedDB: saved words and cached answers
+extension/lib/db.js           IndexedDB: one library per language, cached answers, settings
+extension/lib/migrate.js      brings words of older versions up to date
+extension/lib/exams.js        the exams and their tags
 extension/lib/csv.js          CSV export
 extension/data/               dictionary files a.json to z.json
 scripts/build_data.py         builds extension/data from ECDICT and the TOEIC list
@@ -77,9 +79,9 @@ The code is under the [MIT License](LICENSE). The dictionary files in `extension
 
 | Content | Source | License |
 | --- | --- | --- |
-| Chinese meanings, phonetics, TOEFL tags | [ECDICT](https://github.com/skywind3000/ECDICT), converted to Traditional Chinese | MIT |
+| Chinese meanings, phonetics, TOEFL and IELTS tags | [ECDICT](https://github.com/skywind3000/ECDICT), converted to Traditional Chinese | MIT |
 | TOEIC tags | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list), Browne, C. & Culligan, B. | CC BY-SA 4.0 |
 | English definitions, pronunciation | [Free Dictionary API](https://dictionaryapi.dev), from Wiktionary | CC BY-SA |
 | Example sentences | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
 
-The TOEIC list holds about 1,250 words beyond the 2,800 most basic ones, so very common words are not tagged. Neither list is an official ETS list. TOEIC and TOEFL are registered trademarks of ETS. This project is not endorsed or approved by ETS.
+The TOEIC list holds about 1,250 words beyond the 2,800 most basic ones, so very common words are not tagged. None of the lists is official. TOEIC and TOEFL are registered trademarks of ETS, and IELTS is a trademark of its owners. This project is not endorsed or approved by any of them.

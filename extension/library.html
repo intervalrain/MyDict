@@ -8,11 +8,20 @@
 <header>
   <h1>我的字庫</h1>
   <p id="summary"></p>
+  <label id="mode-label" hidden>準備考試
+    <select id="mode"><option value="">不指定</option></select>
+  </label>
 </header>
+<section id="welcome" aria-labelledby="welcome-title" hidden>
+  <h2 id="welcome-title">你在準備什麼考試？</h2>
+  <p>這個考試的單字會優先並突顯，其他單字也都會保留。之後可以隨時切換。</p>
+  <div id="choices" class="actions"></div>
+  <p class="muted">怎麼存單字：在任何英文網頁<strong>雙擊單字</strong>，再按小卡片上的<strong>「儲存」</strong>。安裝前就開著的網頁要先重新整理。</p>
+</section>
 <div class="tools">
   <input id="search" type="search" placeholder="搜尋單字或中文" aria-label="搜尋單字或中文">
   <select id="exam" aria-label="考試">
-    <option value="">全部單字</option><option value="b">多益 TOEIC</option><option value="t">托福 TOEFL</option>
+    <option value="">全部單字</option>
   </select>
   <select id="status" aria-label="學習狀態">
     <option value="">全部狀態</option><option value="learning">學習中</option><option value="known">已學會</option>
@@ -25,7 +34,7 @@
 <main id="list"></main>
 <footer>
   中文詞意：ECDICT（MIT）。英文解釋與發音：Free Dictionary API／Wiktionary（CC BY-SA）。例句：Tatoeba（CC BY）。<br>
-  多益字表：TOEIC Service List, Browne, C. &amp; Culligan, B.（CC BY-SA 4.0）。托福標記來自 ECDICT。皆非 ETS 官方字表。
+  多益字表：TOEIC Service List, Browne, C. &amp; Culligan, B.（CC BY-SA 4.0）。托福與雅思標記來自 ECDICT。皆非官方字表。
 </footer>
 <script type="module" src="library.js"></script>
 </html>
