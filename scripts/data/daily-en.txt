@@ -1,0 +1,256 @@
+# Tatoeba id | sentence | translation
+1371776 | By chance, I met my professor at a restaurant last night. | 昨晚我在餐廳巧遇我的教授。 | chance
+275933 | The bargain sale will run for three days, beginning today. | 這場特賣從今天開始，為期三天。 | bargain
+2202397 | Regardless of whether you come tomorrow or not, let me know. | 不管你明天來不來，都請告訴我。 | regardless
+3856445 | The company welcomes feedback from consumers who use their products. | 公司歡迎使用產品的消費者提供意見。 | feedback
+51898 | A considerable amount of time and effort have been spent already. | 已經花費了相當多的時間和精力。 | amount
+1008018 | You can't buy this medicine without a prescription. | 這種藥沒有處方箋是買不到的。 | prescription
+17846 | With your approval, I would like to offer him the job. | 如果您同意, 我想給他這份工作。 | approval
+72520 | There is no admission fee for children under five. | 五歲以下的兒童免費入場。 | admission
+274355 | On gift-giving occasions, people generally avoid giving money, but there are exceptions. | 人們送禮通常都不會送錢，但是也會有例外的情況。 | occasions
+6608778 | Peanut allergy is the most common of food allergies. | 花生過敏是最常見的食物過敏。 | allergy
+285641 | His music and words appeal to young people. | 他的音樂和歌詞很吸引年輕人。 | appeal
+324753 | All subscriptions must be paid before the end of this year. | 所有訂閱費用必須在今年年底前付清。 | subscriptions
+13139599 | The Himalayas are a mountain range located on the Asian continent. | 喜馬拉雅山脈是位於亞洲大陸的山脈。 | located
+328142 | Does the applicant have suitable abilities to carry out the job? | 這位應徵者有能力勝任這份工作嗎？ | applicant
+298499 | He cannot afford to buy a car, much less a house. | 他買不起一輛汽車，更不要說一套房子了。 | afford
+8490481 | Omit this word in your sentence because it's not necessary. | 把你句子中的這個詞去掉，因為它是多餘的。 | omit
+71037 | I would like you to assist me with my gardening. | 我想請你幫我整理花園。 | assist
+10556777 | The laptop provides cutting-edge technology at an affordable price. | 這款筆記型電腦以實惠的價格提供尖端技術。 | affordable
+11046508 | It'll rain tomorrow, so I won't be going out. | 明天會下雨，所以我不會出門。 | going
+5073894 | Do you give your consent to the operation? | 你是否同意手術？ | consent
+2818118 | The cells have the capacity to convert food into energy. | 細胞具有將食物轉化為能量的能力。 | convert
+792696 | A tsunami is coming, so please be on the alert. | 海嘯要來了，請提高警覺。 | alert
+2367634 | I decided to take the opportunity to go and visit him. | 我決定趁這個機會去拜訪他。 | opportunity
+318489 | I will notify you of the arrival of the goods. | 貨物送達時，我會通知您。 | notify
+15884 | I took it for granted that you were on my side. | 我理所當然認為你會站在我這邊。 | granted
+2347756 | It's necessary that we all work together to complete this assignment. | 我們必須一起合作，完成這項作業。 | assignment
+19634 | All of a sudden, three dogs appeared in front of us. | 突然間，三隻狗出現在我們面前。 | appeared
+11461347 | I lost my receipt and had to call customer service at both IKEA and the bank. | 我弄丟了收據，只好打電話給 IKEA 和銀行的客服。 | receipt
+26748 | Owing to the rain, the athletic meeting was put off. | 運動會因為下雨而延後了。 | owing
+13190409 | A good warranty would make me feel better. | 優質的保固能讓我安心。 | warranty
+287282 | His daily behavior is not consistent with his principles. | 他平常的行為和他的原則不一致。 | consistent
+5924925 | Can I get a refund for this train ticket? | 這張火車票可以退費嗎？ | refund
+269893 | If someone irritates you, it is best not to react immediately. | 如果有人激怒你，最好不要馬上做出反應。 | react
+13559588 | The living room is adjacent to the dining room. | 客廳緊鄰著餐廳。 | adjacent
+10351749 | Six people applied for this job, but none of them was accepted. | 有六個人應徵這份工作，但沒有一個被錄取。 | applied
+1728446 | Is it true that you authorized the driver to take the car home? | 你真的授權司機把車開回家嗎？ | authorized
+278076 | After a long argument, I finally persuaded her to go camping. | 爭論了很久之後，我終於說服她去露營。 | persuaded
+315889 | She goes to the dentist regularly, so she seldom gets toothache. | 她定期去看牙醫，因此很少牙疼。 | seldom
+243405 | We take great pleasure in meeting all of you this evening. | 我們很高興今晚能見到大家。 | pleasure
+325772 | A cooking course should be mandatory in schools. | 烹飪課程應該作為學校的必修課。 | mandatory
+22140 | All of you are familiar with the truth of the story. | 你們都知道這件事的真相。 | familiar
+13990014 | Prominent figures in the literary world gathered together last night. | 文學界的知名人士昨晚齊聚一堂。 | prominent
+11874971 | The bat's diet consists mainly of insects and fruit. | 蝙蝠的食物主要包括昆蟲和水果。 | consists
+775729 | It's clear that there's a rather strong disagreement between the two. | 很明顯的是這兩者之間有很強烈的分歧。 | disagreement
+2315261 | I don't have a lot of options. | 我沒有太多選擇。 | options
+13803770 | Don't flip-flop the addresses of the sender and recipient! | 不要把寄件人和收件人的地址寫反了！ | recipient
+1422694 | We'll get a phone call from him tonight for sure. | 今晚我們肯定會接到他的電話。 | call
+15828 | You must compensate him for the money he lost. | 你必須賠償他損失的錢。 | compensate
+5041750 | It doesn't seem very fair to treat him like this. | 這樣對待他似乎不太公平。 | treat
+7785209 | Even though she is dieting, the chocolate cake still tempts her. | 雖然她節食, 巧克力蛋糕仍然誘惑著她。 | tempts
+11277837 | Please tell me in complete detail what occurred, when and where. | 請詳細告訴我發生了什麼事，以及時間和地點。 | occurred
+45029 | The results of the research were quite satisfactory. | 研究結果相當令人滿意。 | satisfactory
+1477255 | If necessary, I have no objection to paying a special fee. | 如果有必要，我不反對支付額外費用。 | paying
+243199 | It's convenient for me to see you at ten tonight. | 今晚十點跟你見面，對我來說很方便。 | convenient
+1450037 | This year's fashions are completely different from last year's. | 今年的流行和去年完全不同。 | different
+27585 | Hard work and dedication will bring you success. | 努力和投入會帶給你成功。 | dedication
+1542254 | The train tickets can be ordered online in a few days. | 再過幾天就可以在網路上訂火車票了。 | ordered
+7816806 | Please say hello to your family on my behalf. | 請代我向你的家人問好。 | behalf
+7772364 | Even though the distance between us is great, we still communicate. | 雖然我們相隔很遠，但仍然保持聯絡。 | communicate
+456545 | On the contrary, I've never said such a thing. | 正好相反，我從來沒說過那種話。 | contrary
+1318642 | I never expected to meet her in a place like that. | 我從沒想過會在那種地方遇見她。 | place
+11277826 | I know staying up overnight is bad for the body. | 我知道熬夜對身體不好。 | overnight
+13997386 | An increase in customer complaints may indicate that business is declining. | 顧客投訴量增加，可能代表生意正在走下坡。 | complaints
+6751075 | Under the teacher's guidance, I took big strides with my studies. | 在老師的指導下，我的學業有了很大的進步。 | guidance
+13064256 | Can you give an example to explain what you mean? | 你能舉個例子說明你的意思嗎？ | example
+9414998 | What shocked us greatly was his sudden resignation. | 最讓我們震驚的是他突然辭職。 | resignation
+294600 | He called in to say he could not attend the meeting. | 他打電話來說不能參加會議。 | attend
+20611 | The importation of rare wild animals to this country is strictly prohibited. | 該國嚴禁進口稀有野生動物。 | prohibited
+1477102 | The board unanimously decided to appoint her as CEO. | 董事會一致決定任命她為執行長。 | appoint
+1371800 | Although she grew up in Japan, she still speaks fluent English. | 儘管她在日本長大，她說一口流利的英語。 | fluent
+2267166 | I'll expect you tomorrow unless you let me know otherwise. | 除非你另外通知我，否則我明天等你來。 | otherwise
+274962 | Delegates from many countries participated in the conference. | 許多國家的代表出席了會議。 | delegates
+25399 | I came to this country for the purpose of studying music. | 我來這個國家的目的是學習音樂。 | purpose
+13462575 | Wow, I can't believe they actually met the deadline for once. | 哇，真不敢相信他們這次居然真的趕上截止日期了。 | deadline
+307581 | They conducted a series of experiments under zero gravity. | 他們在無重力狀態下進行了一連串的實驗。 | conducted
+10626043 | I don't know why the meeting was postponed, either. | 我也不知道會議為什麼延期。 | postponed
+803918 | This case might not get resolved for a while. | 這個案件可能一時之間還無法解決。 | resolved
+278834 | With the weather getting worse, the departure was put off. | 由於天氣變差，出發延遲了。 | departure
+11290618 | I actually don't have an obligation to help you. | 我並沒有義務幫助你。 | obligation
+44552 | The cat was scared by an unfamiliar noise. | 貓被沒聽過的噪音驚嚇到了。 | unfamiliar
+35675 | I am grateful to you for inviting me to the party. | 謝謝你邀請我參加派對。 | grateful
+286044 | His words convey nothing at all to me. | 他的話對我來說沒有任何意義。 | convey
+611375 | We want natural-sounding translations, not word-for-word direct translations. | 我們要的是讀起來自然的翻譯，而不是逐字直譯。 | direct
+323554 | The hard work was worthwhile because I passed the exam. | 努力是值得的，因為我通過了考試。 | worthwhile
+314710 | She is firmly determined to own a store of her own. | 她下定決心要擁有一家自己的店。 | determined
+7770449 | From a distance, this stone resembles a person's face. | 從遠處看，這塊石頭很像人的臉。 | resembles
+2149905 | He asked me questions similar to those asked by many others. | 他問我的問題，跟其他許多人問的很像。 | similar
+4753791 | I will try not to interrupt you while you are studying. | 你念書的時候，我會盡量不打擾你。 | interrupt
+887052 | She couldn't convince him to write a song for her. | 她沒能說服他為她寫首歌。 | convince
+8249432 | I am not as optimistic as you are. | 我沒有你那麼樂觀。 | optimistic
+10263479 | With the arrival of winter, leaves fall from the trees. | 隨著冬天到來，樹葉紛紛飄落。 | arrival
+624974 | If anybody is still absent, please send their names to me. | 如果還有人缺席，請把他們的名字傳給我。 | absent
+54492 | I am not quite sure if we can meet your requirements. | 我不太確定我們能不能符合您的要求。 | requirements
+252456 | I can't absorb all of the lesson in an hour. | 我沒辦法在一小時內吸收整堂課的內容。 | absorb
+13859613 | I'll type up my notes after the meeting is over. | 會議結束後，我會把筆記打成文件。 | notes
+4736827 | A lot of our mistakes come from a lack of patience. | 我們的許多錯誤都來自缺乏耐心。 | patience
+18439 | Some people do not like to deposit their money in banks. | 有些人不喜歡把錢存銀行。 | deposit
+25795 | We felt relieved when we saw a light in the distance. | 看到遠處的燈光時，我們鬆了一口氣。 | relieved
+319390 | Dad said he'd be promoted to section manager next year. | 爸爸說他明年會升為部門經理。 | promoted
+17650 | It is imperative for you to act at once. | 你必須馬上行動。 | imperative
+45866 | The babies are taken care of by volunteers. | 這些嬰兒由志工照顧。 | volunteers
+275313 | The longer we waited, the more impatient we became. | 我們越等越不耐煩。 | impatient
+64481 | The date of the festival coincides with that of the exam. | 節慶的日期剛好和考試同一天。 | coincides
+53412 | After some hesitation, he laid the book on the desk. | 猶豫了片刻之後，他把書放在了桌子上。 | hesitation
+2000856 | He's very honest, so we can rely on him. | 他非常誠實，所以我們可以依賴他。 | rely
+471347 | To the best of my knowledge, the rumor is not true. | 據我所知，這個謠言不是真的。 | rumor
+1172621 | I'm not in agreement with your methods at all. | 我完全不贊同你的方法。 | agreement
+13990655 | There is a shortage of good construction timber right now. | 現在正缺良好的建築木材。 | shortage
+530552 | You shouldn't read other people's private letters without permission. | 未經允許，你不應該看別人的私人信件。 | permission
+283299 | If he were a little younger, he would be eligible for the post. | 如果他再年輕一點，就符合這個職位的資格了。 | eligible
+1102506 | I'm sorry, I have to respond to the messages. | 不好意思，我得回覆這些訊息。 | respond
+13199883 | Playing games all night is very harmful to your health. | 通宵玩遊戲很傷身體的。 | harmful
+2368808 | I would like to place particular emphasis on this point. | 我想特別強調這一點。 | emphasis
+13556982 | The blizzard has already had a severe impact on the economy. | 這場暴風雪已經對經濟造成嚴重的衝擊。 | impact
+1616603 | His failure to observe traffic regulations resulted in a serious accident. | 他沒有遵守交通規則，結果造成嚴重的事故。 | resulted
+7795830 | My parents teach me to abide by my promises. | 父母教育我要遵守承諾。 | abide
+296694 | As soon as he sat down, he picked up the telephone. | 他一坐下就拿起電話。 | picked
+2275445 | This kind of mistake is easy to overlook. | 這種錯誤很容易被人忽視。 | overlook
+483621 | You need to attach your photo to the application form. | 你需要在申請表上附上照片。 | attach
+21338 | This is a store that caters specially to students. | 這是一家專門為學生提供服務的商店。 | caters
+9419226 | You should interact with the local culture more, to better understand some traditions. | 你應該多接觸當地文化，才能更了解一些傳統。 | interact
+7834137 | Concerning the content below, I want to verify two things. | 關於下面的內容，我想確認兩件事情。 | verify
+247112 | He was very angry with me when I forgot the appointment. | 我忘記約會時，他非常生氣。 | appointment
+13587244 | He donated a large pile of items to the museum. | 他將一大堆東西捐贈給博物館。 | donated
+3544989 | The Red Cross constantly supplies food to the disaster areas. | 紅十字會持續供應食物給災區。 | supplies
+69132 | You have no right to interfere in other people's affairs. | 你沒有干涉他人事務的權力。 | interfere
+13559593 | That piece of furniture is not suitable for the living room. | 那件傢俱不適合擺在客廳。 | suitable
+323740 | Don't read under insufficient light, for it is bad for your eyes. | 不要在光線不足的地方看書，那對眼睛不好。 | insufficient
+277037 | His intelligence and experience enabled him to deal with the trouble. | 他的智慧和經驗讓他能夠處理這個麻煩。 | enabled
+6276633 | I need a week to adjust to the time difference. | 我需要一個星期來調整時差。 | adjust
+10333300 | I know I'm right, but you're entitled to your opinion. | 我知道我是對的，但你有權表達自己的意見。 | entitled
+295441 | He could not go on a trip for lack of money. | 他因為缺錢而無法去旅行。 | lack
+13151218 | I'll keep the meeting notes to review them before the next session. | 我會保留會議筆記，在下次開會前複習。 | review
+1590864 | I can't turn it on, because the switch is broken. | 我打不開它，因為開關壞了。 | broken
+323866 | The problem is how we cope with the present difficulties. | 問題是我們如何應付目前的困難。 | cope
+39202 | Television has the advantage of providing sports fans with greater convenience. | 電視的優點是為體育迷提供更大的便利。 | providing
+2537296 | The weather report says we'll get three inches of snow. | 天氣預報說會下三英寸的雪。 | report
+308785 | She has many faults, but I trust her none the less. | 她有很多缺點，但我還是信任她。 | faults
+250428 | In my opinion, it would be difficult to solve this problem. | 在我看來，這個問題很難解決。 | opinion
+23689 | In case the shipment is delayed, we have special delay insurance. | 萬一貨物延誤，我們有特別的延誤保險。 | delayed
+270269 | Man has a great capacity to adapt to environmental changes. | 人類適應環境變化的能力很強。 | capacity
+13548067 | The track and field meet was canceled due to rain. | 田徑運動會因雨取消了。 | track
+10276486 | He promised me he will get here by five o'clock. | 他答應我五點前會到這裡。 | get
+4736773 | If you use this modern equipment, it will save a lot of manpower. | 如果使用這種現代化設備，可以節省很多人力。 | equipment
+455807 | I would like to exchange this shirt that I bought yesterday. | 我想換掉昨天買的這件襯衫。 | exchange
+300389 | He wore a mask so that no one could recognize him. | 他戴著面具，好讓別人認不出他。 | recognize
+11744087 | Carlos is an employee who is committed to providing excellent customer service. | 卡洛斯是一位致力於提供優質客服業務的員工。 | committed
+13906379 | You can see the city view clearly from the office window. | 從辦公室的窗戶可以清楚看到城市的景色。 | view
+1183505 | This company and I have signed a contract of three years. | 我和這家公司簽了三年的合約。 | contract
+2898137 | They will not accept any excuses for not joining the meeting. | 他們不接受任何不參加會議的藉口。 | joining
+2163178 | The teacher demonstrated the idea with an experiment. | 老師用實驗說明了這個概念。 | demonstrated
+10540293 | Saving energy can reduce the emission of greenhouse gases into the atmosphere. | 節約能源可以減少溫室氣體排放到大氣中。 | reduce
+1477304 | Unless there is reliable evidence for it, we should not believe anything. | 除非有可靠的證據，否則我們不應該相信任何事。 | evidence
+276591 | None of us thought he was to blame for the accident. | 我們都不認為這場意外是他的錯。 | blame
+1408326 | He was very anxious on the eve of the exam. | 考試前夕，他特別焦慮。 | anxious
+13151223 | I'll keep all the ideas we discussed for the upcoming project proposal. | 我會保留我們討論過的所有想法，用在接下來的專案提案。 | proposal
+248829 | We should try to avoid imposing our own beliefs on others. | 我們應該盡量避免把自己的信念強加在別人身上。 | imposing
+3618387 | Skin shouldn't be exposed to sunlight for too long. | 皮膚不應該曝曬在陽光下太久。 | exposed
+11871724 | The money I have in the bank earns very low interest. | 我存在銀行的錢利息非常低。 | interest
+29277 | London, where I live, used to be famous for its fog. | 我住的倫敦以前以霧聞名。 | famous
+1230673 | As far as I'm concerned, she's a complete stranger. | 對我來說，她完全是個陌生人。 | concerned
+291677 | He won't be easily discouraged, because he's a tough guy. | 他不會輕易灰心，因為他很堅強。 | discouraged
+809927 | The company invested a lot of money in this project. | 公司在這個專案上投資了很多錢。 | invested
+16739 | You should ask your father for his advice and follow it. | 你應該請教你父親的意見，並照著做。 | advice
+437982 | The dictionary he talked about isn't available in the library. | 他說的那本字典，圖書館裡沒有。 | available
+32775 | The first thing you have to take into consideration is time. | 第一件必須考慮的事是時間。 | consideration
+265399 | I don't see any reason why I have to apologize. | 我看不出有什麼理由需要道歉。 | apologize
+10593202 | He was sick yesterday, so he didn't come to school. | 他昨天病了，所以沒來學校。 | come
+33853 | Helen and Kathy rented an apartment in a suburb of Tokyo. | 海倫和凱西在東京郊區租了一間公寓。 | rented
+2915556 | This process must be stopped immediately, otherwise the server will break down. | 這個程序必須立即停止，否則伺服器會故障。 | process
+2718764 | I've woken up and I intend to prepare my breakfast. | 我醒了，打算準備早餐。 | prepare
+1577319 | That's why I don't approve of your plan. | 那就是我不贊成你的計畫的原因。 | approve
+7845686 | I don't think this sponsor is very suitable. | 我覺得這個贊助商不太合適。 | sponsor
+1577401 | An increase in the number of cars will affect the urban environment. | 汽車數量增加會影響都市環境。 | affect
+971512 | The rescuers searched the surroundings in hopes of finding the child. | 救援人員搜索了周圍，希望能找到那個孩子。 | searched
+505897 | It's a crying shame that they weren't insured against fire. | 真可惜，他們沒有保火險。 | insured
+10791706 | I'll eat two grapes and leave the rest for you. | 我吃兩顆葡萄，剩下的留給你。 | leave
+251790 | My room faces south, which makes it sunny and very comfortable. | 我的房間面向南邊, 陽光充足非常舒適。 | comfortable
+302485 | He devoted the last years of his life to writing his autobiography. | 他把生命的最後幾年投入在寫自傳上。 | devoted
+1451720 | When I heard that song, it reminded me of my childhood. | 我一聽到那首歌，就想起來我小的時候。 | reminded
+11295058 | Everybody's hard work contributed to the show's success. | 大家的努力促成了演出的成功。 | contributed
+13190421 | Camera quality is a top priority for me. | 相機品質是我的優先考量。 | priority
+3781384 | I'm glad I was able to be useful to you. | 我很高興能幫上你的忙。 | useful
+21010 | When it comes to sweets, I just can't control myself. | 說到甜點，我就是控制不了自己。 | control
+1841719 | Everyone in the room checked their watches at the same time. | 房間裡的所有人都同時看了看自己的手錶。 | checked
+275756 | I aim to be a doctor when I grow up. | 我長大了想當醫生。 | aim
+2160744 | I wrote a letter asking him to return a bit earlier. | 我寫了一封信，請他早點回來。 | return
+265228 | Actually, the present method has plenty of room for improvement. | 其實，目前的方法還有很大的改善空間。 | improvement
+11272356 | Oh, I just remembered, do not forget to bring your ID. | 喔，我剛想起來，別忘了帶身分證。 | bring
+1600455 | Excuse me, but would you mind if I opened the window? | 不好意思，你介意我打開窗戶嗎？ | mind
+36479 | I can't understand why you are so critical of him. | 我不明白為什麼你這麼批評他。 | critical
+253207 | I'm accustomed to sleeping in a room without air conditioning. | 我習慣在沒有空調的房間裡睡覺。 | accustomed
+281351 | Japanese companies have built up a reputation for quality. | 日本公司已經建立起重視品質的聲譽。 | reputation
+13648643 | Why didn't you consult me before taking this decision? | 你做這個決定之前，為什麼沒有先跟我商量？ | decision
+49092 | The company suffered a loss of one billion yen last year. | 那家公司去年虧損了十億日圓。 | suffered
+317746 | When I'm sad, my friends encourage me. | 我傷心的時候，我的朋友會鼓勵我。 | encourage
+11277835 | It is for certain, he is the expert in this field. | 他是這方面的專家，這是肯定的。 | expert
+264597 | You will have to be responsible for what you've done. | 你必須為自己做的事負責。 | responsible
+9408553 | In the future, will robots be as common as personal computers? | 未來，機器人會像個人電腦一樣普及嗎？ | common
+2538081 | I'm sure they're all aware of what happened. | 我相信他們都知道發生了什麼事。 | aware
+295150 | He wanted to succeed, even at the cost of his health. | 他想要成功，即使要犧牲健康。 | cost
+1129913 | We waited a long time, but she didn't show up. | 我們等了很久，但她沒有出現。 | long
+28015 | The doctor is looking for medicine that is effective for this illness. | 醫生正在尋找對這種疾病有效的藥。 | effective
+10275283 | No matter how close the resemblance, there's always a difference. | 不管多麼相似，總是會有差異。 | difference
+2347643 | Does your salary get put on your pay card on a monthly basis? | 你的薪水是每個月匯入薪資卡嗎？ | basis
+32771 | The first subject that attracted my attention was philosophy. | 第一個吸引我注意的科目是哲學。 | attracted
+578780 | I'd like to reserve a room in a hotel. | 我想預訂一個飯店房間。 | reserve
+1480925 | My father participated in a cooking contest and came in first. | 我爸爸參加了料理競賽並得了第一名。 | participated
+1464 | I was wondering if you were going to show up today. | 我在想你今天會不會來。 | wondering
+15920 | All you have to do is to take care of yourself. | 你要做的只是照顧好你自己。 | care
+50165 | The load of the truck was in excess of three tons. | 這輛卡車的載重超過三噸。 | excess
+251714 | My father has been engaged in foreign trade for many years. | 我父親從事外貿工作很多年了。 | engaged
+238412 | A slight cold prevented me from going to Ibusuki with my family. | 我因為有點感冒，沒能和家人一起去指宿。 | prevented
+2269584 | Is there a discount if you pay in cash? | 付現金有折扣嗎？ | discount
+10608624 | My attention was grabbed by a conversation at the neighbouring table. | 隔壁桌的對話吸引了我的注意。 | attention
+275156 | The sun rises in the east and sets in the west. | 太陽在東方升起，西方落下。 | sets
+71854 | The imports from Asian countries have expanded recently. | 最近從亞洲國家進口的商品增加了。 | expanded
+308756 | It seems to me that she has a tendency to exaggerate. | 我覺得她有誇大的傾向。 | tendency
+52891 | A farewell meeting was held in honor of Mr Jones. | 為了向瓊斯先生致意，舉辦了一場歡送會。 | honor
+930450 | My friend is designing a user interface for the new operating system. | 我的朋友正在為新的作業系統設計一個使用者介面。 | designing
+2445230 | Do you think that e-books will replace paper books? | 你認為電子書會取代紙本書嗎？ | replace
+244948 | I can't concentrate on my work because of the noise. | 因為噪音，我沒辦法專心工作。 | concentrate
+25709 | Pollution has a disastrous effect on the ecology of a region. | 汙染對一個地區的生態有災難性的影響。 | effect
+71918 | We associate the name of Einstein with the theory of relativity. | 一提到愛因斯坦，我們就會想起相對論。 | associate
+246585 | From my point of view, cars do more harm than good. | 在我看來，汽車弊大於利。 | point
+22222 | Oceans do not so much divide the world as unite it. | 海洋與其說是分隔世界，不如說是連結世界。 | divide
+31789 | There was a great variety of dishes on the menu. | 菜單上有各式各樣的菜。 | variety
+2122 | I don't want to hear any more of your complaining. | 我不想再聽你抱怨了。 | complaining
+248858 | We need not only adequate water but clean water. | 我們不僅需要充足的水，還需要乾淨的水。 | adequate
+1123587 | Due to the thick fog, the road was difficult to see. | 因為濃霧，道路很難看清楚。 | due
+44749 | The economy of the island is dependent on the fishing industry. | 這座島的經濟依賴漁業。 | dependent
+324720 | Preventive measures are much more effective than the actual treatment. | 預防措施比實際治療有效得多。 | measures
+238531 | I advise you never to live beyond your income. | 我建議你花費千萬不要超過收入。 | advise
+277199 | A couple of flights were delayed on account of the earthquake. | 有幾個航班因為地震而延誤。 | account
+23234 | We've come to the conclusion that this is a true story. | 我們得出的結論是，這是一個真實的故事。 | conclusion
+2067075 | They guarantee this clock can be used for a year. | 他們保證這個時鐘可以用一年。 | guarantee
+2592791 | Is there a place where I can charge my cellphone around here? | 這附近有可以替手機充電的地方嗎？ | charge
+8249365 | With this little money, I can't even support my family. | 只靠這麼一點錢，我連家人都養不起。 | support
+20332 | Do you think our climate has an influence on our character? | 你覺得氣候會不會影響人的性格呢？ | influence
+915623 | When you encounter difficulties, friends can help you deal with them. | 遇到困難時，朋友可以幫助你面對。 | difficulties
+13117719 | Excuse me for not contacting you for such a long time. | 抱歉這麼久沒有跟你聯絡。 | contacting
+240264 | In order to avoid misunderstandings, they went through the contract again. | 為了避免誤會，他們又把合約看了一遍。 | avoid
+2534605 | Before turning, put on your blinkers to warn other drivers. | 轉彎前，請打方向燈提醒其他駕駛。 | warn
+10284752 | I haven't yet collected sufficient materials to write a book. | 我還沒有蒐集到足夠的資料來寫一本書。 | sufficient
+312348 | She's practicing English so she can get a better job. | 她在練習英文，好找到更好的工作。 | practicing
+50621 | The value of the painting was estimated at several million dollars. | 這幅畫的價值估計有數百萬美元。 | estimated
+1396238 | She's curious to find out who sent the flowers. | 她很好奇花是誰送的。 | curious
+12568788 | Plans are being drawn up to build a power station here. | 這裡正在擬定興建發電廠的計畫。 | drawn
+242024 | It's been hot this month, but today's an exception. | 這個月一直都很熱，但今天是個例外。 | exception
+269759 | Parents have responsibilities to look to their children's health. | 父母有責任照顧孩子的健康。 | responsibilities
+17100 | Could you lend me your bicycle for a couple of days? | 你可以借我腳踏車幾天嗎？ | couple
+3633862 | I don't know how she should deal with that issue. | 不知道她應該怎麼處理那個問題。 | issue
+1159852 | This patient's condition is getting worse day by day. | 這位病人的狀況一天比一天差。 | condition
+437965 | I had no choice but to stay in bed all day. | 我別無選擇，只能整天待在床上。 | choice
+251438 | He is an industrious student to the best of my knowledge. | 就我所知，他是個很用功的學生。 | knowledge

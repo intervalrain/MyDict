@@ -40,6 +40,19 @@ button:hover { border-color: var(--accent); }
 .mascot[data-mood=remembered] { background-image: var(--mascot-remembered); }
 .mascot[data-mood=forgotten] { background-image: var(--mascot-forgotten); }
 
+#daily { padding: 20px 24px; margin-bottom: 28px; background: var(--card); border: var(--border); border-radius: var(--radius); }
+.daily-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.daily-head h2 { font-size: 16px; }
+#daily .daily-text { margin: 10px 0 4px; font-size: 22px; line-height: 1.7; }
+/* Words look like text, not like buttons. */
+.daily-text button { min-height: 0; padding: 0 2px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; }
+.daily-text button:hover { background: var(--soft); }
+.daily-text button[aria-pressed=true] { background: var(--mark); }
+.daily-word { margin: 14px 0 12px; padding: 12px 16px; background: var(--soft); border-radius: var(--radius-small); }
+.daily-word strong { font-size: 18px; }
+.daily-word .zh { margin: 4px 0; white-space: pre-line; }
+.daily-word .actions { margin-top: 8px; }
+
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
 #search { flex: 1 1 220px; min-width: 0; }
 #filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }

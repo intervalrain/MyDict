@@ -48,6 +48,14 @@ export function loadUsage() {
   return usage;
 }
 
+let daily;
+
+/** The sentences of the day of each language. */
+export function loadDaily() {
+  daily ??= fetch(chrome.runtime.getURL('data/daily.json')).then((r) => r.json());
+  return daily;
+}
+
 let hant;
 
 /** The function that turns Simplified into Traditional Chinese. Loaded only when it is needed. */

@@ -28,6 +28,7 @@ Choose a style that you like: plain icons for the office, or a character that ke
 - **Grammar patterns**: `tend` shows "tend to" with the base verb, and `avoid` shows "avoid" with the -ing form. There are patterns with their meaning in Chinese for more than 900 words that exams like to ask, also in the library and on the back of the flashcards.
 - **Forms and families**: for Part 5 of TOEIC, the card and the library show the forms of a word, such as chose and chosen, with irregular ones in bold, and its family: comply, compliance, compliant. Choose one to look it up.
 - **Korean**: double-click a word on a Korean page, also with its particles and endings: 도와요 opens 돕다. The card shows the meaning, the pronunciation, the Chinese characters behind the word, the level, sentence patterns and examples. Each language has its own library and reviews.
+- **Sentence of the day**: the library opens with one sentence a day and its translation. Choose any word in it to see its meaning and to save it.
 - **You choose what to save**: nothing is recorded until you press the bookmark icon. The sentence and the page address are saved with the word.
 - **Exam mode**: choose TOEIC, TOEFL or IELTS, and the tag of that exam comes first and stands out. Your other words always stay in the library, which can be filtered by exam.
 - **Flashcards**: a new word is asked on the next day. Each time you remember it, it returns later: after 1, 3, 7, 14 and 30 days. A forgotten word is asked again in the same review and on the next day. At most 30 words a day, or as many as you set, and the extension's icon shows how many are left. Everything works with the keyboard.
@@ -59,6 +60,7 @@ extension/content.js          double-click, find the sentence, show the card
 extension/background.js       lookups, cache, saving, pronunciation
 extension/library.html        the word library page
 extension/review.js           the flashcards
+extension/daily.js            the sentence of the day
 extension/offscreen.js        plays audio, because pages may block it
 extension/lib/dictionary.js   bundled dictionary and web sources
 extension/lib/languages.js    the languages, their exams and levels
@@ -101,7 +103,7 @@ To rebuild the dictionary, download `ecdict.csv` from ECDICT and the "lemmatized
 python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 ```
 
-`scripts/build_hant.py` builds the Chinese conversion table from a copy of OpenCC, and `scripts/build_english.py` the English definitions from WordNet 3.0. `scripts/build_forms.py` builds the forms and families of words from ECDICT and WordNet. `scripts/build_korean.py` builds the Korean dictionary from the JSON download of the Korean Basic Dictionary.
+`scripts/build_hant.py` builds the Chinese conversion table from a copy of OpenCC, and `scripts/build_english.py` the English definitions from WordNet 3.0. `scripts/build_forms.py` builds the forms and families of words from ECDICT and WordNet. `scripts/build_korean.py` builds the Korean dictionary from the JSON download of the Korean Basic Dictionary. `node scripts/build_daily.mjs` builds the sentences of the day from the lists in `scripts/data/`.
 
 ## Contributing
 
@@ -118,7 +120,7 @@ The code is under the [MIT License](LICENSE). The dictionary files in `extension
 | English definitions of exam words, word families | [WordNet 3.0](https://wordnet.princeton.edu), Princeton University | WordNet License |
 | Other English definitions, pronunciation | [Free Dictionary API](https://dictionaryapi.dev), from Wiktionary | CC BY-SA |
 | Korean dictionary, levels, patterns and examples | [Korean Basic Dictionary](https://krdict.korean.go.kr), National Institute of Korean Language, Chinese converted to Traditional | CC BY-SA 2.0 KR |
-| Example sentences | [Tatoeba](https://tatoeba.org), converted to Traditional Chinese | CC BY 2.0 FR |
+| Example sentences, sentence of the day | [Tatoeba](https://tatoeba.org), converted to Traditional Chinese, some translations revised | CC BY 2.0 FR |
 | Conversion to Traditional Chinese | [OpenCC](https://github.com/BYVoid/OpenCC) | Apache 2.0 |
 | Fonts | [LXGW WenKai Mono TC](https://github.com/lxgw/LxgwWenkaiTC), shortened | OFL 1.1 |
 | Korean lettering in pictures | [Black Han Sans](https://github.com/zesstype/Black-Han-Sans), as outlines | OFL 1.1 |

@@ -28,6 +28,7 @@
 - **常用文法**：查 `tend` 就看到「tend to 原V」，查 `avoid` 就看到「avoid V-ing」。收錄900 多個常考單字的句型與中文意思，字庫與複習卡片背面也會顯示。
 - **詞形變化與詞性家族**：針對多益 Part 5，小卡片與字庫會列出單字的變化（例如 chose、chosen，不規則的以粗體標出）與詞性家族（comply、compliance、compliant），點一下就能查。
 - **韓文**：在韓文網頁雙擊單字，帶著助詞或語尾也查得到，例如 도와요 會打開 돕다。小卡片會顯示中文詞意、發音、漢字、程度、句型與例句。每種語言各有自己的字庫與複習。
+- **每日一句**：打開字庫就有一句附中文翻譯的例句，點句子裡的任何字，就能看意思並存進字庫。
 - **自己決定要存什麼**：按下書籤圖示才會記錄，並一起存下原句與網址。
 - **考試模式**：選擇多益、托福或雅思，該考試的標記會優先並突顯。其他單字都會留在字庫，也可以依考試篩選。
 - **Flashcard 複習**：新的字隔天開始考。每次答「記得」，就隔更久再考：1、3、7、14、30 天。忘了的字當次會再考一次，隔天也會再考。每天最多 30 張，可以自己調整，擴充功能圖示會顯示還剩幾張。全部都能用鍵盤操作。
@@ -59,6 +60,7 @@ extension/content.js          雙擊、找出原句、顯示卡片
 extension/background.js       查詢、快取、儲存、發音
 extension/library.html        字庫頁
 extension/review.js           複習卡片
+extension/daily.js            每日一句
 extension/offscreen.js        播放音檔（網頁可能會擋音檔）
 extension/lib/dictionary.js   內建字典與網路來源
 extension/lib/languages.js    支援的語言，以及各自的考試與程度
@@ -101,7 +103,7 @@ npm test
 python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 ```
 
-簡轉繁的對照表用 `scripts/build_hant.py` 從 OpenCC 的原始檔產生，英文解釋用 `scripts/build_english.py` 從 WordNet 3.0 產生，詞形變化與詞性家族用 `scripts/build_forms.py` 從 ECDICT 與 WordNet 產生，韓文字典用 `scripts/build_korean.py` 從《韓國語基礎辭典》的 JSON 下載檔產生。
+簡轉繁的對照表用 `scripts/build_hant.py` 從 OpenCC 的原始檔產生，英文解釋用 `scripts/build_english.py` 從 WordNet 3.0 產生，詞形變化與詞性家族用 `scripts/build_forms.py` 從 ECDICT 與 WordNet 產生，韓文字典用 `scripts/build_korean.py` 從《韓國語基礎辭典》的 JSON 下載檔產生。每日一句用 `node scripts/build_daily.mjs` 從 `scripts/data/` 的清單產生。
 
 ## 參與開發
 
@@ -118,7 +120,7 @@ python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 | 考試單字的英文解釋、詞性家族 | [WordNet 3.0](https://wordnet.princeton.edu)，Princeton University | WordNet License |
 | 其他英文解釋、發音 | [Free Dictionary API](https://dictionaryapi.dev)，來自 Wiktionary | CC BY-SA |
 | 韓文字典、程度、句型與例句 | [韓國語基礎辭典](https://krdict.korean.go.kr)，韓國國立國語院，中文轉為繁體 | CC BY-SA 2.0 KR |
-| 例句 | [Tatoeba](https://tatoeba.org)，轉為繁體 | CC BY 2.0 FR |
+| 例句、每日一句 | [Tatoeba](https://tatoeba.org)，轉為繁體，部分翻譯經過修改 | CC BY 2.0 FR |
 | 簡轉繁對照表 | [OpenCC](https://github.com/BYVoid/OpenCC) | Apache 2.0 |
 | 字型 | [霞鶩文楷 Mono TC](https://github.com/lxgw/LxgwWenkaiTC)（裁切版） | OFL 1.1 |
 | 圖案中的韓文字 | [Black Han Sans](https://github.com/zesstype/Black-Han-Sans)（轉為外框） | OFL 1.1 |
