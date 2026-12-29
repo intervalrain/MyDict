@@ -17,18 +17,23 @@ export const LANGUAGES = [
       { code: '3', name: 'TOPIK 5–6 級', label: '高級' },
     ],
   },
+  {
+    code: 'ja', label: '日文', locale: 'ja-JP', word: /^[々〆ヶぁ-ゖァ-ヺー㐀-鿿Ａ-Ｚａ-ｚ０-９]{1,40}$/,
+    exams: ['5', '4', '3', '2', '1'].map((code) => ({ code, name: 'JLPT', label: `N${code}` })),
+  },
 ];
 
 export const languageOf = (code) => LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[0];
 
 /** The code of the language that a text is written in. */
-export const detect = (text) => (/[가-힣]/.test(text) ? 'ko' : 'en');
+export const detect = (text) => (/[가-힣]/.test(text) ? 'ko' : /[ぁ-ゖァ-ヺ々㐀-鿿]/.test(text) ? 'ja' : 'en');
 
 /** The key of a setting that each language has. English keeps the keys from before there were others. */
 export const keyOf = (key, lang) => (lang === 'en' ? key : `${key}-${lang}`);
 
 /** How a word sounds, and the Chinese characters or the foreign word it comes from. */
 export function soundOf({ lang, phonetic, origin }) {
+  if (lang === 'ja') return phonetic;
   if (lang !== 'ko') return phonetic ? `/${phonetic}/` : '';
   const from = origin && `${/\p{Script=Han}/u.test(origin) ? '漢字' : '外來語'} ${origin}`;
   return [phonetic && `[${phonetic}]`, from].filter(Boolean).join('　');

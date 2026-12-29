@@ -112,8 +112,8 @@ async function play(url, word) {
 }
 
 const handlers = {
-  async lookup({ text, exact }) {
-    const entry = await lookup(text, exact);
+  async lookup({ text, exact, before }) {
+    const entry = await lookup(text, exact, before);
     if (!entry) return null;
     const [saved, mode, stored, grammar, usage] = await Promise.all([
       getWord(entry.word, entry.lang), getSetting(keyOf('exam', entry.lang)), getSetting('look'), formsOf(entry), usageOf(entry)]);

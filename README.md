@@ -6,7 +6,7 @@ English | [繁體中文](README.zh-TW.md)
 [![Latest release](https://img.shields.io/github/v/release/intervalrain/VocabMon)](https://github.com/intervalrain/VocabMon/releases/latest)
 [![License](https://img.shields.io/github/license/intervalrain/VocabMon)](LICENSE)
 
-A Chrome and Edge extension for Chinese speakers who learn English or Korean: double-click a word on any page to see what it means, and save the ones you want to learn. TOEIC, TOEFL and IELTS words are marked, and Korean words have their level.
+A Chrome and Edge extension for Chinese speakers who learn English, Korean or Japanese: double-click a word on any page to see what it means, and save the ones you want to learn. TOEIC, TOEFL and IELTS words are marked, and Korean and Japanese words have their level.
 
 ![The card of a word](docs/card.png)
 
@@ -28,6 +28,7 @@ Choose a style that you like: plain icons for the office, or a character that ke
 - **Grammar patterns**: `tend` shows "tend to" with the base verb, and `avoid` shows "avoid" with the -ing form. There are patterns with their meaning in Chinese for more than 900 words that exams like to ask, also in the library and on the back of the flashcards.
 - **Forms and families**: for Part 5 of TOEIC, the card and the library show the forms of a word, such as chose and chosen, with irregular ones in bold, and its family: comply, compliance, compliant. Choose one to look it up.
 - **Korean**: double-click a word on a Korean page, also with its particles and endings: 도와요 opens 돕다. The card shows the meaning, the pronunciation, the Chinese characters behind the word, the level, sentence patterns and examples. Each language has its own library and reviews.
+- **Japanese**: double-click any part of a word on a Japanese page: 食べました opens 食べる. The card shows the reading, the meaning, the JLPT level, common patterns such as ～に慣れる, and examples with a translation. Furigana is left out.
 - **Sentence of the day**: the library opens with one sentence a day and its translation. Choose any word in it to see its meaning and to save it.
 - **You choose what to save**: nothing is recorded until you press the bookmark icon. The sentence and the page address are saved with the word.
 - **Exam mode**: choose TOEIC, TOEFL or IELTS, and the tag of that exam comes first and stands out. Your other words always stay in the library, which can be filtered by exam.
@@ -49,7 +50,7 @@ There is nothing to build. **Removing the extension deletes your library**, so c
 
 ## Privacy
 
-Your library stays in your browser. A double-click on an English word sends that word, and nothing else from the page, to Tatoeba and, unless it is an exam word, to the Free Dictionary API. Korean words are looked up on your computer. Details: [PRIVACY.md](PRIVACY.md)
+Your library stays in your browser. A double-click on an English word sends that word, and nothing else from the page, to Tatoeba and, unless it is an exam word, to the Free Dictionary API. Korean and Japanese words are looked up on your computer. Details: [PRIVACY.md](PRIVACY.md)
 
 ## Architecture
 
@@ -66,6 +67,7 @@ extension/lib/dictionary.js   bundled dictionary and web sources
 extension/lib/languages.js    the languages, their exams and levels
 extension/lib/lookup.js       looks a word up in the dictionary of its language
 extension/lib/korean.js       finds the dictionary form of a Korean word
+extension/lib/japanese.js     finds the dictionary form of a Japanese word
 extension/lib/styles.js       the styles, and the colors of the card
 extension/lib/look.js         applies the chosen style, light or dark
 extension/lib/schedule.js     when each word is reviewed
@@ -83,7 +85,7 @@ extension/lib/trigger.js      when the card may open
 extension/lib/csv.js          CSV export
 extension/styles/             one folder per style: colors, fonts, pictures
 extension/fonts/              handwritten, monospaced fonts
-extension/data/               dictionary files: a.json to z.json English, ko/ Korean
+extension/data/               dictionary files: a.json to z.json English, ko/ Korean, ja/ Japanese
 scripts/build_data.py         builds extension/data from ECDICT and the TOEIC list
 scripts/build_fonts.py        cuts the fonts down to the characters needed
 scripts/build_icons.py        renders design/*.svg to extension/icons
@@ -103,7 +105,7 @@ To rebuild the dictionary, download `ecdict.csv` from ECDICT and the "lemmatized
 python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 ```
 
-`scripts/build_hant.py` builds the Chinese conversion table from a copy of OpenCC, and `scripts/build_english.py` the English definitions from WordNet 3.0. `scripts/build_forms.py` builds the forms and families of words from ECDICT and WordNet. `scripts/build_korean.py` builds the Korean dictionary from the JSON download of the Korean Basic Dictionary. `node scripts/build_daily.mjs` builds the sentences of the day from the lists in `scripts/data/`.
+`scripts/build_hant.py` builds the Chinese conversion table from a copy of OpenCC, and `scripts/build_english.py` the English definitions from WordNet 3.0. `scripts/build_forms.py` builds the forms and families of words from ECDICT and WordNet. `scripts/build_korean.py` builds the Korean dictionary from the JSON download of the Korean Basic Dictionary. `scripts/build_japanese.py` builds the Japanese one from JMdict, the Chinese Wiktionary, the JLPT lists and Tatoeba. `node scripts/build_daily.mjs` builds the sentences of the day from the lists in `scripts/data/`.
 
 ## Contributing
 
@@ -120,10 +122,14 @@ The code is under the [MIT License](LICENSE). The dictionary files in `extension
 | English definitions of exam words, word families | [WordNet 3.0](https://wordnet.princeton.edu), Princeton University | WordNet License |
 | Other English definitions, pronunciation | [Free Dictionary API](https://dictionaryapi.dev), from Wiktionary | CC BY-SA |
 | Korean dictionary, levels, patterns and examples | [Korean Basic Dictionary](https://krdict.korean.go.kr), National Institute of Korean Language, Chinese converted to Traditional | CC BY-SA 2.0 KR |
+| Japanese dictionary | [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) of the Electronic Dictionary Research and Development Group, via [jmdict-simplified](https://github.com/scriptin/jmdict-simplified) | CC BY-SA 4.0 |
+| Chinese meanings of Japanese words | [Chinese Wiktionary](https://zh.wiktionary.org) via [kaikki.org](https://kaikki.org/zhwiktionary/), converted to Traditional; those of N5, N4 and of missing words written for VocabMon | CC BY-SA 4.0 |
+| JLPT levels | [Jonathan Waller](https://www.tanos.co.uk/jlpt/), via [yomitan-jlpt-vocab](https://github.com/stephenmk/yomitan-jlpt-vocab) | CC BY-SA 4.0 |
+| Japanese examples and patterns | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
 | Example sentences, sentence of the day | [Tatoeba](https://tatoeba.org), converted to Traditional Chinese, some translations revised | CC BY 2.0 FR |
 | Conversion to Traditional Chinese | [OpenCC](https://github.com/BYVoid/OpenCC) | Apache 2.0 |
 | Fonts | [LXGW WenKai Mono TC](https://github.com/lxgw/LxgwWenkaiTC), shortened | OFL 1.1 |
 | Korean lettering in pictures | [Black Han Sans](https://github.com/zesstype/Black-Han-Sans), as outlines | OFL 1.1 |
 | Fonts | [Comic Mono](https://github.com/dtinth/comic-mono-font), shortened | MIT |
 
-The TOEIC list holds about 1,250 words beyond the 2,800 most basic ones, so very common words are not tagged. None of the lists is official, and the Korean levels are those of the dictionary, not of TOPIK. TOEIC and TOEFL are registered trademarks of ETS, and IELTS is a trademark of its owners. This project is not endorsed or approved by any of them.
+The TOEIC list holds about 1,250 words beyond the 2,800 most basic ones, so very common words are not tagged. None of the lists is official, and the Korean levels are those of the dictionary, not of TOPIK. There has been no official JLPT word list since 2010. TOEIC and TOEFL are registered trademarks of ETS, and IELTS is a trademark of its owners. This project is not endorsed or approved by any of them.

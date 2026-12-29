@@ -12,6 +12,7 @@
     .word, .english { font-family: Charter, "Iowan Old Style", Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif; }
     .word { font-size: 23px; line-height: 1.3; font-weight: 700; }
     .english { font-size: 15px; }
+    :lang(ja) { font-family: "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif; }
     .muted { color: var(--muted, inherit); font-size: 13px; }
     .badge { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 9px; background: var(--soft); color: var(--accent); }
     .badge.current { background: var(--accent); color: var(--bg); }
@@ -56,6 +57,9 @@
     return node;
   };
 
+  /** Japanese and Chinese share character codes but not all shapes, so the language is marked. */
+  const inLang = (lang, node) => Object.assign(node, { lang });
+
   function setIcon(button, name, label) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
@@ -84,17 +88,48 @@
     host = null;
   }
 
-  function sentenceAround(range) {
+  function blockOf(range) {
     const start = range.startContainer;
     const parent = start.nodeType === Node.ELEMENT_NODE ? start : start.parentElement;
-    const block = parent?.closest('p, li, td, th, dd, dt, h1, h2, h3, h4, h5, h6, blockquote, figcaption, article, section, div') ?? parent;
-    if (!block) return '';
-    const before = document.createRange();
-    before.setStart(block, 0);
-    before.setEnd(range.startContainer, range.startOffset);
-    const offset = before.toString().length;
-    const segments = new Intl.Segmenter(undefined, { granularity: 'sentence' }).segment(block.textContent);
-    return (segments.containing(offset)?.segment ?? '').replace(/\s+/g, ' ').trim().slice(0, 500);
+    return parent?.closest('p, li, td, th, dd, dt, h1, h2, h3, h4, h5, h6, blockquote, figcaption, article, section, div') ?? parent;
+  }
+
+  const JAPANESE = /^[々〆ヶぁ-ゖァ-ヺー㐀-鿿Ａ-Ｚａ-ｚ０-９]$/;
+
+  /** The text of the block without its furigana, and where in it the range starts: { all, at }. */
+  function textAround(range) {
+    const block = blockOf(range);
+    if (!block) return { all: '', at: 0 };
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, (node) => (
+      node.parentElement.closest('rt, rp, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT));
+    let all = '';
+    let at = -1;
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (at < 0 && range.comparePoint(node, node.length) >= 0) at = all.length + (node === range.startContainer ? range.startOffset : 0);
+      all += node.data;
+    }
+    return { all, at: at < 0 ? all.length : at };
+  }
+
+  /**
+   * Japanese has no spaces, so the text goes on after the selection: { text, before }.
+   * Null when the characters are more likely Chinese.
+   */
+  function japaneseAt(range) {
+    const { all, at } = textAround(range);
+    if (!/[ぁ-ゖァ-ヺ]/.test(all) && !document.documentElement.lang.startsWith('ja')) return null;
+    let end = at;
+    while (end < all.length && end < at + 16 && JAPANESE.test(all[end])) end += 1;
+    let start = at;
+    while (start > 0 && start > at - 8 && JAPANESE.test(all[start - 1])) start -= 1;
+    return end > at ? { text: all.slice(at, end), before: all.slice(start, at) } : null;
+  }
+
+  function sentenceAround(range) {
+    const { all, at } = textAround(range);
+    const segments = new Intl.Segmenter(undefined, { granularity: 'sentence' }).segment(all);
+    return (segments.containing(at)?.segment ?? '').replace(/\s+/g, ' ').trim().slice(0, 500);
   }
 
   function place(card, rect) {
@@ -106,7 +141,7 @@
     card.style.top = `${Math.max(gap, Math.min(top, innerHeight - height - gap))}px`;
   }
 
-  function renderOnline(box, data) {
+  function renderOnline(box, data, lang) {
     box.replaceChildren();
     for (const meaning of data.english?.meanings.slice(0, 2) ?? []) {
       const p = el('p');
@@ -118,7 +153,7 @@
     if (examples.length) box.append(el('p', 'muted', '例句'));
     for (const example of examples) {
       const p = el('p');
-      p.append(el('span', 'english', example.en));
+      p.append(inLang(lang, el('span', 'english', example.en)));
       if (example.zh) p.append(el('br'), el('span', 'muted', example.zh));
       box.append(p);
     }
@@ -157,18 +192,18 @@
   }
 
   /** The common patterns of the word, such as "tend to 原V". */
-  function renderUsage(usage) {
+  function renderUsage(usage, lang) {
     const box = el('div', 'usage');
     box.append(el('span', 'muted', '常用文法'));
     for (const { pattern, meaning } of usage) {
       const line = el('p', '');
-      line.append(el('b', '', pattern), el('span', 'muted', `　${meaning}`));
+      line.append(inLang(lang, el('b', '', pattern)), el('span', 'muted', `　${meaning}`));
       box.append(line);
     }
     return box;
   }
 
-  async function show(text, rect, context, exact = false) {
+  async function show(text, rect, context, exact = false, before = '') {
     close();
     const current = host = el('div');
     const root = current.attachShadow({ mode: 'open' });
@@ -181,7 +216,7 @@
     place(card, rect);
 
     try {
-      const entry = await send({ type: 'lookup', text, exact });
+      const entry = await send({ type: 'lookup', text, exact, before });
       if (host !== current) return;
       if (!entry) return close();
 
@@ -193,7 +228,7 @@
       setIcon(speak, 'speak', '播放發音');
       let audio = '';
       speak.onclick = () => send({ type: 'play', url: audio, word: entry.word }).catch(() => {});
-      head.append(el('span', 'word', entry.word), phonetic);
+      head.append(inLang(entry.lang, el('span', 'word', entry.word)), inLang(entry.lang, phonetic));
       const tools = el('div', 'tools');
       for (const tag of entry.tags) tools.append(el('span', tag.current ? 'badge current' : 'badge', tag.label));
 
@@ -251,7 +286,7 @@
 
       // The sentence on the page has another word of the family, so it is not kept.
       const grammar = entry.grammar ? renderGrammar(entry.grammar, (word) => show(word, rect, { ...context, sentence: '' })) : [];
-      card.replaceChildren(head, tools, status, zh, ...(entry.usage?.length ? [renderUsage(entry.usage)] : []), ...grammar, more, off);
+      card.replaceChildren(head, tools, status, zh, ...(entry.usage?.length ? [renderUsage(entry.usage, entry.lang)] : []), ...grammar, more, off);
       place(card, rect);
 
       const request = { lang: entry.lang, word: entry.word, lemma: entry.lemma, zh: entry.zh };
@@ -259,7 +294,7 @@
         if (host !== current) return;
         audio = data.english?.audio ?? '';
         if (data.english?.phonetic) phonetic.textContent = data.english.phonetic;
-        renderOnline(more, data);
+        renderOnline(more, data, entry.lang);
         place(card, rect);
       };
       const all = send({ type: 'online', entry: request });
@@ -284,13 +319,19 @@
     if (!event.isTrusted || event.composedPath().includes(host)) return;
     if (event.target.closest?.('input, textarea, select') || event.target.isContentEditable) return;
     const selection = getSelection();
-    const text = selection.toString().trim();
-    if (!selection.rangeCount || !/^(?:[A-Za-z][A-Za-z'’-]*|[가-힣]{1,40})$/.test(text)) return;
+    if (!selection.rangeCount) return;
     const range = selection.getRangeAt(0);
+    let text = selection.toString().trim();
+    let before = '';
+    if (JAPANESE.test(text[0] ?? '')) {
+      const run = japaneseAt(range);
+      if (!run) return;
+      ({ text, before } = run);
+    } else if (!/^(?:[A-Za-z][A-Za-z'’-]*|[가-힣]{1,40})$/.test(text)) return;
     const rect = range.getBoundingClientRect();
     const context = { sentence: sentenceAround(range), url: location.href, title: document.title };
     // Asked each time, so that a change of the settings applies to open tabs. When there is no answer, the card says why.
-    if (await send({ type: 'mayOpen', alt: event.altKey, site: site() }).catch(() => true)) show(text, rect, context);
+    if (await send({ type: 'mayOpen', alt: event.altKey, site: site() }).catch(() => true)) show(text, rect, context, false, before);
   });
   document.addEventListener('mousedown', (event) => {
     if (host && !event.composedPath().includes(host)) close();
