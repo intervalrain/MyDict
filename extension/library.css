@@ -109,33 +109,6 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: 5px
 .flashcard .review-word { font-size: 48px; line-height: 1.2; }
 .flashcard .mascot { margin: 0 auto 12px; }
 .review-sentence { font-size: 20px; margin-top: 18px; }
-/* Grammar: the topics, a lesson, and questions with four choices. */
-#grammar { margin-bottom: 16px; padding: 16px 20px; background: var(--card); border: var(--border); border-radius: var(--radius); }
-#grammar h2 { font-size: 18px; }
-.topic { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 12px; padding-top: 12px; border-top: var(--border); }
-.topic .badge { margin-left: 8px; }
-.topic .actions { margin: 0; }
-.review-top h2 { flex: 1; font-size: 22px; }
-.review-top h2:focus, .question:focus { outline: none; }
-.lesson { padding: 24px 28px; background: var(--card); border: var(--border); border-radius: var(--radius); }
-.lesson section + section { margin-top: 24px; }
-.lesson h3 { font-size: 18px; color: var(--accent); }
-.lesson ul { margin: 0; padding: 0; list-style: none; }
-.lesson li { display: grid; grid-template-columns: 2fr 3fr; gap: 2px 20px; padding: 8px 0; }
-.lesson li + li { border-top: var(--border); }
-.quiz { justify-content: flex-start; text-align: left; }
-.question { font-size: 22px; line-height: 1.5; }
-.blank.filled { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-.choices { display: grid; gap: 8px; margin-top: 22px; }
-.choices button { display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 18px; text-align: left; }
-.choices button:disabled { cursor: default; color: inherit; border-color: var(--soft); }
-.choices .verdict { flex: none; margin-left: auto; font-size: 14px; font-weight: 700; }
-.choices button.right { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.choices button.right .muted { color: inherit; }
-.choices button.wrong { background: var(--soft); border: 2px dashed var(--muted); }
-.explanation:not(:empty) { margin-top: 20px; padding-top: 16px; border-top: var(--border); }
-.explanation p + p { margin-top: 8px; }
-
 /* Patterns of words, such as "tend to 原V". */
 .usage { margin: 0; padding: 0; list-style: none; }
 .usage li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding: 2px 0; }
@@ -164,11 +137,6 @@ mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 3
   #today .mascot { width: 104px; height: 104px; }
   .flashcard { padding: 28px 18px; }
   .flashcard .review-word { font-size: 36px; }
-  .lesson { padding: 20px 18px; }
-  .lesson li { grid-template-columns: 1fr; }
-  .question { font-size: 19px; }
-  /* Room for long words. Screen readers still read it. */
-  .verdict span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }

@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeBackup, mergeEntry, readBackup } from '../extension/lib/backup.js';
-import { answerQuestion } from '../extension/lib/grammar.js';
 import { answer, saveWord } from '../extension/lib/schedule.js';
 
 const day = (n) => new Date(2026, 11, n, 12).getTime();
@@ -12,11 +11,19 @@ const online = { english: null, examples: [{ en: 'An invoice.', zh: '發票。',
 
 test('a backup holds words, sentences, schedule, answers and settings', () => {
   const mine = { ...answer(word('One.', day(1)), true, day(2)), online };
-  const grammar = { 'pos-01': answerQuestion(undefined, false, day(2)) };
-  const { entries, settings, savedAt } = readBackup(makeBackup([mine], { exam: 'b', look: { style: 'animals' }, limit: 50, trigger: 'alt', offSites: ['example.com'], grammar }, day(3)));
+  const { entries, settings, savedAt } = readBackup(makeBackup([mine], { exam: 'b', look: { style: 'animals' }, limit: 50, trigger: 'alt', offSites: ['example.com'] }, day(3)));
   assert.deepEqual(entries, [mine]);
-  assert.deepEqual(settings, { exam: 'b', look: { style: 'animals' }, limit: 50, trigger: 'alt', offSites: ['example.com'], grammar });
+  assert.deepEqual(settings, { exam: 'b', look: { style: 'animals' }, limit: 50, trigger: 'alt', offSites: ['example.com'] });
   assert.equal(savedAt, day(3));
+});
+
+test('a backup of v0.18 to v0.20 with answers to grammar questions can be restored, without them', () => {
+  const grammar = { 'pos-01': { status: 'learning', review: { step: 1, due: '2026-12-30', answers: [{ at: day(1), remembered: false }] } } };
+  const mine = { ...word('One.', day(1)), online: null };
+  const { entries, settings } = readBackup(makeBackup([mine], { exam: 'b', grammar }, day(2)));
+  assert.deepEqual(entries, [mine]);
+  assert.equal(settings.exam, 'b');
+  assert.ok(!('grammar' in settings));
 });
 
 test('a file that is not a valid backup is refused with a reason', () => {
