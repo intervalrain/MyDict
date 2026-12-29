@@ -1,0 +1,85 @@
+# MyDict
+
+[English](README.md) | 繁體中文
+
+[![Test](https://github.com/intervalrain/MyDict/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/intervalrain/MyDict/actions/workflows/test.yml)
+[![Latest release](https://img.shields.io/github/v/release/intervalrain/MyDict)](https://github.com/intervalrain/MyDict/releases/latest)
+[![License](https://img.shields.io/github/license/intervalrain/MyDict)](LICENSE)
+
+給英文學習者的 Chrome / Edge 擴充功能：在任何網頁雙擊單字就能查詞意，想學的字自己存起來。多益與托福單字會有標記。
+
+![單字卡片](docs/card.png)
+
+存下的字會進到你自己的字庫，並附上當時看到的原句：
+
+![字庫](docs/library.png)
+
+## 功能
+
+- **小卡片**：繁體中文詞意、音標、發音、英文解釋與例句。遇到 `invoices` 這類變化形，可以一鍵切到原形。
+- **自己決定要存什麼**：按下「儲存」才會記錄，並一起存下原句與網址。
+- **多益與托福**：單字會有標記，字庫可以依考試篩選。
+- **字庫**：點擴充功能圖示打開。可搜尋、排序、標為已學會、刪除（可復原），以及匯出 CSV（可匯入 Anki）。
+
+介面為繁體中文。
+
+## 安裝
+
+1. 從 [Releases](https://github.com/intervalrain/MyDict/releases) 下載 zip 並解壓縮到固定的資料夾（或直接 clone 這個 repo）。
+2. 打開 `chrome://extensions`（Edge：`edge://extensions`），開啟「開發人員模式」。
+3. 「載入未封裝項目」，選這個資料夾（用 clone 的話，選裡面的 `extension` 資料夾）。
+4. 重新整理已開著的網頁，再雙擊任一英文單字。
+
+不需要 build。**移除擴充功能會一併刪除字庫**，請先匯出。
+
+## 隱私
+
+字庫只存在你的瀏覽器裡。雙擊時只會把那個單字送到 Free Dictionary API 與 Tatoeba，不會送出頁面上的其他內容。詳見 [PRIVACY.md](PRIVACY.md)
+
+## 架構
+
+Manifest V3，不需要 build，也沒有相依套件。
+
+```
+extension/content.js          雙擊、找出原句、顯示卡片
+extension/background.js       查詢、快取、儲存、發音
+extension/library.html        字庫頁
+extension/offscreen.js        播放音檔（網頁可能會擋音檔）
+extension/lib/dictionary.js   內建字典與網路來源
+extension/lib/db.js           IndexedDB：存下的字與查過的結果
+extension/lib/csv.js          匯出 CSV
+extension/data/               字典檔 a.json 到 z.json
+scripts/build_data.py         用 ECDICT 與多益字表產生 extension/data
+scripts/build_icons.py        把 design/*.svg 轉成 extension/icons
+```
+
+## 開發
+
+需要 Node.js 24。測試不會連到任何字典服務：
+
+```
+npm test
+```
+
+要重建字典，先從 ECDICT 下載 `ecdict.csv`，把 TOEIC Service List 的「lemmatized for teaching」檔存成 `tsl.csv`，並安裝 `opencc`：
+
+```
+python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
+```
+
+## 參與開發
+
+功能需求與進度都在 [issues](https://github.com/intervalrain/MyDict/issues) 與 [milestones](https://github.com/intervalrain/MyDict/milestones) 上追蹤。從挑選 issue 到合併的完整步驟：[CONTRIBUTING.md](CONTRIBUTING.md)
+
+## 資料來源與授權
+
+程式碼採用 [MIT License](LICENSE)。`extension/data/` 裡的字典檔採用 CC BY-SA 4.0，見[授權說明](extension/data/LICENSE.txt)。
+
+| 內容 | 來源 | 授權 |
+| --- | --- | --- |
+| 中文詞意、音標、托福標記 | [ECDICT](https://github.com/skywind3000/ECDICT)，轉為繁體 | MIT |
+| 多益標記 | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list)，Browne, C. & Culligan, B. | CC BY-SA 4.0 |
+| 英文解釋、發音 | [Free Dictionary API](https://dictionaryapi.dev)，來自 Wiktionary | CC BY-SA |
+| 例句 | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
+
+多益字表約 1,250 字，不含最基本的 2,800 字，所以很常見的字不會標記。兩份字表都不是 ETS 官方字表。TOEIC 與 TOEFL 是 ETS 的註冊商標，本專案未經 ETS 認可或核准。

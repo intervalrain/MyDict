@@ -1,32 +1,85 @@
 # MyDict
 
-Chrome extension：雙擊網頁上的英文單字，看中文詞意、音標、發音、英文解釋與例句，按「儲存」存進自己的字庫。多益／托福單字會有標記。
+English | [繁體中文](README.zh-TW.md)
 
-## 安裝
+[![Test](https://github.com/intervalrain/MyDict/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/intervalrain/MyDict/actions/workflows/test.yml)
+[![Latest release](https://img.shields.io/github/v/release/intervalrain/MyDict)](https://github.com/intervalrain/MyDict/releases/latest)
+[![License](https://img.shields.io/github/license/intervalrain/MyDict)](LICENSE)
 
-1. 打開 `chrome://extensions`，開啟右上角「開發人員模式」
-2. 按「載入未封裝項目」，選 `extension/` 資料夾
-3. 重新整理已開著的網頁，雙擊任一英文單字；點工具列圖示可打開字庫
+A Chrome and Edge extension for Chinese-speaking English learners: double-click a word on any page to see what it means, and save the ones you want to learn. TOEIC and TOEFL words are marked.
 
-更新時按「重新載入」。**移除 extension 會一併刪除字庫**，請先匯出 CSV。
+![The card of a word](docs/card.png)
 
-## 隱私
+Saved words go to your own library, with the sentence you found them in:
 
-字庫（單字、原句、網址）只存在本機 IndexedDB。雙擊時，會把該**單字**送到 Free Dictionary API 與 Tatoeba 查詢，不送原句和網址。
+![The word library](docs/library.png)
 
-## 開發
+## Features
 
-`npm test` 跑單元測試，不需安裝套件。重建內建字典（需要 `brew install opencc`）：
+- **Card**: Traditional Chinese meaning, phonetics, pronunciation, English definitions and example sentences. For an inflected form such as `invoices`, one button opens the base form.
+- **You choose what to save**: nothing is recorded until you press Save (儲存). The sentence and the page address are saved with the word.
+- **TOEIC and TOEFL**: words are tagged, and the library can be filtered by exam.
+- **Library**: click the extension's icon. Search, sort, mark as learned, delete with undo, and export to CSV, which Anki can import.
 
-    python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
+The interface is in Traditional Chinese.
 
-## 資料來源與授權
+## Install
 
-| 內容 | 來源 | 授權 |
-|---|---|---|
-| 中文詞意、音標、托福標記 | [ECDICT](https://github.com/skywind3000/ECDICT)，轉為繁體 | MIT, © 2025 Linwei |
-| 多益標記 | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list), Browne, C. & Culligan, B. | CC BY-SA 4.0 |
-| 英文解釋、發音 | [Free Dictionary API](https://dictionaryapi.dev)／Wiktionary | CC BY-SA |
-| 例句 | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
+1. Download the zip from [Releases](https://github.com/intervalrain/MyDict/releases) and extract it to a folder you will keep (or clone this repository).
+2. Open `chrome://extensions` (`edge://extensions` in Edge) and turn on "Developer mode".
+3. Choose "Load unpacked" and select that folder (in a clone, its `extension` folder).
+4. Reload the pages you have open, then double-click an English word.
 
-多益標記是「基礎 2,800 字以外、多益常見」的約 1,250 字，所以很基本的字不會標。兩份考試字表都不是 ETS 官方字表。
+There is nothing to build. **Removing the extension deletes your library**, so export it first.
+
+## Privacy
+
+Your library stays in your browser. A double-click sends that word, and nothing else from the page, to the Free Dictionary API and Tatoeba. Details: [PRIVACY.md](PRIVACY.md)
+
+## Architecture
+
+Manifest V3, without a build step or dependencies.
+
+```
+extension/content.js          double-click, find the sentence, show the card
+extension/background.js       lookups, cache, saving, pronunciation
+extension/library.html        the word library page
+extension/offscreen.js        plays audio, because pages may block it
+extension/lib/dictionary.js   bundled dictionary and web sources
+extension/lib/db.js           IndexedDB: saved words and cached answers
+extension/lib/csv.js          CSV export
+extension/data/               dictionary files a.json to z.json
+scripts/build_data.py         builds extension/data from ECDICT and the TOEIC list
+scripts/build_icons.py        renders design/*.svg to extension/icons
+```
+
+## Development
+
+You need Node.js 24. The tests never contact the dictionary services:
+
+```
+npm test
+```
+
+To rebuild the dictionary, download `ecdict.csv` from ECDICT and the "lemmatized for teaching" file of the TOEIC Service List as `tsl.csv`, and install `opencc`:
+
+```
+python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
+```
+
+## Contributing
+
+Features and progress are tracked in [issues](https://github.com/intervalrain/MyDict/issues) and [milestones](https://github.com/intervalrain/MyDict/milestones). All steps from picking an issue to the merge: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+## Sources and licenses
+
+The code is under the [MIT License](LICENSE). The dictionary files in `extension/data/` are under CC BY-SA 4.0: see [their notice](extension/data/LICENSE.txt).
+
+| Content | Source | License |
+| --- | --- | --- |
+| Chinese meanings, phonetics, TOEFL tags | [ECDICT](https://github.com/skywind3000/ECDICT), converted to Traditional Chinese | MIT |
+| TOEIC tags | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list), Browne, C. & Culligan, B. | CC BY-SA 4.0 |
+| English definitions, pronunciation | [Free Dictionary API](https://dictionaryapi.dev), from Wiktionary | CC BY-SA |
+| Example sentences | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
+
+The TOEIC list holds about 1,250 words beyond the 2,800 most basic ones, so very common words are not tagged. Neither list is an official ETS list. TOEIC and TOEFL are registered trademarks of ETS. This project is not endorsed or approved by ETS.
