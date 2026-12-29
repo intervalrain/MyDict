@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { lookupLocal } from '../extension/lib/dictionary.js';
 import { highlight } from '../extension/lib/highlight.js';
-import { answer, dayOf, dueWords, isDue, restart, saveWord } from '../extension/lib/schedule.js';
+import { answer, dayOf, daysUntil, dueWords, isDue, restart, saveWord } from '../extension/lib/schedule.js';
 
 const at = (day, hour = 12, minute = 0) => new Date(2026, 11, day, hour, minute).getTime(); // December 2026
 const entry = { word: 'invoice', zh: '發票', exams: 'b' };
@@ -81,4 +81,14 @@ test('the word is highlighted in its sentence, also when inflected', async () =>
   assert.deepEqual(await hits('She left early.', 'leave'), ['left']);
   assert.deepEqual(await hits("The company's plan", 'company'), ["company's"]);
   assert.deepEqual(await hits('', 'company'), []);
+});
+
+test('a word says in how many days it is reviewed', () => {
+  const word = saved(at(28));
+  assert.equal(daysUntil(word, at(28, 23)), 1);
+  assert.equal(daysUntil(word, at(29)), 0);
+  assert.equal(daysUntil(word, at(35)), 0, 'overdue');
+  assert.equal(daysUntil({ ...word, review: { step: 5, due: '2027-01-28', answers: [] } }, at(29)), 30);
+  assert.equal(daysUntil({ ...word, status: 'known' }, at(29)), Infinity);
+  assert.equal(daysUntil({ ...word, review: undefined }, at(28)), 0, 'saved before reviews existed');
 });

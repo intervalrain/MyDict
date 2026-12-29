@@ -5,11 +5,19 @@ import { highlight } from './lib/highlight.js';
 import { answer } from './lib/schedule.js';
 import { loadShard } from './lib/shards.js';
 
+function mascot(mood) {
+  const node = el('div', 'mascot');
+  node.dataset.mood = mood;
+  node.ariaHidden = 'true';
+  return node;
+}
+
 /** Review `records` in `box`, one card at a time. Resolves when the user is done or leaves. */
 export function review(box, records) {
   const queue = [...records];
   const forgotten = new Set();
   let done = 0;
+  let mood = 'ready';
   let turned = false;
   let busy = false;
   let left = false;
@@ -40,6 +48,7 @@ export function review(box, records) {
         box.querySelector('[role=alert]').textContent = '沒有存到這次的回答，請再按一次。';
         return;
       }
+      mood = remembered ? 'remembered' : 'forgotten';
       if (remembered) done += 1;
       else {
         forgotten.add(record.word);
@@ -60,11 +69,13 @@ export function review(box, records) {
       const turn = button('看答案', flip, 'primary');
       box.replaceChildren(
         el('div', 'review-top',
+          Object.assign(document.createElement('progress'), { max: records.length, value: done, ariaLabel: '進度' }),
           el('span', 'muted', `${done} / ${records.length}`, forgotten.has(record.word) && '　再考一次'),
           button('結束', leave)),
+        el('div', 'review-mascot', mascot(mood)),
         el('div', 'flashcard',
           el('h2', 'review-word', record.word),
-          sentence && el('p', 'review-sentence', ...parts.map((p) => (p.hit ? el('mark', '', p.text) : p.text)))),
+          sentence && el('p', 'review-sentence english', ...parts.map((p) => (p.hit ? el('mark', '', p.text) : p.text)))),
         el('div', 'review-actions', turn),
         el('p', 'muted keys', '空白鍵：看答案　Esc：結束'));
       turn.focus();
@@ -80,9 +91,10 @@ export function review(box, records) {
       const back = el('div', 'review-back',
         el('p', 'muted', phonetic, ' ', button('🔊 發音', play)),
         el('p', 'zh', record.zh || english?.meanings[0]?.definitions[0]?.text || '內建字典沒有這個字的中文。'),
-        example && el('p', '', el('span', 'muted', '例句　'), example.en, example.zh && el('br'), example.zh && el('span', 'muted', example.zh)));
+        example && el('p', '', el('span', 'english', example.en), example.zh && el('br'), example.zh && el('span', 'muted', example.zh)));
       back.tabIndex = -1;
       box.querySelector('.flashcard').append(back);
+      box.querySelector('.flashcard').classList.add('turned');
       box.querySelector('.review-actions').replaceChildren(
         button('忘了', () => reply(false)), button('記得', () => reply(true), 'primary'));
       const alert = el('p', '');
@@ -93,7 +105,7 @@ export function review(box, records) {
 
     function finish() {
       const back = button('回字庫', leave, 'primary');
-      box.replaceChildren(el('div', 'flashcard',
+      box.replaceChildren(el('div', 'flashcard', mascot('done'),
         el('h2', '', '今天複習完了！'),
         el('p', '', `複習了 ${records.length} 個字`, forgotten.size > 0 && `，忘了的 ${forgotten.size} 個明天會再出現`, '。')),
       el('div', 'review-actions', back));

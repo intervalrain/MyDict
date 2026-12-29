@@ -5,40 +5,62 @@
 <title>VocabMon 單字怪｜我的字庫</title>
 <link rel="icon" href="icons/32.png">
 <link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="styles/simple/style.css" id="style">
+<script src="look.js"></script>
 <section id="review" aria-label="複習"></section>
 <div id="library">
-<header>
-  <h1>我的字庫</h1>
-  <p id="summary"></p>
-  <label id="mode-label" hidden>準備考試
-    <select id="mode"><option value="">不指定</option></select>
-  </label>
-  <button id="start" class="primary" hidden></button>
-</header>
-<section id="welcome" aria-labelledby="welcome-title" hidden>
-  <h2 id="welcome-title">你在準備什麼考試？</h2>
-  <p>這個考試的單字會優先並突顯，其他單字也都會保留。之後可以隨時切換。</p>
-  <div id="choices" class="actions"></div>
-  <p class="muted">怎麼存單字：在任何英文網頁<strong>雙擊單字</strong>，再按小卡片上的<strong>「儲存」</strong>。安裝前就開著的網頁要先重新整理。</p>
-</section>
-<div class="tools">
-  <input id="search" type="search" placeholder="搜尋單字或中文" aria-label="搜尋單字或中文">
-  <select id="exam" aria-label="考試">
-    <option value="">全部單字</option>
-  </select>
-  <select id="status" aria-label="學習狀態">
-    <option value="">全部狀態</option><option value="learning">學習中</option><option value="known">已學會</option>
-  </select>
-  <select id="sort" aria-label="排序">
-    <option value="new">最近儲存</option><option value="az">A–Z</option>
-  </select>
-  <button id="export">匯出 CSV</button>
+  <header class="bar">
+    <img src="icons/128.png" alt="" width="36" height="36">
+    <h1>VocabMon <span>單字怪</span></h1>
+    <button id="open-settings">設定</button>
+  </header>
+
+  <section id="welcome" aria-labelledby="welcome-title" hidden>
+    <h2 id="welcome-title">你在準備什麼考試？</h2>
+    <p>這個考試的單字會優先並突顯，其他單字也都會保留。之後可以在「設定」切換。</p>
+    <div id="choices" class="actions"></div>
+  </section>
+
+  <section id="today" aria-labelledby="today-title">
+    <div>
+      <h2 id="today-title"></h2>
+      <p id="today-text"></p>
+      <button id="start" class="primary">開始複習</button>
+    </div>
+    <div class="mascot" id="today-mascot" aria-hidden="true"></div>
+  </section>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="搜尋單字或中文" aria-label="搜尋單字或中文">
+    <select id="status" aria-label="學習狀態">
+      <option value="">全部狀態</option><option value="learning">學習中</option><option value="known">已學會</option>
+    </select>
+    <select id="sort" aria-label="排序">
+      <option value="new">最近儲存</option><option value="due">最快複習</option><option value="az">A–Z</option>
+    </select>
+  </div>
+  <div id="filters" role="group" aria-label="考試"></div>
+  <div id="notice" role="status"></div>
+  <main id="list"></main>
+
+  <footer>
+    中文詞意：ECDICT（MIT）。英文解釋與發音：Free Dictionary API／Wiktionary（CC BY-SA）。例句：Tatoeba（CC BY）。<br>
+    多益字表：TOEIC Service List, Browne, C. &amp; Culligan, B.（CC BY-SA 4.0）。托福與雅思標記來自 ECDICT。皆非官方字表。
+  </footer>
 </div>
-<main id="list"></main>
-<footer>
-  中文詞意：ECDICT（MIT）。英文解釋與發音：Free Dictionary API／Wiktionary（CC BY-SA）。例句：Tatoeba（CC BY）。<br>
-  多益字表：TOEIC Service List, Browne, C. &amp; Culligan, B.（CC BY-SA 4.0）。托福與雅思標記來自 ECDICT。皆非官方字表。
-</footer>
-</div>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog">
+    <div class="bar"><h2 id="settings-title">設定</h2><button>完成</button></div>
+    <h3>學習</h3>
+    <p class="setting"><span>學習語言</span><span>英文</span></p>
+    <fieldset id="set-exam"><legend>準備考試</legend></fieldset>
+    <h3>外觀</h3>
+    <fieldset id="set-style"><legend>風格</legend></fieldset>
+    <fieldset id="set-scheme"><legend>明暗</legend></fieldset>
+    <h3>資料</h3>
+    <p class="setting"><span>把字庫存成試算表，也能匯入 Anki</span><button type="button" id="export">匯出 CSV</button></p>
+  </form>
+</dialog>
 <script type="module" src="library.js"></script>
 </html>

@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { STYLES, cardColors, lookOf } from '../extension/lib/styles.js';
+
+const file = (path) => new URL(`../extension/${path}`, import.meta.url);
+const css = (id) => readFileSync(file(`styles/${id}/style.css`), 'utf8');
+
+function contrast(a, b) {
+  const [x, y] = [a, b].map((hex) => {
+    const [r, g, bl] = hex.match(/[0-9a-f]{2}/gi).map((h) => parseInt(h, 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  }).sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+}
+
+/** The value of a color variable for light (0) or dark (1). */
+function color(text, name, scheme) {
+  const value = text.match(new RegExp(`--${name}: (light-dark\\((#\\w{6}), (#\\w{6})\\)|#\\w{6});`));
+  assert.ok(value, `--${name} is a color`);
+  return value[2 + scheme] ?? value[1];
+}
+
+const PAIRS = [['text', 'page'], ['text', 'card'], ['text', 'soft'], ['text', 'mark'], ['muted', 'page'], ['muted', 'card'], ['muted', 'soft'],
+  ['accent', 'card'], ['accent', 'soft'], ['on-accent', 'accent'], ['on-hero', 'hero'], ['on-action', 'action']];
+const CARD_PAIRS = [['text', 'bg'], ['muted', 'bg'], ['accent', 'bg'], ['accent', 'soft']];
+
+for (const { id, card } of STYLES) {
+  test(`${id}: text can be read, in light and dark`, () => {
+    for (const scheme of [0, 1]) {
+      for (const [text, back] of PAIRS) {
+        const ratio = contrast(color(css(id), text, scheme), color(css(id), back, scheme));
+        assert.ok(ratio >= 4.5, `${text} on ${back}, ${scheme ? 'dark' : 'light'}: ${ratio.toFixed(2)}`);
+      }
+      for (const [text, back] of CARD_PAIRS) {
+        const ratio = contrast(card[text][scheme], card[back][scheme]);
+        assert.ok(ratio >= 4.5, `card: ${text} on ${back}, ${scheme ? 'dark' : 'light'}: ${ratio.toFixed(2)}`);
+      }
+    }
+  });
+
+  test(`${id}: has a picture for every mood, and loads nothing from the network`, () => {
+    const text = css(id);
+    for (const mood of ['ready', 'done', 'empty', 'remembered', 'forgotten']) {
+      const url = text.match(new RegExp(`--mascot-${mood}: url\\(/(styles/${id}/[\\w-]+\\.svg)\\)`))?.[1];
+      assert.ok(url && existsSync(file(url)), mood);
+    }
+    assert.doesNotMatch(text, /https?:|@import/);
+  });
+}
+
+test('an unknown or missing look falls back to the simple style', () => {
+  assert.deepEqual(lookOf(undefined), { style: 'simple', scheme: '' });
+  assert.deepEqual(lookOf({ style: 'gone', scheme: 'pink' }), { style: 'simple', scheme: '' });
+  assert.deepEqual(lookOf({ scheme: 'dark' }), { style: 'simple', scheme: 'dark' });
+  assert.match(cardColors(lookOf()), /--bg: light-dark\(#ffffff, #20253a\);/);
+});
