@@ -1,0 +1,19 @@
+@import "/fonts/fonts.css";
+:root {
+  --page: light-dark(#f7f3e8, #17211c); --card: light-dark(#fffdf7, #212e27); --text: light-dark(#2b211b, #f3efe3);
+  --muted: light-dark(#62574c, #b7c2b6); --line: light-dark(#14684a, #4f7a66); --soft: light-dark(#e3f0e4, #2d463a);
+  --accent: light-dark(#14684a, #8fd9b4); --on-accent: light-dark(#ffffff, #0c2b1e);
+  --hero: light-dark(#14684a, #10513a); --on-hero: #ffffff; --action: #ffb52e; --on-action: #2b211b;
+  --mark: light-dark(#ffd7a8, #6b4a1c);
+  --font: "Comic Mono", "WenKai Mono", monospace; --font-word: var(--font); --font-phonetic: "WenKai Mono", monospace;
+  --radius: 14px; --radius-small: 10px; --border: 2px solid var(--line); --turn: shake .45s ease-out;
+  --review-mascot: flex;
+  --hero-art: linear-gradient(90deg, var(--hero) 45%, transparent 85%), url(/styles/boba/grille.svg) center / 44px;
+  /* Full paths: a relative one would be looked up next to library.css, which uses it. */
+  --mascot-ready: url(/styles/boba/ready.svg); --mascot-done: url(/styles/boba/done.svg); --mascot-empty: url(/styles/boba/empty.svg); --mascot-remembered: url(/styles/boba/remembered.svg); --mascot-forgotten: url(/styles/boba/forgotten.svg);
+}
+.mascot[data-mood=ready] { animation: slosh 3s ease-in-out infinite; }
+.mascot:is([data-mood=done], [data-mood=remembered]) { animation: slosh .3s ease-in-out 3; }
+.mascot[data-mood=forgotten] { animation: slosh 1s ease-in-out; }
+@keyframes shake { 0% { opacity: .3; } 25% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.2deg); } 75% { transform: rotate(-.6deg); } }
+@keyframes slosh { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }

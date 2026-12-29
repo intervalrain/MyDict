@@ -29,7 +29,7 @@
 - **考試模式**：選擇多益、托福或雅思，該考試的標記會優先並突顯。其他單字都會留在字庫，也可以依考試篩選。
 - **Flashcard 複習**：新的字隔天開始考。每次答「記得」，就隔更久再考：1、3、7、14、30 天。忘了的字當次會再考一次，隔天也會再考。全部都能用鍵盤操作。
 - **字庫**：點擴充功能圖示打開。直接看到今天要複習幾個字、每個字下次何時複習。可搜尋、排序、標為已學會、刪除（可復原）。
-- **設定**：切換考試、選擇風格（簡單，或有水獺陪伴的動物世界）與淺色或深色，以及匯出 CSV（可匯入 Anki）。
+- **設定**：切換考試、選擇六種風格（簡單、動物世界、兩款手繪、兩款台系）與淺色或深色，以及匯出 CSV（可匯入 Anki）。
 
 介面為繁體中文。
 
@@ -66,8 +66,10 @@ extension/lib/migrate.js      把舊版存的字更新成新格式
 extension/lib/exams.js        支援的考試與標記
 extension/lib/csv.js          匯出 CSV
 extension/styles/             每種風格一個資料夾：顏色、字型、圖片
+extension/fonts/              手寫等寬字型
 extension/data/               字典檔 a.json 到 z.json
 scripts/build_data.py         用 ECDICT 與多益字表產生 extension/data
+scripts/build_fonts.py        把字型裁切成需要的字
 scripts/build_icons.py        把 design/*.svg 轉成 extension/icons
 ```
 
@@ -91,7 +93,7 @@ python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 
 ## 資料來源與授權
 
-程式碼採用 [MIT License](LICENSE)。`extension/data/` 裡的字典檔採用 CC BY-SA 4.0，見[授權說明](extension/data/LICENSE.txt)。
+程式碼採用 [MIT License](LICENSE)。`extension/data/` 裡的字典檔採用 CC BY-SA 4.0，見[授權說明](extension/data/LICENSE.txt)。字型採用各自的授權，附在 `extension/fonts/`。
 
 | 內容 | 來源 | 授權 |
 | --- | --- | --- |
@@ -99,5 +101,7 @@ python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 | 多益標記 | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list)，Browne, C. & Culligan, B. | CC BY-SA 4.0 |
 | 英文解釋、發音 | [Free Dictionary API](https://dictionaryapi.dev)，來自 Wiktionary | CC BY-SA |
 | 例句 | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
+| 字型 | [霞鶩文楷 Mono TC](https://github.com/lxgw/LxgwWenkaiTC)（裁切版） | OFL 1.1 |
+| 字型 | [Comic Mono](https://github.com/dtinth/comic-mono-font)（裁切版） | MIT |
 
 多益字表約 1,250 字，不含最基本的 2,800 字，所以很常見的字不會標記。這些字表都不是官方字表。TOEIC 與 TOEFL 是 ETS 的註冊商標，IELTS 是其所有者的商標，本專案未經上述單位認可或核准。

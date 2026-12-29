@@ -1,0 +1,4 @@
+/* Handwritten and monospaced. Comic Mono has no Chinese and no phonetics, which come from WenKai. */
+@font-face { font-family: "Comic Mono"; src: url(comic-mono.woff2); }
+@font-face { font-family: "Comic Mono"; font-weight: 700; src: url(comic-mono-bold.woff2); }
+@font-face { font-family: "WenKai Mono"; src: url(wenkai-mono-tc.woff2); }

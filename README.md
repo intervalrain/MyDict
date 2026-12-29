@@ -29,7 +29,7 @@ With the Animals style, an otter keeps you company:
 - **Exam mode**: choose TOEIC, TOEFL or IELTS, and the tag of that exam comes first and stands out. Your other words always stay in the library, which can be filtered by exam.
 - **Flashcards**: a new word is asked on the next day. Each time you remember it, it returns later: after 1, 3, 7, 14 and 30 days. A forgotten word is asked again in the same review and on the next day. Everything works with the keyboard.
 - **Library**: click the extension's icon. It shows how many words to review today and when each word returns. Search, sort, mark as learned, and delete with undo.
-- **Settings**: change the exam, choose a style (Simple, or Animals with an otter) and light or dark, and export to CSV, which Anki can import.
+- **Settings**: change the exam, choose one of six styles (Simple, Animals, two Hand-drawn and two Taiwanese ones) and light or dark, and export to CSV, which Anki can import.
 
 The interface is in Traditional Chinese.
 
@@ -66,8 +66,10 @@ extension/lib/migrate.js      brings words of older versions up to date
 extension/lib/exams.js        the exams and their tags
 extension/lib/csv.js          CSV export
 extension/styles/             one folder per style: colors, fonts, pictures
+extension/fonts/              handwritten, monospaced fonts
 extension/data/               dictionary files a.json to z.json
 scripts/build_data.py         builds extension/data from ECDICT and the TOEIC list
+scripts/build_fonts.py        cuts the fonts down to the characters needed
 scripts/build_icons.py        renders design/*.svg to extension/icons
 ```
 
@@ -91,7 +93,7 @@ Features and progress are tracked in [issues](https://github.com/intervalrain/Vo
 
 ## Sources and licenses
 
-The code is under the [MIT License](LICENSE). The dictionary files in `extension/data/` are under CC BY-SA 4.0: see [their notice](extension/data/LICENSE.txt).
+The code is under the [MIT License](LICENSE). The dictionary files in `extension/data/` are under CC BY-SA 4.0: see [their notice](extension/data/LICENSE.txt). The fonts keep their own licenses, next to them in `extension/fonts/`.
 
 | Content | Source | License |
 | --- | --- | --- |
@@ -99,5 +101,7 @@ The code is under the [MIT License](LICENSE). The dictionary files in `extension
 | TOEIC tags | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list), Browne, C. & Culligan, B. | CC BY-SA 4.0 |
 | English definitions, pronunciation | [Free Dictionary API](https://dictionaryapi.dev), from Wiktionary | CC BY-SA |
 | Example sentences | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
+| Fonts | [LXGW WenKai Mono TC](https://github.com/lxgw/LxgwWenkaiTC), shortened | OFL 1.1 |
+| Fonts | [Comic Mono](https://github.com/dtinth/comic-mono-font), shortened | MIT |
 
 The TOEIC list holds about 1,250 words beyond the 2,800 most basic ones, so very common words are not tagged. None of the lists is official. TOEIC and TOEFL are registered trademarks of ETS, and IELTS is a trademark of its owners. This project is not endorsed or approved by any of them.
