@@ -29,6 +29,7 @@
 - **詞形變化與詞性家族**：針對多益 Part 5，小卡片與字庫會列出單字的變化（例如 chose、chosen，不規則的以粗體標出）與詞性家族（comply、compliance、compliant），點一下就能查。
 - **韓文**：在韓文網頁雙擊單字，帶著助詞或語尾也查得到，例如 도와요 會打開 돕다。小卡片會顯示中文詞意、發音、漢字、程度、句型與例句。每種語言各有自己的字庫與複習。
 - **日文**：在日文網頁雙擊單字的任何部分，變化過也查得到，例如 食べました 會打開 食べる。小卡片會顯示讀音、中文詞意、JLPT 程度、「～に慣れる」這類常用搭配，以及附翻譯的例句。振假名不會混進去。
+- **用自己的單字練習**：選最多 20 個字，到網站用例句練習。題目在你的瀏覽器裡產生，答錯的字明天會再複習。
 - **每日一句**：打開字庫就有一句附中文翻譯的例句，點句子裡的任何字，就能看意思並存進字庫。
 - **自己決定要存什麼**：按下書籤圖示才會記錄，並一起存下原句與網址。
 - **考試模式**：選擇多益、托福或雅思，該考試的標記會優先並突顯。其他單字都會留在字庫，也可以依考試篩選。
@@ -62,6 +63,8 @@ extension/background.js       查詢、快取、儲存、發音
 extension/library.html        字庫頁
 extension/review.js           複習卡片
 extension/daily.js            每日一句
+extension/practice.js         選擇要到網站練習的單字
+site/                         練習網站，共用 lib/、data/ 與簡單風格
 extension/offscreen.js        播放音檔（網頁可能會擋音檔）
 extension/lib/dictionary.js   內建字典與網路來源
 extension/lib/languages.js    支援的語言，以及各自的考試與程度
@@ -86,6 +89,7 @@ extension/lib/csv.js          匯出 CSV
 extension/styles/             每種風格一個資料夾：顏色、字型、圖片
 extension/fonts/              手寫等寬字型
 extension/data/               字典檔：a.json 到 z.json 是英文，ko/ 是韓文，ja/ 是日文
+scripts/build-site.sh         把練習網站產生到 dist/site
 scripts/build_data.py         用 ECDICT 與多益字表產生 extension/data
 scripts/build_fonts.py        把字型裁切成需要的字
 scripts/build_icons.py        把 design/*.svg 轉成 extension/icons

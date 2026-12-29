@@ -15,6 +15,7 @@ import { SCHEMES, STYLES } from './lib/styles.js';
 import { makeMovable, makeTabs } from './lib/window.js';
 import { TRIGGERS, switchSite } from './lib/trigger.js';
 import { renderDaily } from './daily.js';
+import { choosePractice } from './practice.js';
 import { review } from './review.js';
 
 const $ = (id) => document.getElementById(id);
@@ -169,6 +170,7 @@ function renderToday() {
   $('today-text').textContent = text;
   $('today-mascot').dataset.mood = mood;
   $('start').hidden = !due && !postponed;
+  $('open-practice').hidden = !words.length;
   $('start').textContent = due ? '開始複習' : `再多複習 ${Math.min(MORE, postponed)} 張`;
 }
 
@@ -232,6 +234,7 @@ async function startReview() {
   $('start').focus();
 }
 $('start').onclick = startReview;
+$('open-practice').onclick = () => choosePractice($('practice'), lang, words);
 
 async function chooseMode(code) {
   await putSetting(keyOf('exam', lang), code);
