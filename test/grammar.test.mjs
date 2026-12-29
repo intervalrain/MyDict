@@ -18,6 +18,11 @@ test('no question is in two topics, and labels differ', () => {
   assert.equal(new Set(TOPICS.map((t) => t.label)).size, TOPICS.length);
 });
 
+test('the README names every topic', () => {
+  const readme = readFileSync(new URL('../README.zh-TW.md', import.meta.url), 'utf8');
+  for (const { label } of TOPICS) assert.ok(readme.includes(label), label);
+});
+
 test('answers of one topic do not count for another', () => {
   const progress = Object.fromEntries(list(3).map(({ id }) => [id, answerQuestion(undefined, false, day(1))]));
   assert.equal(topicState(list(3), progress, day(1)).weak, true);

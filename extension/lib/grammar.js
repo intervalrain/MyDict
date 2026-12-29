@@ -6,6 +6,9 @@ export const TOPICS = [
   { id: 'tense', label: '時態' },
   { id: 'agreement', label: '主詞動詞一致' },
   { id: 'passive', label: '主動與被動' },
+  { id: 'verbal', label: '-ing 與 to' },
+  { id: 'participle', label: '分詞' },
+  { id: 'relative', label: '關係子句' },
 ];
 
 export const ROUND = 10; // questions in one round

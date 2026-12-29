@@ -1,0 +1,311 @@
+{
+ "lesson": [
+  {
+   "title": "兩步驟選關係詞",
+   "text": "第一步，看空格前面的名詞是人、事物、地點還是時間。第二步，看空格後面的子句缺什麼。",
+   "items": []
+  },
+  {
+   "title": "後面的子句缺主詞或受詞",
+   "text": "",
+   "items": [
+    {
+     "label": "前面是人：who；當受詞時也可以用 whom",
+     "text": "the engineer *who* designed it"
+    },
+    {
+     "label": "前面是事物：which 或 that",
+     "text": "the laptop *which* we ordered"
+    },
+    {
+     "label": "前面沒有名詞：what",
+     "text": "*What* impressed us was the design."
+    }
+   ]
+  },
+  {
+   "title": "後面緊接名詞，表示「的」",
+   "text": "",
+   "items": [
+    {
+     "label": "人或事物都用 whose",
+     "text": "customers *whose* orders are late"
+    }
+   ]
+  },
+  {
+   "title": "後面的子句已經完整",
+   "text": "",
+   "items": [
+    {
+     "label": "地點：where",
+     "text": "the hotel *where* we stayed"
+    },
+    {
+     "label": "時間：when",
+     "text": "the day *when* the store opens"
+    },
+    {
+     "label": "原因：why",
+     "text": "the reason *why* it was canceled"
+    }
+   ]
+  },
+  {
+   "title": "常見陷阱",
+   "text": "",
+   "items": [
+    {
+     "label": "逗號後面不用 that",
+     "text": "Our office, *which* is new, is nice."
+    },
+    {
+     "label": "介系詞後面用 which 或 whom，不用 that",
+     "text": "the building in *which* we work"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "relative-01",
+   "text": "The engineer ___ designed this bridge won an award.",
+   "answer": "who",
+   "others": [
+    "which",
+    "whose",
+    "whom"
+   ],
+   "zh": "設計這座橋的工程師得獎了。",
+   "why": "前面是人，後面的子句缺主詞，用 who。"
+  },
+  {
+   "id": "relative-02",
+   "text": "The laptop ___ we ordered last week has arrived.",
+   "answer": "which",
+   "others": [
+    "who",
+    "whose",
+    "where"
+   ],
+   "zh": "我們上週訂的筆記型電腦已經到了。",
+   "why": "前面是事物，後面的 ordered 缺受詞，用 which。"
+  },
+  {
+   "id": "relative-03",
+   "text": "The company wants to hire a receptionist ___ can speak Japanese.",
+   "answer": "who",
+   "others": [
+    "which",
+    "whose",
+    "whom"
+   ],
+   "zh": "這家公司想聘請會說日文的接待人員。",
+   "why": "前面是人，後面的 can speak 缺主詞，用 who。"
+  },
+  {
+   "id": "relative-04",
+   "text": "Customers ___ orders are delayed will receive a discount.",
+   "answer": "whose",
+   "others": [
+    "who",
+    "which",
+    "whom"
+   ],
+   "zh": "訂單延誤的顧客將獲得折扣。",
+   "why": "orders 是顧客的訂單，表示「的」，用 whose。"
+  },
+  {
+   "id": "relative-05",
+   "text": "The hotel ___ the conference will be held is near the station.",
+   "answer": "where",
+   "others": [
+    "which",
+    "who",
+    "whose"
+   ],
+   "zh": "舉辦會議的飯店在車站附近。",
+   "why": "前面是地點，後面的子句已經完整，用 where。"
+  },
+  {
+   "id": "relative-06",
+   "text": "The manager with ___ I spoke was very helpful.",
+   "answer": "whom",
+   "others": [
+    "that",
+    "which",
+    "whose"
+   ],
+   "zh": "和我談話的那位經理幫了很大的忙。",
+   "why": "前面是人，空格又在介系詞 with 後面，用 whom。"
+  },
+  {
+   "id": "relative-07",
+   "text": "Our new office, ___ is on the tenth floor, has a great view.",
+   "answer": "which",
+   "others": [
+    "that",
+    "who",
+    "where"
+   ],
+   "zh": "我們的新辦公室在十樓，視野很好。",
+   "why": "前面是事物，後面缺主詞。逗號後面不能用 that。"
+  },
+  {
+   "id": "relative-08",
+   "text": "Friday is the day ___ the new system will be introduced.",
+   "answer": "when",
+   "others": [
+    "which",
+    "who",
+    "whose"
+   ],
+   "zh": "新系統將在星期五推出。",
+   "why": "前面是時間，後面的子句已經完整，用 when。"
+  },
+  {
+   "id": "relative-09",
+   "text": "Ms. Baker is the designer ___ work was shown in the lobby.",
+   "answer": "whose",
+   "others": [
+    "who",
+    "which",
+    "whom"
+   ],
+   "zh": "貝克女士就是作品曾在大廳展出的那位設計師。",
+   "why": "work 是設計師的作品，表示「的」，用 whose。"
+  },
+  {
+   "id": "relative-10",
+   "text": "The report ___ Mr. Wang wrote contains useful data.",
+   "answer": "that",
+   "others": [
+    "who",
+    "whose",
+    "where"
+   ],
+   "zh": "王先生寫的報告有實用的資料。",
+   "why": "前面是事物，後面的 wrote 缺受詞，可以用 that 或 which。"
+  },
+  {
+   "id": "relative-11",
+   "text": "The reason ___ the flight was canceled has not been announced.",
+   "answer": "why",
+   "others": [
+    "which",
+    "who",
+    "whose"
+   ],
+   "zh": "航班取消的原因尚未公布。",
+   "why": "前面是 the reason，後面的子句已經完整，用 why。"
+  },
+  {
+   "id": "relative-12",
+   "text": "The building in ___ we work was renovated last year.",
+   "answer": "which",
+   "others": [
+    "that",
+    "where",
+    "whose"
+   ],
+   "zh": "我們上班的大樓去年整修過。",
+   "why": "前面是事物，介系詞 in 後面用 which，不能用 that。in which 等於 where。"
+  },
+  {
+   "id": "relative-13",
+   "text": "Mr. Santos, ___ joined us in May, will lead the project.",
+   "answer": "who",
+   "others": [
+    "that",
+    "which",
+    "whom"
+   ],
+   "zh": "桑托斯先生五月加入我們，他將帶領這個專案。",
+   "why": "前面是人，後面缺主詞。逗號後面不能用 that。"
+  },
+  {
+   "id": "relative-14",
+   "text": "The city ___ our headquarters is located has a population of two million.",
+   "answer": "where",
+   "others": [
+    "which",
+    "that",
+    "whose"
+   ],
+   "zh": "我們總部所在的城市有兩百萬人口。",
+   "why": "前面是地點，後面的子句已經完整，用 where。"
+  },
+  {
+   "id": "relative-15",
+   "text": "Anyone ___ needs a parking permit should visit the front desk.",
+   "answer": "who",
+   "others": [
+    "which",
+    "whose",
+    "whom"
+   ],
+   "zh": "需要停車證的人，請到櫃檯辦理。",
+   "why": "前面是人，後面的 needs 缺主詞，用 who。"
+  },
+  {
+   "id": "relative-16",
+   "text": "The firm hired three consultants, all of ___ have experience in banking.",
+   "answer": "whom",
+   "others": [
+    "who",
+    "them",
+    "which"
+   ],
+   "zh": "這家公司聘請了三位顧問，他們都有銀行業經驗。",
+   "why": "介系詞 of 後面指人，用 whom。用 them 的話，兩個句子之間就少了連接詞。"
+  },
+  {
+   "id": "relative-17",
+   "text": "The supplier offers a warranty ___ covers all parts for two years.",
+   "answer": "that",
+   "others": [
+    "who",
+    "whose",
+    "where"
+   ],
+   "zh": "這家供應商提供涵蓋所有零件的兩年保固。",
+   "why": "前面是事物，後面的 covers 缺主詞，可以用 that 或 which。"
+  },
+  {
+   "id": "relative-18",
+   "text": "The two women ___ we met in Seoul want to place an order.",
+   "answer": "whom",
+   "others": [
+    "which",
+    "whose",
+    "where"
+   ],
+   "zh": "我們在首爾見到的那兩位女士想要下訂單。",
+   "why": "前面是人，後面的 met 缺受詞，用 whom。"
+  },
+  {
+   "id": "relative-19",
+   "text": "___ impressed the investors most was the simple design.",
+   "answer": "What",
+   "others": [
+    "That",
+    "Which",
+    "Where"
+   ],
+   "zh": "最讓投資人印象深刻的，是簡單的設計。",
+   "why": "前面沒有名詞，子句又缺主詞，用 what，意思是「……的事物」。"
+  },
+  {
+   "id": "relative-20",
+   "text": "The restaurant ___ we usually eat lunch is closed today.",
+   "answer": "where",
+   "others": [
+    "which",
+    "who",
+    "whose"
+   ],
+   "zh": "我們平常吃午餐的餐廳今天沒開。",
+   "why": "前面是地點，後面的 we usually eat lunch 已經完整，用 where。"
+  }
+ ]
+}

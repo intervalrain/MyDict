@@ -1,0 +1,301 @@
+{
+ "lesson": [
+  {
+   "title": "看前面的字",
+   "text": "動詞後面要接 to 還是 -ing，大多由前面那個字決定。把常考的字記成一組一組，看到就能選。",
+   "items": []
+  },
+  {
+   "title": "後面接 to 加原形動詞",
+   "text": "",
+   "items": [
+    {
+     "label": "打算、決定、答應、拒絕",
+     "text": "plan、decide、agree、refuse *to do*"
+    },
+    {
+     "label": "要求或鼓勵某人做",
+     "text": "ask、encourage someone *to do*"
+    },
+    {
+     "label": "it is 加形容詞",
+     "text": "It is important *to read* this."
+    },
+    {
+     "label": "表示目的",
+     "text": "*To start* on time, we arrived early."
+    }
+   ]
+  },
+  {
+   "title": "後面接 -ing",
+   "text": "",
+   "items": [
+    {
+     "label": "避免、完成、建議、介意",
+     "text": "avoid、finish、suggest、mind *doing*"
+    },
+    {
+     "label": "介系詞後面",
+     "text": "for *calling*、by *booking* early"
+    }
+   ]
+  },
+  {
+   "title": "常見陷阱",
+   "text": "",
+   "items": [
+    {
+     "label": "這些 to 是介系詞，後面接 -ing",
+     "text": "look forward to *meeting*、be accustomed to *dealing*"
+    },
+    {
+     "label": "let、make 加人，後面接原形動詞",
+     "text": "let her *choose*"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "verbal-01",
+   "text": "We look forward to ___ you at the conference.",
+   "answer": "meeting",
+   "others": [
+    "meet",
+    "met",
+    "have met"
+   ],
+   "zh": "我們期待在會議上與您見面。",
+   "why": "look forward to 的 to 是介系詞，後面接 -ing。"
+  },
+  {
+   "id": "verbal-02",
+   "text": "The company decided ___ a new office in Taichung.",
+   "answer": "to open",
+   "others": [
+    "opening",
+    "open",
+    "opened"
+   ],
+   "zh": "這家公司決定在台中開設新的辦公室。",
+   "why": "decide 後面接 to 加原形動詞。"
+  },
+  {
+   "id": "verbal-03",
+   "text": "Please avoid ___ the front entrance during the repairs.",
+   "answer": "using",
+   "others": [
+    "to use",
+    "use",
+    "used"
+   ],
+   "zh": "維修期間請避免使用前門。",
+   "why": "avoid 後面接 -ing。"
+  },
+  {
+   "id": "verbal-04",
+   "text": "The manager agreed ___ the deadline by one week.",
+   "answer": "to extend",
+   "others": [
+    "extending",
+    "extend",
+    "extended"
+   ],
+   "zh": "經理同意把期限延長一週。",
+   "why": "agree 後面接 to 加原形動詞。"
+  },
+  {
+   "id": "verbal-05",
+   "text": "Mr. Hall suggested ___ the meeting until Friday.",
+   "answer": "postponing",
+   "others": [
+    "to postpone",
+    "postpone",
+    "postponed"
+   ],
+   "zh": "霍爾先生建議把會議延到星期五。",
+   "why": "suggest 後面接 -ing，不接 to。"
+  },
+  {
+   "id": "verbal-06",
+   "text": "Thank you for ___ our customer service center.",
+   "answer": "contacting",
+   "others": [
+    "contact",
+    "to contact",
+    "contacted"
+   ],
+   "zh": "感謝您聯絡我們的客服中心。",
+   "why": "for 是介系詞，後面的動詞要用 -ing。"
+  },
+  {
+   "id": "verbal-07",
+   "text": "Employees are encouraged ___ the training session.",
+   "answer": "to attend",
+   "others": [
+    "attending",
+    "attend",
+    "attended"
+   ],
+   "zh": "公司鼓勵員工參加這場訓練。",
+   "why": "encourage 人 to 做某事，改成被動後，to 仍然保留。"
+  },
+  {
+   "id": "verbal-08",
+   "text": "Ms. Reed is responsible for ___ the new staff members.",
+   "answer": "training",
+   "others": [
+    "train",
+    "to train",
+    "trained"
+   ],
+   "zh": "里德女士負責訓練新進人員。",
+   "why": "be responsible for 的 for 是介系詞，後面接 -ing。"
+  },
+  {
+   "id": "verbal-09",
+   "text": "The new software makes it easy ___ sales data.",
+   "answer": "to analyze",
+   "others": [
+    "analyzing",
+    "analyze",
+    "analyzed"
+   ],
+   "zh": "新軟體讓分析銷售資料變得容易。",
+   "why": "it 代替後面真正的受詞，也就是 to 加原形動詞。"
+  },
+  {
+   "id": "verbal-10",
+   "text": "The team finished ___ the report just before noon.",
+   "answer": "writing",
+   "others": [
+    "to write",
+    "write",
+    "written"
+   ],
+   "zh": "團隊在快中午時寫完了報告。",
+   "why": "finish 後面接 -ing。"
+  },
+  {
+   "id": "verbal-11",
+   "text": "The director let her assistant ___ the final design.",
+   "answer": "choose",
+   "others": [
+    "to choose",
+    "choosing",
+    "chosen"
+   ],
+   "zh": "主任讓她的助理選擇最後的設計。",
+   "why": "let 人後面接原形動詞，不加 to。"
+  },
+  {
+   "id": "verbal-12",
+   "text": "Customers can save money by ___ their tickets early.",
+   "answer": "booking",
+   "others": [
+    "book",
+    "to book",
+    "booked"
+   ],
+   "zh": "顧客提早訂票可以省錢。",
+   "why": "by 是介系詞，後面接 -ing，表示用什麼方法。"
+  },
+  {
+   "id": "verbal-13",
+   "text": "We plan ___ three more engineers this year.",
+   "answer": "to hire",
+   "others": [
+    "hiring",
+    "hire",
+    "hired"
+   ],
+   "zh": "我們今年打算再聘請三位工程師。",
+   "why": "plan 後面接 to 加原形動詞。"
+  },
+  {
+   "id": "verbal-14",
+   "text": "After a year in this position, Mr. Ito is accustomed to ___ with difficult customers.",
+   "answer": "dealing",
+   "others": [
+    "deal",
+    "dealt",
+    "have dealt"
+   ],
+   "zh": "在這個職位一年後，伊藤先生已經習慣應付難纏的顧客。",
+   "why": "be accustomed to 是「習慣於」，這個 to 是介系詞，後面接 -ing。"
+  },
+  {
+   "id": "verbal-15",
+   "text": "Mr. Grant asked the supplier ___ a sample.",
+   "answer": "to send",
+   "others": [
+    "sending",
+    "send",
+    "sent"
+   ],
+   "zh": "格蘭特先生要求供應商寄一份樣品。",
+   "why": "ask 人後面接 to 加原形動詞。"
+  },
+  {
+   "id": "verbal-16",
+   "text": "___ the event on time, the staff arrived two hours early.",
+   "answer": "To start",
+   "others": [
+    "Start",
+    "Started",
+    "Starts"
+   ],
+   "zh": "為了讓活動準時開始，工作人員提早兩小時到場。",
+   "why": "句首用 to 加原形動詞，表示目的。"
+  },
+  {
+   "id": "verbal-17",
+   "text": "The bank refused ___ the loan without more documents.",
+   "answer": "to approve",
+   "others": [
+    "approving",
+    "approve",
+    "approved"
+   ],
+   "zh": "沒有更多文件，銀行拒絕核准這筆貸款。",
+   "why": "refuse 後面接 to 加原形動詞。"
+  },
+  {
+   "id": "verbal-18",
+   "text": "Would you mind ___ this form before the interview?",
+   "answer": "completing",
+   "others": [
+    "to complete",
+    "complete",
+    "completed"
+   ],
+   "zh": "可以請您在面試前填好這張表格嗎？",
+   "why": "mind 後面接 -ing。"
+  },
+  {
+   "id": "verbal-19",
+   "text": "The company cannot afford ___ another month of production.",
+   "answer": "to lose",
+   "others": [
+    "losing",
+    "lose",
+    "lost"
+   ],
+   "zh": "這家公司無法承受再損失一個月的產量。",
+   "why": "afford 後面接 to 加原形動詞。"
+  },
+  {
+   "id": "verbal-20",
+   "text": "It is important ___ the safety instructions before using the machine.",
+   "answer": "to read",
+   "others": [
+    "read",
+    "reads",
+    "have read"
+   ],
+   "zh": "使用機器前，閱讀安全說明很重要。",
+   "why": "it 是假主詞，真正的主詞是後面的 to 加原形動詞。"
+  }
+ ]
+}

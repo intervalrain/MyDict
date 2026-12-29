@@ -1,0 +1,303 @@
+{
+ "lesson": [
+  {
+   "title": "分詞就是當形容詞用的動詞",
+   "text": "-ing 表示主動或正在進行，-ed（過去分詞）表示被動或已經完成。先問：名詞是做動作的，還是被動作的？",
+   "items": []
+  },
+  {
+   "title": "放在名詞前後",
+   "text": "",
+   "items": [
+    {
+     "label": "名詞被動作：過去分詞",
+     "text": "the *revised* report、products *listed* here"
+    },
+    {
+     "label": "名詞做動作：-ing",
+     "text": "a *growing* market、the man *speaking* now"
+    }
+   ]
+  },
+  {
+   "title": "表達感受的動詞",
+   "text": "",
+   "items": [
+    {
+     "label": "人有這種感受：-ed",
+     "text": "Passengers were *confused*."
+    },
+    {
+     "label": "事物讓人有這種感受：-ing",
+     "text": "The change was *confusing*."
+    }
+   ]
+  },
+  {
+   "title": "句首的分詞",
+   "text": "先看逗號後面的主詞，再判斷主動或被動。",
+   "items": [
+    {
+     "label": "主詞自己做：-ing",
+     "text": "*Reviewing* the contract, he found a mistake."
+    },
+    {
+     "label": "主詞被動作：過去分詞",
+     "text": "*Founded* in 1985, the museum is popular."
+    }
+   ]
+  },
+  {
+   "title": "常見陷阱",
+   "text": "",
+   "items": [
+    {
+     "label": "句子已經有主要動詞，另一個動詞就要改成分詞",
+     "text": "Employees *working* late *must* sign out."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "participle-01",
+   "text": "The ___ report must reach us by Friday.",
+   "answer": "revised",
+   "others": [
+    "revising",
+    "revise",
+    "revises"
+   ],
+   "zh": "修訂後的報告必須在星期五前送到我們這裡。",
+   "why": "報告是被修訂的，用過去分詞修飾 report。"
+  },
+  {
+   "id": "participle-02",
+   "text": "Please read the ___ instructions before you begin.",
+   "answer": "enclosed",
+   "others": [
+    "enclosing",
+    "enclose",
+    "encloses"
+   ],
+   "zh": "開始之前，請閱讀隨附的說明。",
+   "why": "說明是被附上的，用過去分詞。"
+  },
+  {
+   "id": "participle-03",
+   "text": "The results of the test were ___, so the team had to start again.",
+   "answer": "disappointing",
+   "others": [
+    "disappointed",
+    "disappoint",
+    "disappoints"
+   ],
+   "zh": "測試結果令人失望，所以團隊必須重新開始。",
+   "why": "結果是讓人失望的事物，用 -ing。disappointed 用來說人的感受。"
+  },
+  {
+   "id": "participle-04",
+   "text": "Many passengers were ___ by the sudden change of gate.",
+   "answer": "confused",
+   "others": [
+    "confusing",
+    "confuse",
+    "confuses"
+   ],
+   "zh": "突然更換登機門，讓許多乘客感到困惑。",
+   "why": "乘客是感到困惑的人，用過去分詞。"
+  },
+  {
+   "id": "participle-05",
+   "text": "Anyone ___ in the position should contact Ms. Ford.",
+   "answer": "interested",
+   "others": [
+    "interesting",
+    "interest",
+    "interests"
+   ],
+   "zh": "對這個職位有興趣的人，請聯絡福特女士。",
+   "why": "感到有興趣的是人，用 interested。它在這裡修飾前面的 anyone。"
+  },
+  {
+   "id": "participle-06",
+   "text": "The speaker gave an ___ talk on the future of retail.",
+   "answer": "interesting",
+   "others": [
+    "interested",
+    "interest",
+    "interests"
+   ],
+   "zh": "講者針對零售業的未來，做了一場有趣的演講。",
+   "why": "演講是讓人感興趣的事物，用 -ing。"
+  },
+  {
+   "id": "participle-07",
+   "text": "The man ___ to the audience is our new director.",
+   "answer": "speaking",
+   "others": [
+    "spoken",
+    "speaks",
+    "speak"
+   ],
+   "zh": "正在對觀眾說話的那位男士，是我們的新主任。",
+   "why": "主要動詞是 is，所以前面要用分詞修飾 the man。他自己在說話，用 -ing。"
+  },
+  {
+   "id": "participle-08",
+   "text": "The products ___ in this catalog are available online.",
+   "answer": "listed",
+   "others": [
+    "listing",
+    "list",
+    "lists"
+   ],
+   "zh": "這本型錄列出的產品都可以在網路上買到。",
+   "why": "主要動詞是 are。產品是被列出的，用過去分詞修飾 products。"
+  },
+  {
+   "id": "participle-09",
+   "text": "___ the contract, Mr. Lin noticed two mistakes.",
+   "answer": "Reviewing",
+   "others": [
+    "Reviewed",
+    "Review",
+    "Reviews"
+   ],
+   "zh": "林先生審閱合約時，發現了兩個錯誤。",
+   "why": "主詞是 Mr. Lin，審閱是他自己做的，用 -ing。"
+  },
+  {
+   "id": "participle-10",
+   "text": "___ in 1985, the museum attracts visitors from all over the world.",
+   "answer": "Founded",
+   "others": [
+    "Founding",
+    "Founds",
+    "To found"
+   ],
+   "zh": "這座博物館成立於 1985 年，吸引來自世界各地的遊客。",
+   "why": "主詞是 the museum，博物館是被成立的，用過去分詞。"
+  },
+  {
+   "id": "participle-11",
+   "text": "The company offers ___ tours of the factory every Monday.",
+   "answer": "guided",
+   "others": [
+    "guiding",
+    "guide",
+    "guides"
+   ],
+   "zh": "這家公司每週一提供工廠導覽。",
+   "why": "tours 是由人帶領的，用過去分詞。guided tour 是「有專人導覽的參觀」。"
+  },
+  {
+   "id": "participle-12",
+   "text": "Ms. Cole has ten years of experience in a rapidly ___ market.",
+   "answer": "growing",
+   "others": [
+    "grow",
+    "growth",
+    "grows"
+   ],
+   "zh": "柯爾女士在快速成長的市場中有十年經驗。",
+   "why": "空格要修飾 market，又被副詞 rapidly 修飾，所以用分詞。市場自己在成長，用 -ing。"
+  },
+  {
+   "id": "participle-13",
+   "text": "All employees ___ overtime must fill out this form.",
+   "answer": "working",
+   "others": [
+    "worked",
+    "work",
+    "works"
+   ],
+   "zh": "所有加班的員工都必須填寫這張表格。",
+   "why": "主要動詞是 must fill out，前面用分詞修飾 employees。員工自己加班，用 -ing。"
+  },
+  {
+   "id": "participle-14",
+   "text": "The ___ window will be replaced tomorrow.",
+   "answer": "broken",
+   "others": [
+    "broke",
+    "break",
+    "breaks"
+   ],
+   "zh": "破掉的窗戶明天會換新。",
+   "why": "窗戶已經破了，用過去分詞表示已完成的狀態。"
+  },
+  {
+   "id": "participle-15",
+   "text": "The customers were ___ with the quick response.",
+   "answer": "pleased",
+   "others": [
+    "pleasing",
+    "please",
+    "pleases"
+   ],
+   "zh": "顧客對迅速的回覆感到滿意。",
+   "why": "顧客是感到滿意的人，用過去分詞。be pleased with 是「對……感到滿意」。"
+  },
+  {
+   "id": "participle-16",
+   "text": "The long wait at the airport was ___ for everyone.",
+   "answer": "tiring",
+   "others": [
+    "tired",
+    "tire",
+    "tires"
+   ],
+   "zh": "在機場久候，讓每個人都很累。",
+   "why": "等待是讓人疲累的事物，用 -ing。"
+  },
+  {
+   "id": "participle-17",
+   "text": "The documents ___ yesterday must be signed and returned.",
+   "answer": "delivered",
+   "others": [
+    "delivering",
+    "deliver",
+    "delivers"
+   ],
+   "zh": "昨天送達的文件必須簽名並寄回。",
+   "why": "主要動詞是 must be signed。文件是被送來的，用過去分詞。"
+  },
+  {
+   "id": "participle-18",
+   "text": "___ by the positive reviews, the chef opened a second restaurant.",
+   "answer": "Encouraged",
+   "others": [
+    "Encouraging",
+    "Encourage",
+    "Encourages"
+   ],
+   "zh": "受到好評鼓舞，這位主廚開了第二家餐廳。",
+   "why": "主詞是 the chef，後面又有 by，主廚是受到鼓舞的一方，用過去分詞。"
+  },
+  {
+   "id": "participle-19",
+   "text": "The store has a ___ number of parking spaces.",
+   "answer": "limited",
+   "others": [
+    "limiting",
+    "limit",
+    "limits"
+   ],
+   "zh": "這家店的停車位有限。",
+   "why": "數量是受到限制的，用過去分詞。a limited number of 是「數量有限的」。"
+  },
+  {
+   "id": "participle-20",
+   "text": "The report contains several ___ facts about customer habits.",
+   "answer": "surprising",
+   "others": [
+    "surprised",
+    "surprises",
+    "surprisingly"
+   ],
+   "zh": "這份報告有幾項關於顧客習慣的驚人事實。",
+   "why": "事實是讓人驚訝的事物，用 -ing 修飾 facts。"
+  }
+ ]
+}
