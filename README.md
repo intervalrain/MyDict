@@ -18,7 +18,7 @@ Review them as flashcards, a few minutes a day:
 
 ![A flashcard](docs/review.png)
 
-Choose a style that you like, with a character that keeps you company:
+Choose a style that you like: plain icons for the office, or a character that keeps you company:
 
 ![Six styles of the library](docs/styles.png)
 
@@ -29,7 +29,7 @@ Choose a style that you like, with a character that keeps you company:
 - **Exam mode**: choose TOEIC, TOEFL or IELTS, and the tag of that exam comes first and stands out. Your other words always stay in the library, which can be filtered by exam.
 - **Flashcards**: a new word is asked on the next day. Each time you remember it, it returns later: after 1, 3, 7, 14 and 30 days. A forgotten word is asked again in the same review and on the next day. Everything works with the keyboard.
 - **Library**: click the extension's icon. It shows how many words to review today and when each word returns. Search, sort, mark as learned, and delete with undo.
-- **Settings**: change the exam, choose one of seven styles (Simple, Animals, Age of Sail, two Hand-drawn and two Taiwanese ones) and light or dark, and export to CSV, which Anki can import.
+- **Settings**: change the exam, choose one of eight styles (Simple, a plain Office one, Animals, Age of Sail, two Hand-drawn and two Taiwanese ones) and light or dark, and export to CSV, which Anki can import.
 
 The interface is in Traditional Chinese.
 

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { STYLES, cardVariables, lookOf } from '../extension/lib/styles.js';
+import { STYLES, cardVariables, lookOf, wordsOf } from '../extension/lib/styles.js';
 
 const file = (path) => new URL(`../extension/${path}`, import.meta.url);
 const css = (id) => readFileSync(file(`styles/${id}/style.css`), 'utf8');
@@ -79,4 +79,12 @@ test('the hand-drawn, Taiwanese and Age of Sail styles use the handwritten, mono
     assert.match(css(id), /^@import "\/fonts\/fonts\.css";/, id);
     assert.match(css(id), /--font: "Comic Mono", "WenKai Mono", monospace;/, id);
   }
+});
+
+test('the office style has no movement and neutral words, and every style has words for each mood', () => {
+  assert.doesNotMatch(css('office'), /animation|@keyframes|transition/);
+  assert.match(css('office'), /--turn: none;/);
+  assert.equal(wordsOf('office').forgotten, '忘了，稍後再考一次');
+  assert.notDeepEqual(wordsOf('office'), wordsOf('animals'));
+  for (const { id } of STYLES) for (const mood of ['ready', 'remembered', 'forgotten']) assert.ok(wordsOf(id)[mood], `${id} ${mood}`);
 });

@@ -1,0 +1,26 @@
+/* For the office: no character, no movement, and icons that always come with text. */
+:root {
+  --page: light-dark(#f4f5f7, #17191d); --card: light-dark(#ffffff, #212429); --text: light-dark(#1f2630, #e8eaee);
+  --muted: light-dark(#5a6472, #a7aeb9); --line: light-dark(#d9dde3, #3b4048); --soft: light-dark(#eaeff6, #2c333d);
+  --accent: light-dark(#1f558f, #93c0f0); --on-accent: light-dark(#ffffff, #10243a);
+  --hero: light-dark(#ffffff, #212429); --on-hero: light-dark(#1f2630, #e8eaee); --action: light-dark(#1f558f, #93c0f0); --on-action: light-dark(#ffffff, #10243a);
+  --mark: light-dark(#fff0b8, #5c4c17);
+  --font: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif; --font-word: var(--font);
+  --radius: 8px; --radius-small: 6px; --border: 1px solid var(--line); --hero-border: var(--border);
+  --turn: none; --review-mascot: flex;
+  /* Full paths: a relative one would be looked up next to library.css, which uses it. */
+  --mascot-ready: url(/styles/office/ready.svg); --mascot-done: url(/styles/office/done.svg); --mascot-empty: url(/styles/office/empty.svg);
+  --mascot-remembered: url(/styles/office/remembered.svg); --mascot-forgotten: url(/styles/office/forgotten.svg);
+}
+.bar img { display: none; }
+#today { min-height: 0; padding: 24px; flex-direction: row-reverse; justify-content: flex-end; gap: 20px; align-items: flex-start; }
+#today h2 { font-size: 22px; }
+#today #start { font-size: 15px; min-height: 40px; padding: 6px 20px; }
+#today .mascot { width: 40px; height: 40px; }
+.review-mascot { flex-direction: row; justify-content: center; gap: 10px; }
+.review-mascot .mascot { width: 28px; height: 28px; }
+.flashcard .mascot { width: 56px; height: 56px; }
+.flashcard .review-word { font-size: 40px; }
+/* The two answers. The empty text after the slash keeps screen readers from reading the icon. */
+.review-actions button:first-child:not(:only-child)::before { content: "?" / ""; margin-right: 8px; font-weight: 700; }
+.review-actions button:last-child:not(:only-child)::before { content: "✓" / ""; margin-right: 8px; font-weight: 700; }

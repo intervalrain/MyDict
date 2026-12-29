@@ -2,7 +2,7 @@
  * Styles of the library, the flashcards and the card on web pages. To add one, add a folder in
  * `styles/` with a `style.css` and the five pictures of the mascot, and a line here.
  * `card` holds the colors of the card on web pages, each for light and dark, and
- * `shape` its border.
+ * `shape` its border. `words` replaces what is said next to the flashcard.
  */
 export const STYLES = [
   {
@@ -10,6 +10,13 @@ export const STYLES = [
     label: '簡單',
     card: { bg: ['#ffffff', '#20253a'], text: ['#1b2540', '#eceefa'], muted: ['#5c6580', '#a9b1cc'], line: ['#dfe2ec', '#3b4260'], accent: ['#4f3bd1', '#b3a8ff'], soft: ['#ebe8fd', '#373066'] },
     shape: { width: '1px', radius: '14px' },
+  },
+  {
+    id: 'office',
+    label: '商務',
+    card: { bg: ['#ffffff', '#212429'], text: ['#1f2630', '#e8eaee'], muted: ['#5a6472', '#a7aeb9'], line: ['#d9dde3', '#3b4048'], accent: ['#1f558f', '#93c0f0'], soft: ['#eaeff6', '#2c333d'] },
+    shape: { width: '1px', radius: '8px' },
+    words: { ready: '先想一想意思', remembered: '已記得', forgotten: '忘了，稍後再考一次' },
   },
   {
     id: 'animals',
@@ -61,6 +68,12 @@ export function lookOf(stored) {
   const scheme = SCHEMES.some((s) => s.id === stored?.scheme) ? stored.scheme : '';
   return { style: style.id, scheme };
 }
+
+// Never blame anyone for forgetting.
+const WORDS = { ready: '一起複習吧', remembered: '記住了，真棒！', forgotten: '沒關係，等一下再看一次' };
+
+/** What a style says next to the flashcard, by mood. */
+export const wordsOf = (id) => STYLES.find((s) => s.id === id)?.words ?? WORDS;
 
 /** CSS variables for the card on web pages. */
 export function cardVariables(look) {
