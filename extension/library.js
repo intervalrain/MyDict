@@ -8,7 +8,7 @@ import { loadHant } from './lib/shards.js';
 import { examTags, examsOf } from './lib/exams.js';
 import { LANGUAGES, keyOf, languageOf, soundOf } from './lib/languages.js';
 import { formsOf, lookup, usageOf } from './lib/lookup.js';
-import { button, el, speakButton, usageList } from './lib/dom.js';
+import { button, el, inLang, speakButton, usageList } from './lib/dom.js';
 import { applyLook, changeLook } from './lib/look.js';
 import { allowMore, daysUntil, limitOf, planToday, restart } from './lib/schedule.js';
 import { SCHEMES, STYLES } from './lib/styles.js';
@@ -49,7 +49,7 @@ function visible() {
 /** The patterns, the forms and the family of a word. A word of the family can be read and saved here. */
 async function renderGrammar(box, record) {
   const usage = await usageOf(record);
-  if (usage.length) box.append(el('h3', '', '常用文法'), usageList(usage));
+  if (usage.length) box.append(el('h3', '', '常用文法'), usageList(usage, record.lang));
   const grammar = await formsOf(record);
   if (!grammar) return;
   const { forms, family } = grammar;
@@ -74,7 +74,7 @@ async function renderGrammar(box, record) {
 function renderBody(body, record) {
   const { english, examples = [] } = record.online ?? {};
   const phonetic = english?.phonetic || soundOf(record);
-  body.replaceChildren(el('p', 'muted phonetic', phonetic), el('p', 'zh', record.zh || '內建字典沒有這個字的中文。'));
+  body.replaceChildren(inLang(record.lang, el('p', 'muted phonetic', phonetic)), el('p', 'zh', record.zh || '內建字典沒有這個字的中文。'));
 
   const grammar = el('div');
   body.append(grammar);
@@ -82,7 +82,7 @@ function renderBody(body, record) {
 
   body.append(el('h3', '', '我在哪裡看到'));
   for (const c of record.contexts) {
-    body.append(el('p', '', c.sentence && el('span', 'english', c.sentence), c.sentence && el('br'), link(c.url, c.title || c.url)));
+    body.append(el('p', '', c.sentence && inLang(record.lang, el('span', 'english', c.sentence)), c.sentence && el('br'), link(c.url, c.title || c.url)));
   }
   if (english) {
     body.append(el('h3', '', '英文解釋'));
@@ -97,7 +97,7 @@ function renderBody(body, record) {
   if (examples.length) {
     body.append(el('h3', '', '例句'));
     for (const x of examples) {
-      body.append(el('p', '', el('span', 'english', x.en), ' ', link(x.source, x.source.includes('tatoeba') ? 'Tatoeba' : '韓國語基礎辭典'), x.zh && el('br'), x.zh && el('span', 'muted', x.zh)));
+      body.append(el('p', '', inLang(record.lang, el('span', 'english', x.en)), ' ', link(x.source, x.source.includes('tatoeba') ? 'Tatoeba' : '韓國語基礎辭典'), x.zh && el('br'), x.zh && el('span', 'muted', x.zh)));
     }
   }
   if (!record.online?.complete) body.append(el('p', 'muted', '網路資料尚未抓齊，下次展開會再試。'));
@@ -125,7 +125,7 @@ function nextLabel(record) {
 function row(record, open) {
   const body = el('div', 'body');
   const node = el('details', '',
-    el('summary', '', el('strong', '', record.word),
+    el('summary', '', inLang(record.lang, el('strong', '', record.word)),
       el('span', 'tags', ...examTags(record.exams, mode, record.lang).map((tag) => el('span', tag.current ? 'badge current' : 'badge', tag.label))),
       el('span', 'gloss', record.zh.split('\n')[0]), el('span', 'next', nextLabel(record))),
     body);
@@ -208,7 +208,7 @@ async function refresh() {
     deleted = null;
   }
   [words, mode, limit, extra] = await Promise.all([allWords(lang), ...[keyOf('exam', lang), 'limit', keyOf('extra', lang)].map((key) => getSetting(key))]);
-  // Only the exams of English are asked for. The Korean levels are a choice in the settings.
+  // Only the exams of English are asked for. The levels of the others are a choice in the settings.
   $('welcome').hidden = lang !== 'en' || mode !== undefined;
   for (const node of $('languages').children) node.setAttribute('aria-pressed', node.value === lang);
   render();
@@ -277,7 +277,7 @@ makeMovable($('settings'), $('settings-bar'), $('settings-grip'));
 
 function renderExams() {
   $('set-exam').querySelector('legend').textContent = lang === 'en' ? '準備考試' : '優先複習的程度';
-  choices('set-exam', [...examsOf(lang).map((e) => ({ value: e.code, label: `${e.label} ${e.name}` })), { value: '', label: '不指定' }], mode ?? '', chooseMode);
+  choices('set-exam', [...examsOf(lang).map((e) => ({ value: e.code, label: e.name === 'JLPT' ? e.label : `${e.label} ${e.name}` })), { value: '', label: '不指定' }], mode ?? '', chooseMode);
 }
 
 async function openSettings() {

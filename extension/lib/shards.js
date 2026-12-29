@@ -20,6 +20,16 @@ export function loadKorean(name) {
   return korean.get(name);
 }
 
+const japanese = new Map();
+
+/** A file of the bundled Japanese dictionary. */
+export function loadJapanese(name) {
+  if (!japanese.has(name)) {
+    japanese.set(name, fetch(chrome.runtime.getURL(`data/ja/${name}.json`)).then((r) => r.json()));
+  }
+  return japanese.get(name);
+}
+
 const english = new Map();
 
 /** The bundled English definitions of the exam words with one letter. */

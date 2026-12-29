@@ -38,7 +38,7 @@ export async function renderDaily(box, lang, { isSaved, saved }) {
     mark();
     const sound = soundOf(entry);
     detail.replaceChildren(el('p', '', el('strong', 'english', entry.word), sound && el('span', 'muted', ` ${sound}`)),
-      el('p', 'zh', entry.zh || '內建字典沒有這個字的中文。'), usageList(usage.slice(0, 3)) || '', state);
+      el('p', 'zh', entry.zh || '內建字典沒有這個字的中文。'), usageList(usage.slice(0, 3), lang) || '', state);
   }
 
   const parts = wordsIn(text).map((part) => {

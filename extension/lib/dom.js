@@ -4,6 +4,8 @@ export const el = (tag, className, ...children) => {
   node.append(...children.filter(Boolean));
   return node;
 };
+/** Mark text of another language, so that its characters get the right shapes: Japanese and Chinese share codes. */
+export const inLang = (lang, node) => Object.assign(node, { lang });
 export const button = (label, onclick, className = '') => Object.assign(el('button', className, label), { onclick });
 
 /** The same speaker as on the card, which cannot import modules. */
@@ -24,5 +26,5 @@ export function speakButton(onclick) {
 }
 
 /** The common patterns of a word with their meanings, or false when it has none. */
-export const usageList = (usage) => usage.length > 0 && el('ul', 'usage', ...usage.map(({ pattern, meaning }) =>
-  el('li', '', el('strong', '', pattern), el('span', 'muted', meaning))));
+export const usageList = (usage, lang) => usage.length > 0 && el('ul', 'usage', ...usage.map(({ pattern, meaning }) =>
+  el('li', '', inLang(lang, el('strong', '', pattern)), el('span', 'muted', meaning))));

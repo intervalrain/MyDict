@@ -30,3 +30,17 @@ the Chinese was converted to Traditional Chinese, and the patterns were rewritte
 daily.json, the sentences of the day, comes from Tatoeba, https://tatoeba.org, licensed under CC BY 2.0 FR:
 https://creativecommons.org/licenses/by/2.0/fr/. Each sentence has the number of its page there. Changes: a
 selection, with the translations converted to Traditional Chinese and some of them revised.
+
+The files in ja/ are adapted from four sources and licensed under CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+- Words, readings, word classes and the English meanings: JMdict, https://www.edrdg.org/jmdict/j_jmdict.html, the
+  property of the Electronic Dictionary Research and Development Group, used in conformance with the Group's licence,
+  https://www.edrdg.org/edrdg/licence.html, by way of https://github.com/scriptin/jmdict-simplified.
+  Changes: the common words, in a shorter form.
+- Chinese meanings: the Chinese Wiktionary, https://zh.wiktionary.org, by way of https://kaikki.org/zhwiktionary/.
+  Changes: shortened and converted to Traditional Chinese. Those of the words for beginners were written for VocabMon.
+- JLPT levels: Jonathan Waller, https://www.tanos.co.uk/jlpt/, by way of https://github.com/stephenmk/yomitan-jlpt-vocab.
+  Changes: only the levels are used.
+- Examples: Tatoeba, https://tatoeba.org, CC BY 2.0 FR, https://creativecommons.org/licenses/by/2.0/fr/. Each has the
+  number of its page there. The patterns were counted in its sentences. Changes: translations converted to Traditional Chinese.

@@ -43,5 +43,5 @@ test('the bundled patterns are those of the list, and are complete', async () =>
 
 test('the card, the library and the flashcards show the patterns', async () => {
   for (const file of ['content.js', 'library.js']) assert.match(await text(`extension/${file}`), /常用文法/, file);
-  assert.match(await text('extension/review.js'), /usageList\(usage\)/);
+  assert.match(await text('extension/review.js'), /usageList\(usage, record\.lang\)/);
 });

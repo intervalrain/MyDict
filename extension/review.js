@@ -1,9 +1,8 @@
 import { wordsOf } from './lib/styles.js';
 import { updateWord } from './lib/db.js';
-import { button, el, speakButton, usageList } from './lib/dom.js';
-import { highlight } from './lib/highlight.js';
+import { button, el, inLang, speakButton, usageList } from './lib/dom.js';
 import { soundOf } from './lib/languages.js';
-import { lookup, usageOf } from './lib/lookup.js';
+import { marksOf, usageOf } from './lib/lookup.js';
 import { answer } from './lib/schedule.js';
 
 function mascot(mood) {
@@ -66,7 +65,7 @@ export function review(box, records) {
       if (!queue.length) return finish();
       const [record] = queue;
       const sentence = record.contexts[0]?.sentence ?? '';
-      const parts = await highlight(sentence, record.word, (w) => lookup(w));
+      const parts = await marksOf(record, sentence);
       usage = await usageOf(record);
       if (left) return;
       const turn = button('看答案', flip, 'primary');
@@ -77,8 +76,8 @@ export function review(box, records) {
           button('結束', leave)),
         el('div', 'review-mascot', mascot(mood), el('p', 'muted', wordsOf(document.documentElement.dataset.style)[mood])),
         el('div', 'flashcard',
-          el('h2', 'review-word', record.word),
-          sentence && el('p', 'review-sentence english', ...parts.map((p) => (p.hit ? el('mark', '', p.text) : p.text)))),
+          inLang(record.lang, el('h2', 'review-word', record.word)),
+          sentence && inLang(record.lang, el('p', 'review-sentence english', ...parts.map((p) => (p.hit ? el('mark', '', p.text) : p.text))))),
         el('div', 'review-actions', turn),
         el('p', 'muted keys', '空白鍵：看答案　Esc：結束'));
       turn.focus();
@@ -92,10 +91,10 @@ export function review(box, records) {
       const phonetic = english?.phonetic || soundOf(record);
       const example = examples[0];
       const back = el('div', 'review-back',
-        el('p', 'muted', el('span', 'phonetic', phonetic), ' ', speakButton(play)),
+        el('p', 'muted', inLang(record.lang, el('span', 'phonetic', phonetic)), ' ', speakButton(play)),
         el('p', 'zh', record.zh || english?.meanings[0]?.definitions[0]?.text || '內建字典沒有這個字的中文。'),
-        usageList(usage),
-        example && el('p', '', el('span', 'english', example.en), example.zh && el('br'), example.zh && el('span', 'muted', example.zh)));
+        usageList(usage, record.lang),
+        example && el('p', '', inLang(record.lang, el('span', 'english', example.en)), example.zh && el('br'), example.zh && el('span', 'muted', example.zh)));
       back.tabIndex = -1;
       box.querySelector('.flashcard').append(back);
       box.querySelector('.flashcard').classList.add('turned');

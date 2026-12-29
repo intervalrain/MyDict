@@ -9,9 +9,9 @@ Copy these answers into the [developer dashboard](https://chrome.google.com/webs
 **Description**:
 
 ```
-看到不懂的英文或韓文單字，雙擊就查；想學的字自己存，每天複習幾分鐘。
+看到不懂的英文、韓文或日文單字，雙擊就查；想學的字自己存，每天複習幾分鐘。
 
-VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單字。適合準備多益、托福、雅思，或正在學韓文的學生與上班族。
+VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單字。適合準備多益、托福、雅思，或正在學韓文、日文的學生與上班族。
 
 【查】
 • 在任何網頁雙擊英文單字，立刻看到繁體中文詞意、音標、發音、英文解釋與例句
@@ -19,6 +19,7 @@ VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單�
 • 列出單字的常用文法，例如 tend to 原V、avoid V-ing
 • 列出詞形變化與詞性家族（comply、compliance、compliant），對準多益 Part 5
 • 韓文單字帶著助詞或語尾也查得到，並顯示漢字、程度、句型與例句
+• 日文單字變化過也查得到，並顯示讀音、JLPT 程度、常用搭配與例句
 • 考試單字的中英文解釋都內建，網路不穩也查得到
 
 【存】
@@ -39,7 +40,7 @@ VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單�
 • 字庫存在你的瀏覽器裡，可以自動備份到自己選的資料夾，也能匯出 CSV 給 Anki
 • 原始碼公開：https://github.com/intervalrain/VocabMon
 
-單字標記來自公開的字表，並非官方字表；韓文程度來自韓國國立國語院的《韓國語基礎辭典》。TOEIC 與 TOEFL 是 ETS 的註冊商標，IELTS 是其所有者的商標。本擴充功能與上述單位無關，也未經其認可。
+單字標記來自公開的字表，並非官方字表；韓文程度來自韓國國立國語院的《韓國語基礎辭典》，日文程度來自 Jonathan Waller 整理的 JLPT 字表。TOEIC 與 TOEFL 是 ETS 的註冊商標，IELTS 是其所有者的商標。本擴充功能與上述單位無關，也未經其認可。
 ```
 
 **Pictures**: `screenshot-1.png` to `screenshot-5.png`, small promo tile `tile.png`, store icon `extension/icons/128.png`
@@ -51,7 +52,7 @@ VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單�
 **Single purpose**:
 
 ```
-Look up English and Korean words on web pages, save the ones the user chooses, and review them as flashcards.
+Look up English, Korean and Japanese words on web pages, save the ones the user chooses, and review them as flashcards.
 ```
 
 **Why each permission is needed**:
@@ -64,7 +65,7 @@ Look up English and Korean words on web pages, save the ones the user chooses, a
 | `unlimitedStorage` | Keeps the user's word library, which grows over the years, from being removed when the disk is nearly full. |
 | `https://api.dictionaryapi.dev/*` | Gets the English definition of a looked-up word that is not bundled. |
 | `https://api.tatoeba.org/*` | Gets example sentences for a looked-up word. |
-| Content script on `http://*/*` and `https://*/*` | The user can double-click an English or Korean word on any page to look it up. The script waits for a double-click and reads only the selected word and its sentence. The sentence is stored only when the user presses the save icon, and never leaves the computer. It can be turned off for each site. |
+| Content script on `http://*/*` and `https://*/*` | The user can double-click an English, Korean or Japanese word on any page to look it up. The script waits for a double-click and reads only the selected word and its sentence. The sentence is stored only when the user presses the save icon, and never leaves the computer. It can be turned off for each site. |
 
 **Remote code**: No. All code is in the package.
 

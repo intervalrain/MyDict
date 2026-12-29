@@ -129,6 +129,8 @@ progress::-webkit-progress-value { background: var(--accent); border-radius: 5px
 .usage { margin: 0; padding: 0; list-style: none; }
 .usage li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding: 2px 0; }
 .usage strong { font-family: var(--font-word); }
+/* The Chinese fonts of the styles draw some Japanese characters differently, or not at all. */
+:lang(ja):not(:root) { font-family: "Hiragino Sans", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif; }
 .review-back .usage { width: fit-content; max-width: 100%; margin: 14px auto 0; padding: 10px 18px; text-align: left; background: var(--soft); border-radius: var(--radius-small); }
 
 /* Forms and families of words. */
