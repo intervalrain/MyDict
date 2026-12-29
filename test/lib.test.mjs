@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { bundledEnglish, lookupLocal, lookupOnline, normalize, parseEnglish, parseExamples } from '../extension/lib/dictionary.js';
-import { EXAMS, examTags } from '../extension/lib/exams.js';
+import { examTags, examsOf } from '../extension/lib/exams.js';
 import { retag, toEntry } from '../extension/lib/migrate.js';
 import { toCsv } from '../extension/lib/csv.js';
 
@@ -63,7 +63,7 @@ test('every tag of a word is shown, and the current mode comes first', () => {
 });
 
 test('only supported exams are offered', () => {
-  assert.deepEqual(EXAMS.map((e) => e.name), ['TOEIC', 'TOEFL', 'IELTS']);
+  assert.deepEqual(examsOf('en').map((e) => e.name), ['TOEIC', 'TOEFL', 'IELTS']);
 });
 
 test('words from v0.1.0 become English entries with everything they had', () => {

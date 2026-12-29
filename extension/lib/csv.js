@@ -1,4 +1,4 @@
-import { EXAMS } from './exams.js';
+import { examsOf } from './exams.js';
 
 const cell = (value) => {
   // Page text is untrusted: stop spreadsheets from running it as a formula.
@@ -17,7 +17,7 @@ export function toCsv(records) {
       r.online?.english?.meanings.map((m) => `${m.pos}: ${m.definitions[0]?.text ?? ''}`).join('\n'),
       r.contexts[0]?.sentence,
       example ? [example.en, example.zh].filter(Boolean).join('\n') : '',
-      EXAMS.filter((e) => r.exams.includes(e.code)).map((e) => e.name).join(' '),
+      examsOf(r.lang).filter((e) => r.exams.includes(e.code)).map((e) => e.name).join(' '),
       r.status,
       r.contexts[0]?.url,
     ];

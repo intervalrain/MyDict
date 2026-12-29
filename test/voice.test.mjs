@@ -21,3 +21,9 @@ test('a voice on the computer comes before one that sends the word away', () => 
 test('without a usable voice, the browser decides', () => {
   assert.equal(pick(voice('Albert'), voice('Meijia', 'zh-TW'), { voiceName: 'No language' }), undefined);
 });
+
+test('a Korean word is read by a Korean voice, never by an English one', () => {
+  const korean = (...voices) => pickVoice(voices, 'ko')?.voiceName;
+  assert.equal(korean(voice('Samantha'), voice('Eddy (韓文（南韓）)', 'ko-KR'), voice('Google 한국의', 'ko-KR', true), voice('Yuna', 'ko-KR')), 'Yuna');
+  assert.equal(korean(voice('Samantha')), undefined);
+});

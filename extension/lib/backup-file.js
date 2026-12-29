@@ -1,4 +1,5 @@
 import { allWords, getSetting, mergeWords, putSetting } from './db.js';
+import { LANGUAGES, keyOf } from './languages.js';
 import { FILE_NAME, makeBackup, mergeEntry, readBackup } from './backup.js';
 
 /**
@@ -8,7 +9,7 @@ import { FILE_NAME, makeBackup, mergeEntry, readBackup } from './backup.js';
 const state = (change) => getSetting('backupState').then((old) => putSetting('backupState', { ...old, ...change }));
 
 export async function backupText() {
-  const keys = ['exam', 'look', 'limit', 'trigger', 'offSites'];
+  const keys = [...LANGUAGES.map((l) => keyOf('exam', l.code)), 'look', 'limit', 'trigger', 'offSites'];
   const [entries, ...values] = await Promise.all([allWords(), ...keys.map((key) => getSetting(key))]);
   return makeBackup(entries, Object.fromEntries(keys.map((key, i) => [key, values[i]])), Date.now());
 }

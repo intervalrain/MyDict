@@ -4,7 +4,7 @@
   --accent: light-dark(#4f3bd1, #b3a8ff); --on-accent: light-dark(#ffffff, #1b1740);
   --hero: light-dark(#4f3bd1, #3b2ba6); --on-hero: #ffffff; --action: #ffcb3d; --on-action: #1b2540;
   --mark: light-dark(#ffe694, #6a5510);
-  --font: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif; --font-word: Charter, "Iowan Old Style", Georgia, serif;
+  --font: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif; --font-word: Charter, "Iowan Old Style", Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif;
   --radius: 16px; --radius-small: 10px; --border: 1px solid var(--line);
   --turn: rise .2s ease-out;
   /* Full paths: a relative one would be looked up next to library.css, which uses it. */

@@ -9,7 +9,7 @@
     .card[data-scheme=light] { color-scheme: light; }
     .card[data-scheme=dark] { color-scheme: dark; }
     .head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .word, .english { font-family: Charter, "Iowan Old Style", Georgia, serif; }
+    .word, .english { font-family: Charter, "Iowan Old Style", Georgia, "Apple SD Gothic Neo", "Malgun Gothic", serif; }
     .word { font-size: 23px; line-height: 1.3; font-weight: 700; }
     .english { font-size: 15px; }
     .muted { color: var(--muted, inherit); font-size: 13px; }
@@ -93,7 +93,7 @@
     before.setStart(block, 0);
     before.setEnd(range.startContainer, range.startOffset);
     const offset = before.toString().length;
-    const segments = new Intl.Segmenter('en', { granularity: 'sentence' }).segment(block.textContent);
+    const segments = new Intl.Segmenter(undefined, { granularity: 'sentence' }).segment(block.textContent);
     return (segments.containing(offset)?.segment ?? '').replace(/\s+/g, ' ').trim().slice(0, 500);
   }
 
@@ -124,7 +124,7 @@
     }
     if (data.loading) box.append(el('p', 'muted', '載入例句…'));
     else if (!data.complete) box.append(el('p', 'muted', '部分網路資料暫時抓不到。'));
-    else if (!box.childNodes.length) box.append(el('p', 'muted', '網路上沒有更多資料。'));
+    else if (!box.childNodes.length) box.append(el('p', 'muted', '沒有更多資料。'));
   }
 
   /** The forms of the word, and its family, whose words can be looked up. */
@@ -168,7 +168,7 @@
     return box;
   }
 
-  async function show(text, rect, context) {
+  async function show(text, rect, context, exact = false) {
     close();
     const current = host = el('div');
     const root = current.attachShadow({ mode: 'open' });
@@ -181,14 +181,14 @@
     place(card, rect);
 
     try {
-      const entry = await send({ type: 'lookup', text });
+      const entry = await send({ type: 'lookup', text, exact });
       if (host !== current) return;
       if (!entry) return close();
 
       card.dataset.scheme = entry.look.scheme;
       card.style.cssText += entry.look.variables;
       const head = el('div', 'head');
-      const phonetic = el('span', 'muted', entry.phonetic && `/${entry.phonetic}/`);
+      const phonetic = el('span', 'muted', entry.sound);
       const speak = el('button', 'icon');
       setIcon(speak, 'speak', '播放發音');
       let audio = '';
@@ -199,7 +199,7 @@
 
       const zh = el('div', 'zh', entry.zh || '內建字典沒有這個字的中文。');
       const more = el('div', 'section');
-      more.append(el('span', 'muted', '載入英文解釋與例句…'));
+      more.append(el('span', 'muted', entry.lang === 'en' ? '載入英文解釋與例句…' : '載入例句…'));
 
       const save = el('button', 'icon save');
       setIcon(save, entry.saved ? 'again' : 'save', entry.saved ? '已在字庫，再存這一句' : '儲存');
@@ -221,12 +221,19 @@
       };
       const library = el('button', 'icon');
       setIcon(library, 'library', '打開字庫');
-      library.onclick = (event) => event.isTrusted && send({ type: 'library' }).catch(() => {});
+      library.onclick = (event) => event.isTrusted && send({ type: 'library', lang: entry.lang }).catch(() => {});
       tools.prepend(speak, save, library);
       if (entry.lemma) {
         const base = el('button', '', `原形 ${entry.lemma}`);
         base.onclick = () => show(entry.lemma, rect, context);
         tools.append(base);
+      }
+
+      // What the text may also be a form of, such as 살다 beside 사다 for 사는.
+      for (const other of entry.others?.slice(0, 2) ?? []) {
+        const node = el('button', '', `或是 ${other}`);
+        node.onclick = () => show(other, rect, context, true);
+        tools.append(node);
       }
 
       const off = el('button', 'quiet', '在這個網站停用');
@@ -247,7 +254,7 @@
       card.replaceChildren(head, tools, status, zh, ...(entry.usage?.length ? [renderUsage(entry.usage)] : []), ...grammar, more, off);
       place(card, rect);
 
-      const request = { word: entry.word, lemma: entry.lemma, zh: entry.zh };
+      const request = { lang: entry.lang, word: entry.word, lemma: entry.lemma, zh: entry.zh };
       const update = (data) => {
         if (host !== current) return;
         audio = data.english?.audio ?? '';
@@ -278,7 +285,7 @@
     if (event.target.closest?.('input, textarea, select') || event.target.isContentEditable) return;
     const selection = getSelection();
     const text = selection.toString().trim();
-    if (!selection.rangeCount || !/^[A-Za-z][A-Za-z'’-]*$/.test(text)) return;
+    if (!selection.rangeCount || !/^(?:[A-Za-z][A-Za-z'’-]*|[가-힣]{1,40})$/.test(text)) return;
     const range = selection.getRangeAt(0);
     const rect = range.getBoundingClientRect();
     const context = { sentence: sentenceAround(range), url: location.href, title: document.title };

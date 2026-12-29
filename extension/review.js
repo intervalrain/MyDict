@@ -1,11 +1,10 @@
 import { wordsOf } from './lib/styles.js';
 import { updateWord } from './lib/db.js';
-import { lookupLocal } from './lib/dictionary.js';
 import { button, el, speakButton, usageList } from './lib/dom.js';
 import { highlight } from './lib/highlight.js';
+import { soundOf } from './lib/languages.js';
+import { lookup, usageOf } from './lib/lookup.js';
 import { answer } from './lib/schedule.js';
-import { loadShard, loadUsage } from './lib/shards.js';
-import { wordUsage } from './lib/usage.js';
 
 function mascot(mood) {
   const node = el('div', 'mascot');
@@ -43,7 +42,7 @@ export function review(box, records) {
       const record = queue.shift();
       try {
         // Another tab may have deleted the word in the meantime.
-        await updateWord(record.word, (r) => r && answer(r, remembered, Date.now()));
+        await updateWord(record.word, (r) => r && answer(r, remembered, Date.now()), record.lang);
       } catch (error) {
         console.error(error);
         queue.unshift(record);
@@ -67,8 +66,8 @@ export function review(box, records) {
       if (!queue.length) return finish();
       const [record] = queue;
       const sentence = record.contexts[0]?.sentence ?? '';
-      const parts = await highlight(sentence, record.word, (w) => lookupLocal(w, loadShard));
-      usage = await wordUsage(record, loadUsage);
+      const parts = await highlight(sentence, record.word, (w) => lookup(w));
+      usage = await usageOf(record);
       if (left) return;
       const turn = button('看答案', flip, 'primary');
       box.replaceChildren(
@@ -90,7 +89,7 @@ export function review(box, records) {
       turned = true;
       const [record] = queue;
       const { english, examples = [] } = record.online ?? {};
-      const phonetic = english?.phonetic || (record.phonetic && `/${record.phonetic}/`);
+      const phonetic = english?.phonetic || soundOf(record);
       const example = examples[0];
       const back = el('div', 'review-back',
         el('p', 'muted', el('span', 'phonetic', phonetic), ' ', speakButton(play)),

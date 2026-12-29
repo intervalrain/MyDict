@@ -6,7 +6,7 @@ export async function retag(records, lookup) {
   const changed = [];
   for (const record of records) {
     const { exams } = await lookup(record.word);
-    if (exams !== record.exams) changed.push({ word: record.word, exams });
+    if (exams !== record.exams) changed.push({ word: record.word, lang: record.lang, exams });
   }
   return changed;
 }
