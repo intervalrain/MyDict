@@ -1,17 +1,36 @@
+import { toEntry } from './migrate.js';
+
 const request = (req) => new Promise((resolve, reject) => {
   req.onsuccess = () => resolve(req.result);
   req.onerror = () => reject(req.error);
 });
 
+function upgrade(db, transaction, from) {
+  // Every word belongs to a language, so that each language has its own library.
+  const entries = db.createObjectStore('entries', { keyPath: ['lang', 'word'] });
+  const settings = db.createObjectStore('settings');
+  db.createObjectStore('answers', { keyPath: ['lang', 'word'] });
+  if (from === 0) return;
+
+  // v0.1.0 had English only, in `words`, and a `cache` of web answers that can be fetched again.
+  db.deleteObjectStore('cache');
+  transaction.objectStore('words').getAll().onsuccess = ({ target }) => {
+    for (const record of target.result) entries.put(toEntry(record));
+    settings.put(true, 'retag');
+    db.deleteObjectStore('words');
+  };
+}
+
 let opening;
 function open() {
   opening ??= new Promise((resolve, reject) => {
-    const req = indexedDB.open('mydict', 1);
-    req.onupgradeneeded = () => {
-      req.result.createObjectStore('words', { keyPath: 'word' });
-      req.result.createObjectStore('cache');
+    const req = indexedDB.open('mydict', 2);
+    req.onupgradeneeded = (event) => upgrade(req.result, req.transaction, event.oldVersion);
+    req.onsuccess = () => {
+      // Let a newer version of the extension upgrade the database.
+      req.result.onversionchange = () => { req.result.close(); opening = null; };
+      resolve(req.result);
     };
-    req.onsuccess = () => resolve(req.result);
     req.onerror = () => { opening = null; reject(req.error); };
   });
   return opening;
@@ -19,16 +38,22 @@ function open() {
 
 const store = async (name, mode = 'readonly') => (await open()).transaction(name, mode).objectStore(name);
 
-export const getWord = async (word) => request((await store('words')).get(word));
-export const allWords = async () => request((await store('words')).getAll());
-export const deleteWord = async (word) => request((await store('words', 'readwrite')).delete(word));
-export const getCache = async (word) => request((await store('cache')).get(word));
-export const putCache = async (word, value) => request((await store('cache', 'readwrite')).put(value, word));
+export const getWord = async (word, lang = 'en') => request((await store('entries')).get([lang, word]));
+export const allWords = async (lang = 'en') =>
+  request((await store('entries')).getAll(IDBKeyRange.bound([lang], [lang, []])));
+export const deleteWord = async (word, lang = 'en') => request((await store('entries', 'readwrite')).delete([lang, word]));
 
 /** Read-modify-write in one transaction. `change` gets the record or undefined; returning undefined skips the write. */
-export async function updateWord(word, change) {
-  const words = await store('words', 'readwrite');
-  const next = change(await request(words.get(word)));
-  if (next) await request(words.put(next));
+export async function updateWord(word, change, lang = 'en') {
+  const entries = await store('entries', 'readwrite');
+  const next = change(await request(entries.get([lang, word])));
+  if (next) await request(entries.put({ ...next, lang }));
   return next;
 }
+
+/** Answers of the web sources, kept so that they are not requested again. */
+export const getCache = async (word, lang = 'en') => (await request((await store('answers')).get([lang, word])))?.value;
+export const putCache = async (word, value, lang = 'en') => request((await store('answers', 'readwrite')).put({ lang, word, value }));
+
+export const getSetting = async (key) => request((await store('settings')).get(key));
+export const putSetting = async (key, value) => request((await store('settings', 'readwrite')).put(value, key));

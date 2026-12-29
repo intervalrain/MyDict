@@ -1,13 +1,7 @@
 import { lookupLocal, lookupOnline } from './lib/dictionary.js';
-import { getCache, getWord, putCache, updateWord } from './lib/db.js';
-
-const shards = new Map();
-function loadShard(letter) {
-  if (!shards.has(letter)) {
-    shards.set(letter, fetch(chrome.runtime.getURL(`data/${letter}.json`)).then((r) => r.json()));
-  }
-  return shards.get(letter);
-}
+import { getCache, getSetting, getWord, putCache, updateWord } from './lib/db.js';
+import { loadShard } from './lib/shards.js';
+import { examTags } from './lib/exams.js';
 
 // One request per word at a time, shared by the card, saving and the library.
 const inFlight = new Map();
@@ -67,7 +61,9 @@ async function play(url, word) {
 const handlers = {
   async lookup({ text }) {
     const entry = await lookupLocal(text, loadShard);
-    return entry && { ...entry, saved: Boolean(await getWord(entry.word)) };
+    if (!entry) return null;
+    const [saved, mode] = await Promise.all([getWord(entry.word), getSetting('exam')]);
+    return { ...entry, saved: Boolean(saved), tags: examTags(entry.exams, mode) };
   },
   english: ({ entry }) => english(entry),
   online: ({ entry }) => online(entry),
@@ -87,4 +83,5 @@ chrome.runtime.onMessage.addListener((message, _sender, respond) => {
 });
 
 const openLibrary = () => chrome.tabs.create({ url: chrome.runtime.getURL('library.html') }).then(() => null);
+chrome.runtime.onInstalled.addListener(({ reason }) => { if (reason === 'install') openLibrary(); });
 chrome.action.onClicked.addListener(openLibrary);

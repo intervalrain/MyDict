@@ -4,7 +4,7 @@ Usage: python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 Needs the `opencc` command (brew install opencc).
 
 Each shard maps lowercase word -> [headword, phonetic, translation, lemma, exams]
-(exams: "t" TOEFL, "b" TOEIC).
+(exams: "t" TOEFL, "b" TOEIC, "i" IELTS).
 """
 import csv, json, pathlib, re, subprocess, sys
 
@@ -26,7 +26,8 @@ with open(ecdict, encoding="utf-8") as f:
         ranked = any(r[k] not in ("", "0") for k in ("collins", "bnc", "frq"))
         if not (r["tag"] or ranked or lemma or key in toeic):
             continue
-        exams = ("t" if "toefl" in r["tag"].split() else "") + ("b" if key in toeic else "")
+        tags = r["tag"].split()
+        exams = ("t" if "toefl" in tags else "") + ("b" if key in toeic else "") + ("i" if "ielts" in tags else "")
         shard = shards.setdefault(key[0], {})
         # "Polish"/"polish" share a key: keep the lowercase headword.
         if key in shard and word != key:
@@ -43,5 +44,5 @@ for letter, shard in sorted(shards.items()):
     (out / f"{letter}.json").write_text(text, encoding="utf-8")
 
 rows = [e for s in shards.values() for e in s.values()]
-print(f"{len(rows)} words, TOEFL {sum('t' in e[4] for e in rows)}, TOEIC {sum('b' in e[4] for e in rows)}/{len(toeic)}")
+print(f"{len(rows)} words, TOEFL {sum('t' in e[4] for e in rows)}, IELTS {sum('i' in e[4] for e in rows)}, TOEIC {sum('b' in e[4] for e in rows)}/{len(toeic)}")
 print("TOEIC words missing from ECDICT:", sorted(toeic - seen_toeic)[:40])

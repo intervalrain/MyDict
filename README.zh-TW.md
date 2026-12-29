@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/intervalrain/MyDict)](https://github.com/intervalrain/MyDict/releases/latest)
 [![License](https://img.shields.io/github/license/intervalrain/MyDict)](LICENSE)
 
-給英文學習者的 Chrome / Edge 擴充功能：在任何網頁雙擊單字就能查詞意，想學的字自己存起來。多益與托福單字會有標記。
+給英文學習者的 Chrome / Edge 擴充功能：在任何網頁雙擊單字就能查詞意，想學的字自己存起來。多益、托福與雅思單字會有標記。
 
 ![單字卡片](docs/card.png)
 
@@ -18,7 +18,7 @@
 
 - **小卡片**：繁體中文詞意、音標、發音、英文解釋與例句。遇到 `invoices` 這類變化形，可以一鍵切到原形。
 - **自己決定要存什麼**：按下「儲存」才會記錄，並一起存下原句與網址。
-- **多益與托福**：單字會有標記，字庫可以依考試篩選。
+- **考試模式**：選擇多益、托福或雅思，該考試的標記會優先並突顯。其他單字都會留在字庫，也可以依考試篩選。
 - **字庫**：點擴充功能圖示打開。可搜尋、排序、標為已學會、刪除（可復原），以及匯出 CSV（可匯入 Anki）。
 
 介面為繁體中文。
@@ -46,7 +46,9 @@ extension/background.js       查詢、快取、儲存、發音
 extension/library.html        字庫頁
 extension/offscreen.js        播放音檔（網頁可能會擋音檔）
 extension/lib/dictionary.js   內建字典與網路來源
-extension/lib/db.js           IndexedDB：存下的字與查過的結果
+extension/lib/db.js           IndexedDB：每種語言一個字庫、查過的結果、設定
+extension/lib/migrate.js      把舊版存的字更新成新格式
+extension/lib/exams.js        支援的考試與標記
 extension/lib/csv.js          匯出 CSV
 extension/data/               字典檔 a.json 到 z.json
 scripts/build_data.py         用 ECDICT 與多益字表產生 extension/data
@@ -77,9 +79,9 @@ python3 -I scripts/build_data.py ecdict.csv tsl.csv extension/data
 
 | 內容 | 來源 | 授權 |
 | --- | --- | --- |
-| 中文詞意、音標、托福標記 | [ECDICT](https://github.com/skywind3000/ECDICT)，轉為繁體 | MIT |
+| 中文詞意、音標、托福與雅思標記 | [ECDICT](https://github.com/skywind3000/ECDICT)，轉為繁體 | MIT |
 | 多益標記 | [TOEIC Service List 1.2](https://www.newgeneralservicelist.com/toeic-service-list)，Browne, C. & Culligan, B. | CC BY-SA 4.0 |
 | 英文解釋、發音 | [Free Dictionary API](https://dictionaryapi.dev)，來自 Wiktionary | CC BY-SA |
 | 例句 | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
 
-多益字表約 1,250 字，不含最基本的 2,800 字，所以很常見的字不會標記。兩份字表都不是 ETS 官方字表。TOEIC 與 TOEFL 是 ETS 的註冊商標，本專案未經 ETS 認可或核准。
+多益字表約 1,250 字，不含最基本的 2,800 字，所以很常見的字不會標記。這些字表都不是官方字表。TOEIC 與 TOEFL 是 ETS 的註冊商標，IELTS 是其所有者的商標，本專案未經上述單位認可或核准。
