@@ -12,7 +12,7 @@ export const shardOf = (word) => parts(word[0])?.[0];
 
 // Particles after nouns, also several in a row, and the forms of 이다, "to be".
 const PARTICLE = '께서|에게서|에게|에서|에다|에|한테서|한테|께|으로서|로서|으로써|로써|으로부터|로부터|으로|로|까지|부터|마저|조차|밖에|처럼|만큼|보다|마다|대로|이나마|나마|이나|나|이든지|든지|이든|든|이라도|라도|이랑|랑|하고|커녕|뿐|만|도|은|는|이|가|을|를|과|와|의|요|야|아|여';
-const TO_BE = '이다|이고|이며|이면|이지만?|이니까?|이라[가-힣]*|이란|이었[가-힣]*|였[가-힣]*|이에요|예요|이네요?|이죠|이세요|이시[가-힣]*|이[군구][가-힣]*|입니[다까]|인데[가-힣]*|인지|인가[가-힣]*|인|일[까지]?|임|이던|이거나|이자|이므로|이오[가-힣]*|라고|라는|라서|라면|라|란';
+const TO_BE = '이다|이고|이며|이면|이지만?|이니까?|이라[가-힣]*|이란|이었[가-힣]*|였[가-힣]*|이에요|예요|이네요?|이죠|이세요|이시[가-힣]*|이[군구][가-힣]*|입니[다까]|인데[가-힣]*|인지|인가[가-힣]*|인|일[까지]?|임|이던|이거나|이자|이므로|이오[가-힣]*|라고|라는|라서|라면|라|란|다';
 const AFTER_NOUN = new RegExp(`^(?:들|님)?(?:${PARTICLE}){0,3}(?:${TO_BE})?요?$`);
 
 // The first syllable of what may follow each kind of base.
@@ -47,10 +47,10 @@ export async function koreanEntries(token, load) {
     const r = await row(word);
     if (!r) return;
     const noun = !isVerb(r) || r[3].some(([pos]) => pos !== '動' && pos !== '形');
-    if (kind === 'verb' ? !isVerb(r) : kind === 'noun' ? !noun : false) return;
+    if (kind === 'verb' || kind === 'joined' ? !isVerb(r) : kind === 'noun' ? !noun : false) return;
     // The longest match first, then the most common word. "나는" is rather "I" than "to fly".
     const pronoun = r[3][0][0] === '代';
-    const rank = [-length, Number(r[1] || 4), kind === 'whole' || pronoun ? 0 : kind === 'verb' ? 1 : 2];
+    const rank = [-length, Number(r[1] || 4), kind === 'whole' || pronoun ? 0 : ['verb', 'noun', 'joined'].indexOf(kind) + 1];
     const old = found.get(word);
     if (!old || compare(rank, old.rank) < 0) found.set(word, { word, row: r, rank });
   };
@@ -87,7 +87,9 @@ export async function koreanEntries(token, load) {
     const open = head.slice(0, -1) + String.fromCharCode(head.charCodeAt(i - 1) - last[2]);
     if (last[2] === FINAL.ㅆ) for (const w of await withA(open)) await add(w, i, 'verb');
     const allowed = { [FINAL.ㄴ]: AFTER_N, [FINAL.ㄹ]: AFTER_L, [FINAL.ㅁ]: AFTER_M, [FINAL.ㅂ]: AFTER_P }[last[2]];
-    if (allowed?.test(rest)) for (const w of await withB(open)) await add(w, i, 'verb');
+    // 은 and 을 are more often particles: 집은 is rather "the house" than "picked up".
+    const joined = head.at(-1) === '은' || head.at(-1) === '을';
+    if (allowed?.test(rest)) for (const w of await withB(open)) await add(w, joined ? i - 1 : i, joined ? 'joined' : 'verb');
   }
   const sorted = [...found.values()].sort((a, b) => compare(a.rank, b.rank));
   // A shorter match only explains a part of the token, such as 도 in 도와요.

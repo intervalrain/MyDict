@@ -14,6 +14,7 @@ import { allowMore, daysUntil, limitOf, planToday, restart } from './lib/schedul
 import { SCHEMES, STYLES } from './lib/styles.js';
 import { makeMovable, makeTabs } from './lib/window.js';
 import { TRIGGERS, switchSite } from './lib/trigger.js';
+import { renderDaily } from './daily.js';
 import { review } from './review.js';
 
 const $ = (id) => document.getElementById(id);
@@ -211,6 +212,7 @@ async function refresh() {
   $('welcome').hidden = lang !== 'en' || mode !== undefined;
   for (const node of $('languages').children) node.setAttribute('aria-pressed', node.value === lang);
   render();
+  renderDaily($('daily'), lang, { isSaved: (word) => words.some((r) => r.word === word), saved: refresh }).catch(console.error);
 }
 
 async function startReview() {

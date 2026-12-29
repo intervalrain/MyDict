@@ -19,13 +19,13 @@ test('the language follows from the script', () => {
 });
 
 test('a noun is found under its particles', async () => {
-  const cases = { 학교에서: '학교', 사람들이: '사람', 친구한테서: '친구', 의사입니다: '의사', 회사원이에요: '회사원', 우리는: '우리', 책을: '책', 나는: '나', 저는: '저' };
+  const cases = { 학교에서: '학교', 사람들이: '사람', 친구한테서: '친구', 의사입니다: '의사', 회사원이에요: '회사원', 우리는: '우리', 책을: '책', 집은: '집', 친구다: '친구', 나는: '나', 저는: '저' };
   for (const [form, word] of Object.entries(cases)) assert.equal((await look(form)).word, word, form);
 });
 
 test('a verb or an adjective is found from its forms, also irregular ones', async () => {
   const cases = {
-    먹었습니다: '먹다', 갔어요: '가다', 공부해요: '공부하다', 좋아합니다: '좋아하다', 기다렸다: '기다리다', 가리켰다: '가리키다', 됐어요: '되다', 볼게요: '보다',
+    먹었습니다: '먹다', 먹은: '먹다', 좋은: '좋다', 읽을: '읽다', 갔어요: '가다', 공부해요: '공부하다', 좋아합니다: '좋아하다', 기다렸다: '기다리다', 가리켰다: '가리키다', 됐어요: '되다', 볼게요: '보다',
     도와요: '돕다', 추워서: '춥다', 가까운: '가깝다', 들었어요: '듣다', 걸었다: '걷다', 몰라요: '모르다', 써요: '쓰다', 바빠요: '바쁘다', 빨간: '빨갛다', 예쁜: '예쁘다',
   };
   for (const [form, word] of Object.entries(cases)) {
