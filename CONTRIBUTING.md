@@ -44,7 +44,7 @@ Tests never contact the dictionary services: pass a fake `fetcher`, as in `test/
 
 ## 5. Commit
 
-Write the subject as an instruction, such as "Add flashcards for saved words", in at most 72 characters if you can. Add a line for users under `## Unreleased` at the top of `CHANGELOG.md` if they will notice the change. Add that heading if it is missing.
+Write the subject as an instruction, such as "Add flashcards for saved words", in at most 72 characters if you can. If users will notice the change, give it a new version: the second number for a feature, the third for a fix. Update it in `extension/manifest.json` and `package.json`, and describe the change under `## <version> (<date>)` at the top of `CHANGELOG.md`.
 
 ## 6. Open a pull request
 
@@ -54,5 +54,4 @@ Two checks must pass: `test` runs the tests and builds the package, and `rules` 
 
 ## Releasing
 
-1. Update the version in `extension/manifest.json` and `package.json`, add a `## <version> (<date>)` section to `CHANGELOG.md`, and merge that into `main`.
-2. Tag that commit and push the tag: `git tag v<version> && git push origin v<version>`. GitHub Actions tests, builds and publishes the release.
+Every merge that changes the version is released right away. Tag that commit on `main` and push the tag: `git tag v<version> && git push origin v<version>`. GitHub Actions tests, builds and publishes the release.
