@@ -16,6 +16,20 @@ other spellings: spelling or reading -> [[word, class, level], ...].
 """
 import bz2, collections, csv, json, pathlib, re, subprocess, sys
 
+# The phrases of OpenCC for Taiwan are made for software: 擴大 became 擴充套件. So only everyday words are replaced.
+TAIWAN = {"自行車": "腳踏車", "打印": "列印", "軟件": "軟體", "硬件": "硬體", "網絡": "網路", "互聯網": "網際網路", "屏幕": "螢幕", "信息": "資訊",
+          "意大利": "義大利", "塑料": "塑膠", "概率": "機率", "出租車": "計程車", "公交車": "公車", "短信": "簡訊", "錄像": "錄影", "視頻": "影片", "激光": "雷射",
+          "鼠標": "滑鼠", "智能": "智慧", "肯尼亞": "肯亞", "沙特阿拉伯": "沙烏地阿拉伯", "數據庫": "資料庫"}
+
+
+def traditional(lines):
+    """Lines of Chinese in the characters and words of Taiwan."""
+    text = subprocess.run(["opencc", "-c", "s2tw.json"], input="\n".join(lines), text=True, capture_output=True, check=True).stdout
+    for a, b in TAIWAN.items(): text = text.replace(a, b)
+    text = re.sub("(?<=[發說證表聲])明瞭", "明了", text)
+    return text.removesuffix("\n").split("\n")
+
+
 src, out = map(pathlib.Path, sys.argv[1:3])
 here = pathlib.Path(__file__).parent
 OK = re.compile(r"[ぁ-ゖァ-ヺー々〆ヶ㐀-鿿Ａ-Ｚａ-ｚ０-９]*[ぁ-ゖァ-ヺ々〆㐀-鿿][ぁ-ゖァ-ヺー々〆ヶ㐀-鿿Ａ-Ｚａ-ｚ０-９]*")
@@ -114,7 +128,7 @@ for w in jmdict:
     main = kana[0] if mostly else kanji[0]
     if not OK.fullmatch(main):
         continue
-    forms = [k["text"] for k in w["kanji"] + w["kana"] if OK.fullmatch(k["text"]) and "ok" not in k["tags"]]
+    forms = [k["text"] for k in w["kanji"] + w["kana"] if OK.fullmatch(k["text"]) and "ok" not in k["tags"] and k["text"] != "今日は"]
     level = levels.get(w["id"]) or next((levels[k, hira(r)] for k in forms for r in kana if (k, hira(r)) in levels), "")
     entries.append((level, main, kana[0], mostly, kanji, forms, w["sense"]))
 # The words that are learned first get the meanings written for them. A rare word may be spelled the same.
@@ -185,9 +199,7 @@ if unused: sys.exit("not used: " + " ".join(unused))
 
 # Only the Chinese is converted: 国 must stay 国 in a Japanese word.
 cells = [c for r in words.values() for c in r[3] if "\0" in c[1]]
-text = "\n".join(c[1].replace("\0", "") for c in cells)
-text = subprocess.run(["opencc", "-c", "s2twp.json"], input=text, text=True, capture_output=True, check=True).stdout
-for c, line in zip(cells, text.rstrip("\n").split("\n"), strict=True):
+for c, line in zip(cells, traditional([c[1].replace("\0", "") for c in cells]), strict=True):
     c[1] = line
 
 shards = [[{}, {}] for _ in range(32)]
@@ -208,7 +220,7 @@ chinese = {r[0]: r[2] for r in lines("cmn_sentences_detailed.tsv.bz2")}
 pairs = {}
 for a, b in lines("jpn-cmn_links.tsv.bz2"):
     if a in japanese and b in chinese and a not in pairs: pairs[a] = chinese[b]
-converted = subprocess.run(["opencc", "-c", "s2twp.json"], input="\n".join(pairs.values()), text=True, capture_output=True, check=True).stdout.rstrip("\n").split("\n")
+converted = traditional(pairs.values())
 pairs = dict(zip(pairs, converted, strict=True))
 # The lookup of the extension itself finds the words in the sentences.
 data = json.dumps([[i, t, pairs.get(i, "")] for i, t in japanese.items()], ensure_ascii=False)

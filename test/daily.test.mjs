@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dailySentence, wordsIn } from '../extension/lib/daily.js';
-import { detect } from '../extension/lib/languages.js';
+import { LANGUAGES, detect } from '../extension/lib/languages.js';
 import { lookupLocal } from '../extension/lib/dictionary.js';
+import { japaneseParts } from '../extension/lib/japanese.js';
 import { lookupKorean } from '../extension/lib/korean.js';
 
-const json = (path) => JSON.parse(readFileSync(new URL(`../extension/data/${path}.json`, import.meta.url), 'utf8'));
+const files = {};
+const json = (path) => (files[path] ??= JSON.parse(readFileSync(new URL(`../extension/data/${path}.json`, import.meta.url), 'utf8')));
 const daily = json('daily');
 
 test('a day has one sentence, the next day another, and the list starts again', () => {
@@ -25,12 +27,19 @@ test('a sentence is split into words, and nothing of it is lost', () => {
 });
 
 test('every sentence is complete, and its word stands in it and has a meaning', async () => {
+  assert.deepEqual(Object.keys(daily), LANGUAGES.map((l) => l.code));
   for (const [lang, list] of Object.entries(daily)) {
     assert.ok(list.length > 120, lang);
     assert.equal(new Set(list.map(([id]) => id)).size, list.length, lang);
     for (const [id, text, zh, word] of list) {
       assert.ok(Number.isInteger(id) && /[\u4e00-\u9fff]/.test(zh), text);
       assert.equal(detect(text), lang);
+      if (lang === 'ja') {
+        const parts = await japaneseParts(text, async (n) => json(`ja/${n}`));
+        assert.equal(parts.map((p) => p.text).join(''), text);
+        assert.ok(parts.some((p) => p.text === word && p.words.length), `${word}: ${text}`);
+        continue;
+      }
       assert.ok(wordsIn(text).some((p) => p.text.toLowerCase() === word), `${word}: ${text}`);
       const entry = lang === 'ko' ? await lookupKorean(word, async (n) => json(`ko/${n}`)) : await lookupLocal(word, async (l) => json(l));
       assert.ok(entry.zh, word);

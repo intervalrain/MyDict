@@ -9,8 +9,9 @@ const LONGEST = 16;
 export const shardOf = (word) => word.charCodeAt(0) % 32;
 
 // What follows the stem of a verb. All of it belongs to the word that is looked up.
-const TA = '(?:た[らり]?|て|ちゃ[ういっ]?)';
-const DA = '(?:だ[らり]?|で|じゃ[ういっ]?)';
+// て also takes in the short forms of ている: 知ってます, してた.
+const TA = '(?:た[らり]?|て(?:る|た|ます|ました|ません|ない)?|ちゃ[ういっ]?)';
+const DA = '(?:だ[らり]?|で(?:る|た|ます|ました|ません|ない)?|じゃ[ういっ]?)';
 const MASU = '(?:ま(?:す|した?|せんでした|せん|しょう?)|た(?:い|かった|く)|そう|ながら|なさい|すぎ|やす[いく]|にく[いく]|に(?=行|来|い[くきっ])|)';
 const NAI = '(?:な(?:い|かった|く|けれ|きゃ|さ(?!い))|ず|ぬ|ん)';
 const MORE = `(?:れば|る|${TA}|${NAI}|ば|よう|ろ|${MASU})`; // after れる, せる and the like, which are inflected themselves
@@ -70,7 +71,13 @@ const segmenter = new Intl.Segmenter('ja', { granularity: 'word' });
 const PARTICLE = /^[はがをにでとものへ]$/;
 
 /** Where the words of a text may end, as the browser sees it. It keeps は + か from being 墓. */
-const boundaries = (text) => [...segmenter.segment(text)].map((s) => s.index + s.segment.length);
+function boundaries(text) {
+  const ends = new Set([...segmenter.segment(text)].map((s) => s.index + s.segment.length));
+  // It takes ては + いけない for はい, and なん + です for なんで.
+  for (const { index } of text.matchAll(/はいけ/g)) ends.add(index + 1).delete(index + 2);
+  for (const { index } of text.matchAll(/なんで(?=す|した|しょう)/g)) ends.add(index + 2).delete(index + 3);
+  return [...ends].sort((a, b) => a - b);
+}
 
 /**
  * The words that a text starts with, best first: { word, length, inflected }. `data` is the file of its first
@@ -87,7 +94,7 @@ function wordsAtStart(text, [rows, others], ends) {
   };
   const each = (key, type, length) => {
     const row = own(rows, key);
-    if (row && (!type || row[6].includes(type))) add(key, row[1], length, 4.5, Boolean(type));
+    if (row && (!type || row[6].includes(type))) add(key, row[1], length, type ? 4.5 : 6.5, Boolean(type)); // 悩み is rather the noun than a form of 悩む
     // Kana that the browser sees as several words, such as して + い, are not 指定.
     if (!type && ends && length !== ends[0] && length !== text.length && /^[ぁ-ゖ]+$/.test(key)) return;
     for (const [word, cls, level] of own(others, key) ?? []) if (!type || cls.includes(type)) add(word, level, length, 0, Boolean(type));

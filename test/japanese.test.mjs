@@ -33,6 +33,14 @@ test('an adjective and a noun are found with what follows them', () => finds({
 
 test('a particle is not taken for a part of the next word', () => finds({ はかに: 'は', になった: 'に', から来た: 'から', が好き: 'が' }));
 
+test('common phrases are split where their words are', async () => {
+  const split = async (s) => (await japaneseParts(s, load)).map((p) => p.text).join('|');
+  assert.match(await split('彼を信用してはいけない。'), /して\|は\|いけない/);
+  assert.match(await split('お住まいなんですか？'), /なん\|です\|か/);
+  assert.match(await split('仕方を知ってますか。'), /知ってます\|か/);
+  assert.match(await split('今日は忙しい。'), /^今日\|は\|忙しい/);
+});
+
 test('a click on the ending finds the word, too', async () => {
   for (const [before, text, word] of [['食べ', 'ました', '食べる'], ['食べまし', 'た', '食べる'], ['食べられ', 'ない', '食べる'], ['私は高かっ', 'た', '高い'], ['学校', 'は', 'は'], ['本が', 'ない', 'ない']]) {
     assert.equal((await look(text, before)).word, word, `${before}|${text}`);
@@ -80,7 +88,10 @@ test('the bundled files are complete, and every graded word has Chinese', async 
       assert.ok(meanings.length && meanings.flat().every(Boolean), word);
       if (level) assert.match(meanings[0][1], /[㐀-鿿]/, word);
       assert.ok(patterns.every(([p, m]) => p.startsWith('～') && p.includes(word) && m), word);
+      // OpenCC's words for software are wrong in everyday sentences.
+      assert.doesNotMatch(JSON.stringify([meanings, examples.map((e) => e[1])]), /擴充套件|[發說]明瞭|型別/, word);
       assert.ok(examples.every(([ja, zh, id]) => ja && zh && /^\d+$/.test(id)), word);
+      assert.ok(!['が', 'を'].every((x) => patterns.some(([p]) => p[1] === x)), word);
       levels.set(level, (levels.get(level) ?? 0) + 1);
     }
     for (const [form, mains] of Object.entries(others)) {

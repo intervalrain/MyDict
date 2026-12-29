@@ -4,11 +4,13 @@
  * A sentence is [Tatoeba id, sentence, translation, the word to learn as it stands in the sentence].
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { japaneseParts } from '../extension/lib/japanese.js';
 import { koreanEntries } from '../extension/lib/korean.js';
 
 const url = (path) => new URL(`../${path}`, import.meta.url);
 const files = {};
-const load = async (name) => (files[name] ??= JSON.parse(readFileSync(url(`extension/data/ko/${name}.json`), 'utf8')));
+const file = (path) => (files[path] ??= JSON.parse(readFileSync(url(`extension/data/${path}.json`), 'utf8')));
+const load = async (name) => file(`ko/${name}`);
 
 /** The hardest noun, verb or adjective of a Korean sentence. */
 async function hardest(text) {
@@ -25,11 +27,12 @@ async function hardest(text) {
 
 const daily = {};
 const missing = [];
-for (const lang of ['en', 'ko']) {
+for (const lang of ['en', 'ko', 'ja']) {
   const lines = readFileSync(url(`scripts/data/daily-${lang}.txt`), 'utf8').split('\n').filter((l) => l && !l.startsWith('#'));
   daily[lang] = await Promise.all(lines.map(async (line) => {
     const [id, text, zh, word] = line.split(' | ');
     if (lang === 'ko' && word && !(await koreanEntries(word, load)).length) missing.push(`${word}: ${text}`);
+    if (lang === 'ja' && !(await japaneseParts(text, async (n) => file(`ja/${n}`))).some((p) => p.text === word && p.words.length)) missing.push(`${word}: ${text}`);
     return [Number(id), text, zh, word ?? await hardest(text)];
   }));
 }

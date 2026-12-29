@@ -1,3 +1,4 @@
+import { wordsIn } from './daily.js';
 import { lookupLocal } from './dictionary.js';
 import { wordForms } from './forms.js';
 import { highlight } from './highlight.js';
@@ -35,6 +36,12 @@ export const formsOf = async (record) => (BUNDLED[record.lang] ? null : wordForm
 export async function bundledOnline({ word, lang }) {
   const own = BUNDLED[lang];
   return own ? { english: null, examples: await own.examples(word, own.load), complete: true } : null;
+}
+
+/** Split a sentence into { text, word } parts, where `word` is what to look up, or false for what is between the words. */
+export async function partsOf(lang, sentence) {
+  if (lang !== 'ja') return wordsIn(sentence).map(({ text, word }) => ({ text, word: word && text }));
+  return (await japaneseParts(sentence, loadJapanese)).map(({ text, words }) => ({ text, word: words[0] ?? false }));
 }
 
 /** Split a sentence into { text, hit } parts, where `hit` marks the word of a record. */
