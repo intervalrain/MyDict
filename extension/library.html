@@ -54,17 +54,29 @@
 
 <dialog id="settings" aria-labelledby="settings-title">
   <form method="dialog">
-    <div class="bar"><h2 id="settings-title">設定</h2><button>完成</button></div>
-    <h3>學習</h3>
+    <div class="bar" id="settings-bar"><button type="button" id="settings-grip" aria-label="移動視窗：拖曳，或按方向鍵" title="拖曳，或按方向鍵移動"></button>
+      <h2 id="settings-title">設定</h2><button id="settings-done">完成</button></div>
+    <div role="tablist" id="settings-tabs" aria-labelledby="settings-title">
+      <button type="button" role="tab" id="tab-learn" aria-controls="panel-learn">學習</button>
+      <button type="button" role="tab" id="tab-card" aria-controls="panel-card">小卡片</button>
+      <button type="button" role="tab" id="tab-look" aria-controls="panel-look">外觀</button>
+      <button type="button" role="tab" id="tab-backup" aria-controls="panel-backup">備份</button>
+    </div>
+    <div id="panels">
+    <section role="tabpanel" id="panel-learn" aria-labelledby="tab-learn">
     <p class="setting"><span>學習語言</span><span>英文</span></p>
     <fieldset id="set-exam"><legend>準備考試</legend></fieldset>
     <p class="setting"><label for="set-limit">每天最多複習幾張（5–200）</label><input type="number" id="set-limit" min="5" max="200" step="5"></p>
-    <h3>小卡片</h3>
+    </section>
+    <section role="tabpanel" id="panel-card" aria-labelledby="tab-card">
     <fieldset id="set-trigger"><legend>打開方式</legend></fieldset>
     <div id="off-sites" hidden><p>已停用的網站</p><div id="off-list"></div></div>
-    <h3>外觀</h3>
+    </section>
+    <section role="tabpanel" id="panel-look" aria-labelledby="tab-look">
     <fieldset id="set-style"><legend>風格</legend></fieldset>
     <fieldset id="set-scheme"><legend>明暗</legend></fieldset>
+    </section>
+    <section role="tabpanel" id="panel-backup" aria-labelledby="tab-backup">
     <h3>備份</h3>
     <div class="setting"><span id="backup-text" role="status"></span><span class="actions">
       <button type="button" id="choose-folder">選擇資料夾</button><button type="button" id="stop-backup">停止</button></span></div>
@@ -74,6 +86,8 @@
     <p id="restore-text" role="status"></p>
     <h3>匯出</h3>
     <p class="setting"><span>把字庫存成試算表，也能匯入 Anki</span><button type="button" id="export">匯出 CSV</button></p>
+    </section>
+    </div>
   </form>
 </dialog>
 <input type="file" id="backup-file" accept=".json,application/json" hidden>

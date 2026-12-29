@@ -12,6 +12,7 @@ import { applyLook, changeLook } from './lib/look.js';
 import { allowMore, daysUntil, limitOf, planToday, restart } from './lib/schedule.js';
 import { SCHEMES, STYLES } from './lib/styles.js';
 import { wordForms } from './lib/forms.js';
+import { makeMovable, makeTabs } from './lib/window.js';
 import { TRIGGERS, switchSite } from './lib/trigger.js';
 import { review } from './review.js';
 
@@ -149,7 +150,7 @@ function renderToday() {
   let text = '字庫裡的字都學會了。';
   if (!words.length) {
     [mood, title] = ['empty', '還沒有單字'];
-    text = '到任何英文網頁雙擊一個字，再按「儲存」。安裝前就開著的網頁要先重新整理。';
+    text = '到任何英文網頁雙擊一個字，再按書籤圖示。安裝前就開著的網頁要先重新整理。';
   } else if (due) {
     [mood, title] = ['ready', `今天有 ${due} 個字要複習`];
     text = `學習中 ${words.length - known} 個，已學會 ${known} 個。${postponed ? `另有 ${postponed} 個字延到明天。` : ''}`;
@@ -252,6 +253,9 @@ async function renderOffSites() {
   }));
 }
 
+const showTab = makeTabs($('settings-tabs'));
+makeMovable($('settings'), $('settings-bar'), $('settings-grip'));
+
 async function openSettings() {
   const look = await applyLook();
   await renderBackup();
@@ -263,6 +267,7 @@ async function openSettings() {
   await renderOffSites();
   $('set-style').hidden = STYLES.length < 2;
   $('settings').showModal();
+  $('settings-tabs').querySelector('[aria-selected=true]').focus();
 }
 $('open-settings').onclick = () => {
   $('restore-text').textContent = '';
@@ -328,6 +333,7 @@ $('backup-file').onchange = async ({ target }) => {
   target.value = ''; // so that the same file can be chosen again
   if (!file) return;
   await restoreText(await file.text());
+  showTab('tab-backup');
   if (!$('settings').open) await openSettings();
   $('restore-text').scrollIntoView({ block: 'center' });
 };
