@@ -98,6 +98,7 @@ extension/lib/csv.js          CSV export
 extension/styles/             one folder per style: colors, fonts, pictures
 extension/fonts/              handwritten, monospaced fonts
 extension/data/               dictionary files: a.json to z.json English, ko/ Korean, ja/ Japanese
+scripts/build-site.mjs        builds the pages of the website that repeat a document
 scripts/build_sentences.py    builds the sentences of the questions from Tatoeba
 scripts/build_data.py         builds extension/data from ECDICT and the TOEIC list
 scripts/build_fonts.py        cuts the fonts down to the characters needed

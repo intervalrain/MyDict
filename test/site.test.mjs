@@ -1,16 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { pages } from '../scripts/build-site.mjs';
 import { STYLES } from '../extension/lib/styles.js';
 
 const url = (path) => new URL(`../${path}`, import.meta.url);
 const html = readFileSync(url('site/index.html'), 'utf8');
+const files = { 'index.html': html, ...pages() };
 
 test('the website is static: no scripts, forms or files from elsewhere', () => {
-  assert.doesNotMatch(html, /<script|<form|<iframe|\son\w+=|style="/i);
-  for (const [, path] of html.matchAll(/<(?:img|link)[^>]*(?:src|href)="([^"]+)"/g)) assert.ok(!/^https?:/.test(path) && existsSync(url(`site/${path}`)), path);
-  assert.deepEqual(readdirSync(url('site')).filter((f) => !f.startsWith('.')).sort(), ['img', 'index.html', 'site.css', 'vercel.json']);
+  for (const [name, text] of Object.entries(files).filter(([file]) => file.endsWith('.html'))) {
+    assert.doesNotMatch(text, /<script|<form|<iframe|<[^>]+\son\w+=|style="/i, name);
+    for (const [, path] of text.matchAll(/<(?:img|link)[^>]*(?:src|href)="([^"]+)"/g)) assert.ok(!/^https?:/.test(path) && existsSync(url(`site/${path}`)), path);
+    for (const [, path, id] of text.matchAll(/href="(?!https:|#)([^"#]+)(?:#([^"]+))?"/g)) {
+      assert.ok(existsSync(url(`site/${path}`)), `${name}: ${path}`);
+      if (id) assert.ok(html.includes(`id="${id}"`), `${name}: ${id}`);
+    }
+  }
+  assert.deepEqual(readdirSync(url('site')).filter((f) => !f.startsWith('.')).sort(), ['img', 'site.css', 'vercel.json', ...Object.keys(files)].sort());
   assert.ok(existsSync(url('site/img/og.png')));
+});
+
+test('the pages say the same as the documents: run node scripts/build-site.mjs', () => {
+  for (const [name, text] of Object.entries(pages())) {
+    assert.equal(readFileSync(url(`site/${name}`), 'utf8'), text, name);
+    assert.doesNotMatch(text.replace(/<title>.*/, ''), /<p>#|\]\(|<p>- |undefined/, name);
+  }
 });
 
 test('the links inside the page lead somewhere', () => {

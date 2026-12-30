@@ -98,6 +98,7 @@ extension/lib/csv.js          匯出 CSV
 extension/styles/             每種風格一個資料夾：顏色、字型、圖片
 extension/fonts/              手寫等寬字型
 extension/data/               字典檔：a.json 到 z.json 是英文，ko/ 是韓文，ja/ 是日文
+scripts/build-site.mjs        用文件產生官方網站的隱私權政策、更新紀錄與資料來源
 scripts/build_sentences.py    從 Tatoeba 產生選擇題的例句
 scripts/build_data.py         用 ECDICT 與多益字表產生 extension/data
 scripts/build_fonts.py        把字型裁切成需要的字

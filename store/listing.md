@@ -40,7 +40,6 @@ VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單�
 【你的資料在你手上】
 • 不需要帳號，沒有廣告，沒有追蹤
 • 字庫存在你的瀏覽器裡，可以自動備份到自己選的資料夾，也能匯出 CSV 給 Anki
-• 原始碼公開：https://github.com/intervalrain/VocabMon
 
 單字標記來自公開的字表，並非官方字表；韓文程度來自韓國國立國語院的《韓國語基礎辭典》，日文程度來自 Jonathan Waller 整理的 JLPT 字表。TOEIC 與 TOEFL 是 ETS 的註冊商標，IELTS 是其所有者的商標。本擴充功能與上述單位無關，也未經其認可。
 ```
@@ -79,4 +78,4 @@ Look up English, Korean and Japanese words on web pages, save the ones the user 
 
 **Data usage**: tick **Website content**, because a looked-up English word is sent to the dictionary services. Tick nothing else: the library, page addresses and review history stay in the browser. Then confirm all three statements: data is not sold, not used for anything but the single purpose, and not used for credit decisions.
 
-**Privacy policy**: https://github.com/intervalrain/VocabMon/blob/main/PRIVACY.md
+**Privacy policy**: https://vocabmon-tw.vercel.app/privacy.html
