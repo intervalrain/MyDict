@@ -29,7 +29,8 @@ VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單�
 【記】
 • Flashcard 複習：記得的字隔 1、3、7、14、30 天再考，忘了的字當次再考一次
 • 每日一句：點句子裡的字，就能查詢並存進字庫
-• 用自己的單字出題：到 VocabMon 網站練習，優先用你存下的句子，答錯的字明天再複習
+• 選擇題練習：優先用你存下的句子出題，答錯的字明天再複習
+• 總覽與統計：連續天數、記得率、最常忘記的字，以及各考試的進度
 • 每天張數可以自己調整，圖示會顯示今天還剩幾張
 
 【選一個喜歡的風格】
@@ -39,7 +40,6 @@ VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單�
 【你的資料在你手上】
 • 不需要帳號，沒有廣告，沒有追蹤
 • 字庫存在你的瀏覽器裡，可以自動備份到自己選的資料夾，也能匯出 CSV 給 Anki
-• 原始碼公開：https://github.com/intervalrain/VocabMon
 
 單字標記來自公開的字表，並非官方字表；韓文程度來自韓國國立國語院的《韓國語基礎辭典》，日文程度來自 Jonathan Waller 整理的 JLPT 字表。TOEIC 與 TOEFL 是 ETS 的註冊商標，IELTS 是其所有者的商標。本擴充功能與上述單位無關，也未經其認可。
 ```
@@ -52,7 +52,7 @@ VocabMon 單字盟陪你把網頁上遇到的單字，變成真正記得的單�
 4. `screenshot-4.png`: the styles
 5. `screenshot-5.png`: Korean and Japanese
 
-**Homepage**: https://github.com/intervalrain/VocabMon · **Support**: https://github.com/intervalrain/VocabMon/issues
+**Homepage**: https://vocabmon-tw.vercel.app · **Support**: https://github.com/intervalrain/VocabMon/issues
 
 ## Privacy
 
@@ -78,4 +78,4 @@ Look up English, Korean and Japanese words on web pages, save the ones the user 
 
 **Data usage**: tick **Website content**, because a looked-up English word is sent to the dictionary services. Tick nothing else: the library, page addresses and review history stay in the browser. Then confirm all three statements: data is not sold, not used for anything but the single purpose, and not used for credit decisions.
 
-**Privacy policy**: https://github.com/intervalrain/VocabMon/blob/main/PRIVACY.md
+**Privacy policy**: https://vocabmon-tw.vercel.app/privacy.html

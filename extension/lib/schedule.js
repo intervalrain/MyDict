@@ -62,7 +62,8 @@ export const limitOf = (stored) => (Number.isInteger(stored) ? Math.min(LIMIT.ma
 export function planToday(records, { mode, limit, extra }, now) {
   const today = dayOf(now);
   // Answers are in the order of time. A word counts once, however often it was asked.
-  const done = records.filter((r) => r.review?.answers.length && dayOf(r.review.answers.at(-1).at) === today).length;
+  // Questions with choices are extra practice, so they take nothing from the cards of the day.
+  const done = records.filter((r) => dayOf(r.review?.answers.findLast((a) => !a.quiz)?.at ?? 0) === today).length;
   const due = dueWords(records, mode, now);
   const allowed = limitOf(limit) + (extra?.day === today ? extra.count : 0);
   const queue = due.slice(0, Math.max(0, allowed - done));

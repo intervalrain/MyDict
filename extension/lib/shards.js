@@ -2,7 +2,7 @@ import { converter } from './hant.js';
 
 const files = new Map();
 
-/** A bundled file. The address is relative to this one, because the website has the same files. */
+/** A bundled file. */
 function load(name) {
   if (!files.has(name)) files.set(name, fetch(new URL(`../data/${name}.json`, import.meta.url)).then((r) => r.json()));
   return files.get(name);
@@ -20,6 +20,8 @@ export const loadEnglish = (letter) => load(`english/${letter}`);
 export const loadForms = (letter) => load(`forms/${letter}`);
 /** The bundled patterns of words. */
 export const loadUsage = () => load('usage');
+/** Sentences with a translation for the English exam words with one letter. */
+export const loadSentences = (letter) => load(`sentences/${letter}`);
 /** The sentences of the day of each language. */
 export const loadDaily = () => load('daily');
 

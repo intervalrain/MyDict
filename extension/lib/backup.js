@@ -58,7 +58,8 @@ export function readBackup(text) {
 }
 
 const unique = (list, key) => [...new Map(list.map((x) => [key(x), x])).values()];
-const lastAnswer = (e) => Math.max(0, ...(e.review?.answers ?? []).map((a) => a.at));
+// A right answer to a question with choices does not change the schedule.
+const lastAnswer = (e) => Math.max(0, ...(e.review?.answers ?? []).filter((a) => !a.quiz || !a.remembered).map((a) => a.at));
 
 /** One word from two places: all sentences and answers, with the schedule of the one reviewed last. */
 export function mergeEntry(mine, theirs) {

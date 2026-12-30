@@ -2,22 +2,129 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VocabMon 單字盟｜用自己的單字練習</title>
-<meta name="description" content="在網頁上雙擊查單字、自己存、每天複習，再用自己的單字練習。支援英文、韓文與日文。">
-<link rel="icon" href="icons/32.png">
-<link rel="stylesheet" href="library.css">
-<link rel="stylesheet" href="styles/simple/style.css" id="style">
+<title>VocabMon 單字盟｜讀到哪，單字就學到哪</title>
+<meta name="description" content="Chrome 與 Edge 擴充功能：在任何網頁雙擊英文、韓文或日文單字，馬上看懂，想學的存起來，每天複習幾分鐘。免費、不用帳號。">
+<meta name="theme-color" content="#4f3bd1">
+<meta property="og:title" content="VocabMon 單字盟">
+<meta property="og:description" content="讀到哪，單字就學到哪。雙擊查單字，自己存，每天複習。">
+<meta property="og:image" content="https://vocabmon-tw.vercel.app/img/og.png">
+<link rel="icon" href="img/32.png">
 <link rel="stylesheet" href="site.css">
-<script src="look.js"></script>
-<header class="bar">
-  <img src="icons/128.png" alt="" width="36" height="36">
-  <h1><a href="./">VocabMon <span>單字盟</span></a></h1>
-  <label id="style-label"><span>風格</span> <select id="styles" aria-label="風格"></select></label>
+
+<a class="skip" href="#main">跳到內容</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="./"><img src="img/128.png" alt="" width="36" height="36">VocabMon <span>單字盟</span></a>
+    <nav aria-label="網站"><a href="#features">功能</a><a href="#styles">風格</a><a href="#privacy">隱私</a><a href="#install">安裝</a></nav>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <h1>讀到哪，<br>單字就學到哪</h1>
+      <p>在任何網頁雙擊英文、韓文或日文單字，馬上看懂。想學的存起來，每天複習幾分鐘。</p>
+      <p class="actions"><a class="button" href="#install">免費安裝</a><a class="plain" href="#features">看看功能</a></p>
+      <p class="small">支援電腦版 Chrome 與 Edge。不用帳號，沒有廣告。</p>
+    </div>
+    <figure class="paper">
+      <p lang="en">We spent two days trying to <mark>negotiate</mark> a better price with the supplier.</p>
+      <img class="card" src="img/card-en.webp" width="682" height="800" alt="查詢 negotiate 的小卡片：中文詞意、發音、書籤，以及常用文法 negotiate with 人 over 事">
+      <img class="peek" src="img/simple.svg" alt="" width="200" height="200">
+    </figure>
+  </div>
 </header>
-<main id="app"></main>
+
+<main id="main">
+  <section class="wrap" id="features">
+    <h2>三種語言，同一個動作</h2>
+    <p class="lead">變化過的字也查得到，並列出這個字的常用文法。每種語言有自己的字庫。</p>
+    <div class="cards">
+      <article><h3>英文</h3><p>標示多益、托福、雅思單字，附詞形變化與詞性家族。</p><p class="example" lang="en"><mark>negotiating</mark> → negotiate</p></article>
+      <article><h3>韓文</h3><p>帶著助詞或語尾也查得到，附漢字、程度與句型。</p><p class="example" lang="ko"><mark>도와요</mark> → 돕다</p></article>
+      <article><h3>日文</h3><p>附讀音、JLPT 程度、常用搭配與中文翻譯的例句。</p><p class="example" lang="ja"><mark>慣れました</mark> → 慣れる</p></article>
+    </div>
+  </section>
+
+  <section class="wrap row">
+    <div>
+      <h2>打開字庫，<br>就知道今天要做什麼</h2>
+      <p>要複習幾個字、連續了幾天、最常忘記哪些字，一眼看完。</p>
+      <ul>
+        <li>記得的字隔 1、3、7、14、30 天再出現</li>
+        <li>忘記的字當次再考，明天也會再出現</li>
+        <li>每天的張數自己決定</li>
+      </ul>
+    </div>
+    <img src="img/overview.webp" width="1800" height="1520" loading="lazy" alt="字庫的總覽：今天要複習的字、連續天數、記得率、複習紀錄，以及未來一週要複習的字">
+  </section>
+
+  <section class="wrap row flip">
+    <div>
+      <h2>用你讀過的句子來考你</h2>
+      <p>存單字時，當時的句子也會一起留下。做選擇題時，就先用那一句出題。</p>
+      <ul>
+        <li>沒有存句子的字，改用真實例句</li>
+        <li>答完顯示發音與常用文法</li>
+        <li>題目在你的電腦上產生，離線也能練</li>
+      </ul>
+    </div>
+    <img src="img/practice.webp" width="1560" height="1240" loading="lazy" alt="選擇題：在 All staff must comply with the new rules by Friday 這句裡選出 comply，並由水獺說答對了">
+  </section>
+
+  <section class="wrap row">
+    <div>
+      <h2>看得到自己的進步</h2>
+      <p>統計頁可以看 7、30 或 90 天：每天複習幾次、記得多少、新存了幾個字，以及各考試的進度。</p>
+    </div>
+    <img src="img/stats.webp" width="1800" height="1520" loading="lazy" alt="統計：最近 30 天的複習次數、記得率，以及每天複習與新存單字的圖表">
+  </section>
+
+  <section class="band" id="styles">
+    <div class="wrap">
+      <h2>選一個陪你的風格</h2>
+      <p class="lead">上班用簡潔的圖示，或讓喜歡的主角陪你複習。都有淺色與深色，賽博龐克只有深色。</p>
+      <ul class="gallery">
+        <li><img src="img/simple.svg" alt="" loading="lazy">簡單</li>
+        <li><img src="img/office.svg" alt="" loading="lazy">商務</li>
+        <li><img src="img/animals.svg" alt="" loading="lazy">動物世界</li>
+        <li><img src="img/cat.svg" alt="" loading="lazy">手繪貓咪</li>
+        <li><img src="img/cloud.svg" alt="" loading="lazy">手繪雲朵</li>
+        <li><img src="img/bear.svg" alt="" loading="lazy">台灣黑熊</li>
+        <li><img src="img/boba.svg" alt="" loading="lazy">珍奶鐵窗</li>
+        <li><img src="img/voyage.svg" alt="" loading="lazy">大航海</li>
+        <li><img src="img/cyber.svg" alt="" loading="lazy">賽博龐克</li>
+        <li><img src="img/kpop.svg" alt="" loading="lazy">K-pop</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="privacy">
+    <h2>你的字庫只在你的電腦上</h2>
+    <div class="cards">
+      <article><h3>自己決定存什麼</h3><p>按下書籤才會記錄。查過的字不會自動存進字庫。</p></article>
+      <article><h3>沒有帳號，也沒有追蹤</h3><p>開發者收不到任何資料。這個網站也沒有任何程式碼或追蹤工具。</p></article>
+      <article><h3>帶得走</h3><p>可以自動備份到自己選的資料夾，也能匯出 CSV 給 Anki。</p></article>
+    </div>
+    <p class="note">查英文時，只有那個單字會送到例句與字典服務；韓文和日文完全在你的電腦上查。<a href="privacy.html">完整的隱私權政策</a></p>
+  </section>
+
+  <section class="wrap" id="install">
+    <div class="install">
+      <h2>安裝</h2>
+      <p>Chrome 線上應用程式商店正在審查。在那之前，可以先這樣安裝：</p>
+      <ol>
+        <li>下載最新版本的 zip，解壓縮到一個不會刪掉的資料夾。</li>
+        <li>打開 <code>chrome://extensions</code>（Edge 是 <code>edge://extensions</code>），開啟「開發人員模式」。</li>
+        <li>按「載入未封裝項目」，選剛才的資料夾。</li>
+        <li>重新整理已經開著的網頁，雙擊任何一個單字。</li>
+      </ol>
+      <p class="actions"><a class="button" href="https://github.com/intervalrain/VocabMon/releases/latest">下載最新版本</a></p>
+    </div>
+  </section>
+</main>
+
 <footer>
-  練習在你的瀏覽器裡進行，單字與句子不會上傳。<a href="https://github.com/intervalrain/VocabMon/blob/main/PRIVACY.md">隱私權政策</a>　<a href="https://github.com/intervalrain/VocabMon">原始碼</a><br>
-  資料來源：<a href="data/LICENSE.txt">ECDICT、WordNet、Tatoeba、韓國語基礎辭典、JMdict 等，以及各自的授權</a>
+  <div class="wrap">
+    <p><a href="https://github.com/intervalrain/VocabMon/issues">回報問題</a><a href="changelog.html">更新紀錄</a><a href="privacy.html">隱私權政策</a><a href="sources.html">資料來源與授權</a></p>
+    <p class="small">單字標記來自公開的字表，並非官方字表。TOEIC 與 TOEFL 是 ETS 的註冊商標，IELTS 是其所有者的商標。VocabMon 與上述單位無關，也未經其認可。</p>
+  </div>
 </footer>
-<script type="module" src="app.js"></script>
 </html>

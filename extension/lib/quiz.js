@@ -1,4 +1,4 @@
-/** The questions of the practice page, apart from how they are shown. */
+/** The questions of the practice, apart from how they are shown. */
 
 export function shuffle(list, random = Math.random) {
   const out = [...list];

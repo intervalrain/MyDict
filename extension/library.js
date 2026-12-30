@@ -15,7 +15,8 @@ import { SCHEMES, STYLES } from './lib/styles.js';
 import { makeMovable, makeTabs } from './lib/window.js';
 import { TRIGGERS, switchSite } from './lib/trigger.js';
 import { renderDaily } from './daily.js';
-import { choosePractice } from './practice.js';
+import { renderOverview, renderStats } from './dashboard.js';
+import { chooseWords, quiz } from './quiz.js';
 import { review } from './review.js';
 
 const $ = (id) => document.getElementById(id);
@@ -187,10 +188,15 @@ function renderFilters() {
   $('filters').replaceChildren(...options);
 }
 
+const openWords = () => new Set([...document.querySelectorAll('#list details[open]')].map((d) => d.dataset.word));
+
 function render() {
-  const open = new Set([...document.querySelectorAll('details[open]')].map((d) => d.dataset.word));
+  const open = openWords();
   renderToday();
   renderFilters();
+  renderOverview($('overview'), { records: words, lang, plan: planToday(words, { mode, limit, extra }, Date.now()), practice });
+  renderStats($('stats'), { records: words, lang, practice });
+  $('no-words').hidden = words.length > 0;
   for (const node of document.querySelectorAll('.tools, #filters, #list')) node.hidden = !words.length;
   $('notice').replaceChildren(...(deleted ? [`已刪除 ${deleted.word} `, button('復原', async () => {
     const record = deleted;
@@ -198,6 +204,11 @@ function render() {
     await updateWord(record.word, (r) => r ?? record, record.lang);
     refresh();
   })] : []));
+  renderList(open);
+}
+
+function renderList(keep) {
+  const open = keep instanceof Set ? keep : openWords();
   const rows = visible().map((r) => row(r, open.has(r.word)));
   $('list').replaceChildren(...(rows.length ? rows : [el('p', 'empty', '沒有符合的單字。')]));
 }
@@ -234,7 +245,18 @@ async function startReview() {
   $('start').focus();
 }
 $('start').onclick = startReview;
-$('open-practice').onclick = () => choosePractice($('practice'), lang, words);
+
+async function practice(records) {
+  $('library').hidden = true;
+  await quiz($('review'), lang, records);
+  await refresh();
+  $('library').hidden = false;
+  $('open-practice').focus();
+}
+$('open-practice').onclick = async () => {
+  const chosen = await chooseWords($('practice'), lang, mode, words);
+  if (chosen) await practice(chosen);
+};
 
 async function chooseMode(code) {
   await putSetting(keyOf('exam', lang), code);
@@ -276,6 +298,10 @@ async function renderOffSites() {
 }
 
 const showTab = makeTabs($('settings-tabs'));
+const showView = makeTabs($('views'));
+if (document.getElementById(`view-${location.hash.slice(1)}`)) showView(`view-${location.hash.slice(1)}`);
+// So that a reload, or a bookmark, opens the same view.
+$('views').addEventListener('click', ({ target }) => { if (target.role === 'tab') history.replaceState(null, '', `#${target.id.slice(5)}`); });
 makeMovable($('settings'), $('settings-bar'), $('settings-grip'));
 
 function renderExams() {
@@ -307,7 +333,7 @@ $('open-settings').onclick = () => {
 // A click outside the window lands on the dialog itself.
 $('settings').addEventListener('click', (event) => { if (event.target === $('settings')) $('settings').close(); });
 
-for (const id of ['search', 'status', 'sort']) $(id).addEventListener('input', render);
+for (const id of ['search', 'status', 'sort']) $(id).addEventListener('input', renderList);
 $('set-limit').onchange = async ({ target }) => {
   await putSetting('limit', limitOf(target.valueAsNumber));
   await refresh();

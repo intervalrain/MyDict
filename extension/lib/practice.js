@@ -1,8 +1,6 @@
-/** Practice on the website: which words go there, and what comes back. */
+/** Practice with multiple-choice questions: which words to ask, and what an answer changes. */
 import { dayOf, dueWords, restart } from './schedule.js';
 
-/** The only website that may talk to the extension. The manifest has it too. */
-export const SITE = 'https://vocabmon-tw.vercel.app';
 export const SET = { min: 10, max: 20 };
 
 const RECENT = 7 * 864e5;
@@ -19,17 +17,12 @@ export function suggestWords(records, mode, now) {
   return [...needed, ...rest.slice(0, Math.max(0, SET.min - needed.length))].slice(0, SET.max).map((r) => r.word);
 }
 
-/** Everything that the website gets. */
-export function makeSet(lang, mode, look, records, now) {
-  const chosen = records.slice(0, SET.max);
-  // The latest sentences that a word was saved with, without the pages they are from.
-  const sentencesOf = (r) => r.contexts.map((c) => c.sentence).filter(Boolean).slice(0, 3);
-  return { id: now, lang, mode: mode ?? '', look, words: chosen.map((r) => r.word), sentences: Object.fromEntries(chosen.map((r) => [r.word, sentencesOf(r)])) };
-}
-
-/** The record after a mistake on the website: due tomorrow. A set counts a word once; `id` is the time it was made. */
-export function missed(record, id, now) {
-  if (record.review?.answers.some((a) => !a.remembered && a.at >= id)) return undefined;
-  const { review, ...rest } = record.status === 'learning' && record.review ? record : restart(record, now);
-  return { ...rest, review: { step: 1, due: dayOf(now, 1), answers: [...review.answers, { at: now, remembered: false }] } };
+/**
+ * The record after a question. A mistake makes the word due tomorrow. A right answer only adds to the history, because
+ * choosing a word is easier than remembering it. `quiz` tells these answers from those of the flashcards.
+ */
+export function practiced(record, remembered, now) {
+  const { review, ...rest } = record.review && (remembered || record.status === 'learning') ? record : { ...restart(record, now), status: remembered ? record.status : 'learning' };
+  const answers = [...review.answers, { at: now, remembered, quiz: true }];
+  return { ...rest, review: remembered ? { ...review, answers } : { step: 1, due: dayOf(now, 1), answers } };
 }

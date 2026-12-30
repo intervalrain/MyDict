@@ -27,7 +27,7 @@ Korean Language, https://krdict.korean.go.kr, edition of December 2026, licensed
 https://creativecommons.org/licenses/by-sa/2.0/kr/. Changes: words with a Chinese equivalent were selected,
 the Chinese was converted to Traditional Chinese, and the patterns were rewritten. They are under the same license.
 
-daily.json, the sentences of the day, comes from Tatoeba, https://tatoeba.org, licensed under CC BY 2.0 FR:
+sentences/a.json to sentences/z.json, the sentences of the practice, and daily.json, the sentences of the day, come from Tatoeba, https://tatoeba.org, licensed under CC BY 2.0 FR:
 https://creativecommons.org/licenses/by/2.0/fr/. Each sentence has the number of its page there. Changes: a
 selection, with the translations converted to Traditional Chinese and some of them revised.
 
